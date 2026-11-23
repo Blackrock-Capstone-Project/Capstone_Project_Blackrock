@@ -12,7 +12,7 @@ from auction_models import cluster as clu
 from auction_models.data import feature_dir, load_daily, load_profiles
 from auction_models.evaluate import dm_nw, metrics, nw_bandwidth
 from auction_models.experiment import ConfigError, ROOT, load_config, run_id
-from auction_models.partial import publish, run_partial, view
+from auction_models.partial import LEGACY, publish, revise, run_partial, view
 from auction_models.pipeline import MarketContext, fit_daily
 from auction_models.preprocess import LinearDesign
 from auction_models.selection import first_in_order, select, smallest_k
@@ -200,6 +200,40 @@ class Synthetic(unittest.TestCase):
         dest = publish(ra, Path(self.tmp) / 'results', log=quiet)
         self.assertFalse(list(dest.rglob('*.parquet')))
         self.assertTrue((dest / 'README.md').exists() and (dest / 'viewing.json').exists())
+        # R2 vs MA22: MA22 row is 0 and the value equals 1 - SSE/SSE_MA22 from the predictions
+        met = pd.read_csv(ra / 'metrics.csv')
+        for m in ['NYSE', 'NASDAQ']:
+            P = pd.read_parquet(ra / 'predictions' / f'{m}.parquet')
+            ma = ((P['baseline_ma22_default'] - P.y) ** 2).sum()
+            har = ((P['baseline_har_default'] - P.y) ** 2).sum()
+            mm = met[met.market == m].set_index('model')
+            self.assertEqual(mm.loc['ma22', 'r2_oos_vs_ma22'], 0.0)
+            self.assertAlmostEqual(mm.loc['har', 'r2_oos_vs_ma22'], 1 - har / ma, places=9)
+        self.assertNotIn('r2_oos', met.columns)
+
+        # a legacy-schema run revised without refitting matches the native output
+        legacy = Path(self.tmp) / 'legacy' / ra.name
+        shutil.copytree(ra, legacy)
+        inv = {v: k for k, v in LEGACY.items()}
+        for f in ['scores_all.csv', 'metrics.csv', 'increments.csv']:
+            df = pd.read_csv(legacy / f).drop(columns=['sse', 'r2_oos_vs_ma22'], errors='ignore').rename(columns=inv)
+            df.to_csv(legacy / f, index=False, float_format='%.10g')
+        before = {f: (legacy / f).read_bytes() for f in ['scores_all.csv', 'metrics.csv', 'increments.csv']}
+        rev = revise(legacy, git=GIT, log=quiet)
+        for f, b in before.items():
+            self.assertEqual((legacy / f).read_bytes(), b)                  # originals untouched
+        for f in ['scores_all.csv', 'metrics.csv', 'increments.csv']:
+            a = pd.read_csv(ra / f)
+            r = pd.read_csv(rev / f)
+            self.assertEqual(sorted(a.columns), sorted(r.columns), f)
+            pd.testing.assert_frame_equal(a[sorted(a.columns)], r[sorted(a.columns)], check_exact=False, rtol=1e-8)
+        rep = (rev / 'report.md').read_text()
+        self.assertIn('验证集检验的性质：探索性', rep)
+        self.assertIn('R²_OOS（相对 MA22）', rep)
+        self.assertIn('K（只在 D2 内部比较）', rep)
+        dest = publish(legacy, Path(self.tmp) / 'results2', log=quiet)
+        self.assertTrue((dest / 'REVISION.md').exists())
+        self.assertIn('r2_oos_vs_ma22', (dest / 'metrics.csv').read_text())
 
     def test_dirty_tree_refused(self):
         with self.assertRaises(ConfigError):
@@ -241,7 +275,7 @@ class Evaluate(unittest.TestCase):
         r = dm_nw(dates, e, e)
         self.assertEqual(r['mean_diff'], 0.0)
         m = metrics([1.0, 2.0, 3.0], [1.0, 2.0, 3.0], 0.0)
-        self.assertEqual((m['rmse'], m['r2_oos']), (0.0, 1.0))
+        self.assertEqual((m['rmse'], m['r2_oos_trainmean']), (0.0, 1.0))
 
 
 if __name__ == '__main__':

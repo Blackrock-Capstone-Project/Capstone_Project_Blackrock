@@ -2,8 +2,10 @@
 
 run_partial  -> Data/experiments/partial/<run_id>/ (console shows progress and timing only, never metrics)
 view         -> records the first time validation metrics are looked at (viewing.json, written once), prints them
-publish      -> copies summary files (no row-level products) to results/partial-<run_id>/
+revise       -> derives a revised summary from saved outputs without refitting (revisions/<name>/; originals untouched)
+publish      -> copies summary files (latest revision if any; no row-level products) to results/partial-<run_id>/
 """
+import hashlib
 import importlib.metadata
 import platform
 import shutil
@@ -17,7 +19,7 @@ import pandas as pd
 
 from . import cluster as clu
 from .data import feature_dir, load_daily, load_profiles, manifest, sample_hash
-from .evaluate import dm_nw, grouped, metrics
+from .evaluate import dm_nw, grouped, metrics, r2_vs, sse
 from .experiment import ROOT, config_hash, expand, git_state, load_config, public, require_clean, run_id
 from .io import read_json, write_csv, write_json
 from .models import LINEAR, baseline_prediction, grid, hp_id
@@ -102,7 +104,7 @@ def run_partial(config_path, data_dir=None, out_root=None, allow_dirty=False, gi
     timing = dict(load_profiles_s=time.perf_counter() - t0, markets={})
     read_log = dict(method=READ_METHOD, profiles=plog)
     rec = {n: [] for n in ['scores', 'samples', 'coverage', 'groups', 'coefs', 'increments', 'sizes', 'k_sel']}
-    features, selections = {}, {}
+    features, selections, sse_map = {}, {}, {}
 
     for market in cfg['markets']:
         tm = dict(fits=[])
@@ -130,6 +132,7 @@ def run_partial(config_path, data_dir=None, out_root=None, allow_dirty=False, gi
 
         def add(exp, k, model, hp, pred, **extra):
             preds[(exp, k, model, hp)] = pred
+            sse_map[(market, spec_id(exp, k, model, hp))] = sse(pred, y)
             rec['scores'].append(dict(run_kind='partial', market=market, experiment=exp, K=k, model=model, hp_id=hp,
                                       **metrics(y, pred, ybar), sample_hash=vhash, **extra))
 
@@ -250,7 +253,7 @@ def run_partial(config_path, data_dir=None, out_root=None, allow_dirty=False, gi
             ms = m_of(s)
             row = dict(run_kind='partial', market=market, experiment=exp, K=k, model=model, hp_id=h, rmse=ms['rmse'],
                        d_rmse_vs_ma22=ms['rmse'] - mm['rmse'], d_mae_vs_ma22=ms['mae'] - mm['mae'],
-                       d_r2_oos_vs_ma22=ms['r2_oos'] - mm['r2_oos'])
+                       d_r2_oos_trainmean_vs_ma22=ms['r2_oos_trainmean'] - mm['r2_oos_trainmean'])
             dm = dm_nw(dates, preds[s] - y, e_ma)
             row.update(dm_vs_ma22_stat=dm['stat'], dm_vs_ma22_p=dm['p_value'], nw_bandwidth=dm['bandwidth'],
                        n_sessions=dm['T'])
@@ -259,7 +262,7 @@ def run_partial(config_path, data_dir=None, out_root=None, allow_dirty=False, gi
                 mp = m_of(parent)
                 dp = dm_nw(dates, preds[s] - y, preds[parent] - y)
                 row.update(parent='D1', parent_hp_id=parent[3], d_rmse_vs_parent=ms['rmse'] - mp['rmse'],
-                           d_mae_vs_parent=ms['mae'] - mp['mae'], d_r2_oos_vs_parent=ms['r2_oos'] - mp['r2_oos'],
+                           d_mae_vs_parent=ms['mae'] - mp['mae'], d_r2_oos_trainmean_vs_parent=ms['r2_oos_trainmean'] - mp['r2_oos_trainmean'],
                            dm_vs_parent_stat=dp['stat'], dm_vs_parent_p=dp['p_value'],
                            dm_vs_parent_ci95_low=dp['ci95'][0], dm_vs_parent_ci95_high=dp['ci95'][1],
                            same_sample_hash=True)
@@ -277,14 +280,14 @@ def run_partial(config_path, data_dir=None, out_root=None, allow_dirty=False, gi
         del ctx, rows, valid, preds
 
     timing['total_s'] = time.perf_counter() - t_run
-    write_outputs(tmp, cfg, rid, man, state, started, read_log, rec, features, selections, timing)
+    write_outputs(tmp, cfg, rid, man, state, started, read_log, rec, features, selections, timing, sse_map)
     tmp.rename(run_dir)
     log(f'done in {timing["total_s"]:.1f}s; metrics not shown. Run `python -m auction_models view {run_dir}` to '
         'record the first viewing and print them.')
     return run_dir
 
 
-def write_outputs(tmp, cfg, rid, man, state, started, read_log, rec, features, selections, timing):
+def write_outputs(tmp, cfg, rid, man, state, started, read_log, rec, features, selections, timing, sse_map):
     write_json(tmp / 'config_resolved.json', dict(config=public(cfg), config_hash=config_hash(cfg),
                                                   sources=cfg['_sources']))
     write_json(tmp / 'run.json', dict(
@@ -298,12 +301,13 @@ def write_outputs(tmp, cfg, rid, man, state, started, read_log, rec, features, s
         '本目录是部分实验：只含基准（naive_last、MA22、HAR）与线性模型（OLS、Ridge、Lasso），在训练集 T 拟合、'
         '验证集 V 比较。不含树模型、历史锚点、walk-forward、盘中模型与测试集；K* 与 E* 为线性模型族内的暂定结果，'
         '不是全部模型的最终选择。不得与完整实验的 run_id 混用。\n')
-    for name, key in [('samples.csv', 'samples'), ('scores_all.csv', 'scores'), ('groups.csv', 'groups'),
-                      ('coefficients.csv', 'coefs'), ('increments.csv', 'increments'),
+    scores = finalize_scores(pd.DataFrame(rec['scores']), sse_map)
+    write_csv(tmp / 'scores_all.csv', scores)
+    write_csv(tmp / 'increments.csv', finalize_increments(pd.DataFrame(rec['increments']), scores))
+    for name, key in [('samples.csv', 'samples'), ('groups.csv', 'groups'), ('coefficients.csv', 'coefs'),
                       ('cluster_coverage.csv', 'coverage'), ('cluster_sizes.csv', 'sizes'),
                       ('k_selection.csv', 'k_sel')]:
         write_csv(tmp / name, pd.DataFrame(rec[key]))
-    scores = pd.DataFrame(rec['scores'])
     write_csv(tmp / 'metrics.csv', best_metrics(scores, selections))
     cov = pd.DataFrame(rec['coverage'])
     summ = cov.groupby(['market', 'period', 'profile_lookup']).rows.sum().rename('rows').reset_index()
@@ -314,6 +318,32 @@ def write_outputs(tmp, cfg, rid, man, state, started, read_log, rec, features, s
     write_json(tmp / 'timing.json', timing | dict(machine=platform.machine(), processor=platform.processor()))
     (tmp / 'report.md').write_text(report_md(tmp))
     (tmp / 'LIMITATIONS.md').write_text(limitations_md(tmp))
+
+
+LEGACY = {'r2_oos': 'r2_oos_trainmean', 'd_r2_oos_vs_ma22': 'd_r2_oos_trainmean_vs_ma22',
+          'd_r2_oos_vs_parent': 'd_r2_oos_trainmean_vs_parent', 'd_r2_oos_vs_D1': 'd_r2_oos_trainmean_vs_D1'}
+KEYS = ['market', 'experiment', 'K', 'model', 'hp_id']
+
+
+def _spec_of(r):
+    return spec_id(r.experiment, None if pd.isna(r.K) else int(r.K), r.model, r.hp_id)
+
+
+def finalize_scores(scores, sse_map):
+    """Explicit R2 names; add SSE and r2_oos_vs_ma22 = 1 - SSE / SSE_MA22 (same market, same rows)."""
+    s = scores.rename(columns=LEGACY)
+    s['sse'] = [sse_map[(r.market, _spec_of(r))] for r in s.itertuples()]
+    ma = {m: sse_map[(m, spec_id('baseline', None, 'ma22', 'default'))] for m in s.market.unique()}
+    s['r2_oos_vs_ma22'] = [r2_vs(v, ma[m]) for v, m in zip(s.sse, s.market)]
+    return s
+
+
+def finalize_increments(inc, scores):
+    i = inc.rename(columns=LEGACY)
+    k = scores[KEYS + ['r2_oos_vs_ma22']].copy()
+    k['K'] = k.K.astype(float)
+    i['K'] = i.K.astype(float)
+    return i.merge(k, on=KEYS, how='left', validate='one_to_one')
 
 
 def best_metrics(scores, selections):
@@ -329,10 +359,10 @@ def best_metrics(scores, selections):
                 keep.append(r)
     m = pd.DataFrame(keep).reset_index(drop=True)
     ma = m[(m.experiment == 'baseline') & (m.model == 'ma22')].set_index('market')
-    for c in ['rmse', 'mae', 'r2_oos']:
+    for c in ['rmse', 'mae', 'r2_oos_trainmean']:
         m[f'd_{c}_vs_ma22'] = m[c] - m.market.map(ma[c])
     d1 = m[m.experiment == 'D1'].set_index(['market', 'model'])
-    for c in ['rmse', 'mae', 'r2_oos']:
+    for c in ['rmse', 'mae', 'r2_oos_trainmean']:
         par = [d1[c].get((mk, md), np.nan) if e in ('D2', 'D3') else np.nan
                for mk, md, e in zip(m.market, m.model, m.experiment)]
         m[f'd_{c}_vs_D1'] = m[c] - np.array(par, float)
@@ -350,13 +380,63 @@ def best_metrics(scores, selections):
     return m.drop(columns=[c for c in ['seconds'] if c in m])
 
 
+
+
 def _fmt(v, d=4):
     if v is None or (isinstance(v, float) and not np.isfinite(v)):
         return ''
     return f'{v:.{d}f}' if isinstance(v, (float, np.floating)) else str(v)
 
 
-def report_md(d):
+def _p(p):
+    if p is None or not np.isfinite(p):
+        return ''
+    return '<0.001' if p < 0.001 else f'{p:.3f}'
+
+
+def _k(v):
+    return '' if v is None or pd.isna(v) else str(int(v))
+
+
+def _pct(a, b):
+    return f'{(a / b - 1) * 100:+.2f}%'
+
+
+def selection_lines(s, met):
+    """Wording for the pre-registered rule within the scored model families (K is a D2-internal choice)."""
+    rk = {int(k): v for k, v in s['K']['R'].items()}
+    lim_k, k_star = s['K']['limit'], s['K']['K_star']
+    k_best = min(rk, key=rk.get)
+    in_k = [k for k in sorted(rk) if rk[k] <= lim_k]
+    re_ = s['experiment']['R']
+    lim_e, e_star, cand = s['experiment']['limit'], s['experiment']['E_star'], s['experiment']['candidates']
+    e_best = min(re_, key=re_.get)
+    k_txt = '全部 K' if len(in_k) == len(rk) else 'K ∈ {' + ', '.join(map(str, in_k)) + '}'
+    L = [f'- **K（只在 D2 内部比较）**：R(K) = ' + '，'.join(f'K={k}: {_fmt(rk[k])}' for k in sorted(rk)) +
+         f'；容忍上限 (1+τ)·min = {_fmt(lim_k)}。{k_txt} 在容忍范围内，按“容忍范围内取最小 K”规则得 **K\\* = {k_star}**。'
+         f'K\\* 是 D2 参加实验比较时使用的设置，不表示 K={k_star} 误差最低'
+         + (f'（最低为 K={k_best}，RMSE {_fmt(rk[k_best])}）。' if k_best != k_star else '。'),
+         f'- **实验**：R(D1) = {_fmt(re_["D1"])}，R(D3) = {_fmt(re_["D3"])}，R(D2, K\\*={k_star}) = {_fmt(re_["D2"])}；'
+         f'容忍上限 {_fmt(lim_e)}；在容忍范围内：{", ".join(cand)}。按预注册顺序 D1 → D3 → D2 取第一个，'
+         f'暂定 **E\\* = {e_star}**。']
+    if e_star != e_best:
+        gains = '，'.join(f'{e}{"（K*=" + str(k_star) + "）" if e == "D2" else ""} {_pct(re_[e], re_[e_star])}'
+                         for e in ['D3', 'D2'] if e != e_star)
+        L.append(f'- **含义**：选择 {e_star} 不是因为它的验证 RMSE 最低（最低为 {e_best}）。相对 {e_star} 的 RMSE 变化为 '
+                 f'{gains}，均未超过预注册的 0.5% 实用容忍度，因此按规则在线性模型族内暂不采用画像与聚类。'
+                 '这不表示画像或簇没有信息，也不是全部模型族的最终选择（树模型尚未运行）。')
+    else:
+        L.append(f'- **含义**：{e_star} 的验证 RMSE 最低，且按顺序为容忍范围内第一个。这是线性模型族内的暂定结果，'
+                 '不是全部模型族的最终选择。')
+    w = s['model']
+    pool = met[(met.experiment == e_star) & ((met.K == w['K']) if e_star == 'D2' else met.K.isna())]
+    spread = pool.rmse.max() - pool.rmse.min()
+    L.append(f'- **{e_star} 内 RMSE 最低的线性模型**：{w["model"]} {w["hp_id"]}（RMSE {_fmt(w["rmse"])}）；'
+             f'OLS、Ridge、Lasso 的最优结果相差 {spread:.1e}，可视为相同。')
+    return L
+
+
+def report_md(d, revision=None):
     d = Path(d)
     run = read_json(d / 'run.json')
     met = pd.read_csv(d / 'metrics.csv')
@@ -365,50 +445,67 @@ def report_md(d):
     cov = pd.read_csv(d / 'cluster_coverage_summary.csv')
     smp = pd.read_csv(d / 'samples.csv')
     L = [f'# {LABEL}（部分实验）', '',
-         f'- run_id `{run["run_id"]}`，run_kind = partial；git `{run["git"]["commit"]}`；特征 {run["feature_version"]} '
-         f'`{run["feature_fingerprint"][:16]}`',
-         '- 范围：NYSE、Nasdaq 分别建模；基准 naive_last、MA22、HAR；D1/D3 × OLS/Ridge/Lasso；D2 × K∈{3,5,8,10} × '
-         'OLS/Ridge/Lasso。训练集 T=[2022-04-01, 2025-01-01) 拟合，验证集 V=[2025-01-01, 2025-07-01) 比较。',
-         '- 未运行：树模型、历史锚点、walk-forward、盘中模型、T∪V 重训、测试集。本报告不含测试集成绩，'
-         '不宣称全部模型中的最终胜者。', '- 指标为 log 空间（y = log1p(V^A)）；R²_OOS 以训练窗口均值为基准。', '']
-    L += ['## 样本', '', '| 市场 | 期间 | 行数 | 证券数 | 样本哈希（前 16 位） |', '|---|---|---:|---:|---|']
+         f'- run_id `{run["run_id"]}`，run_kind = partial；代码提交 `{run["git"]["commit"]}`；特征 {run["feature_version"]} '
+         f'`{run["feature_fingerprint"][:16]}`']
+    if revision:
+        L.append(f'- 来源与修订：全部数值来自上述 run 的原始输出，未重新拟合；{revision["revision"]}（代码提交 '
+                 f'`{revision["code_commit"]}`）只增补相对 MA22 的 R²_OOS、明确 R² 名称并修订表述，详见 REVISION.md。')
+    L += ['- 范围：NYSE、Nasdaq 分别建模；基准 naive_last、MA22、HAR；D1/D3 × OLS/Ridge/Lasso；D2 × K∈{3,5,8,10} × '
+          'OLS/Ridge/Lasso。训练集 T=[2022-04-01, 2025-01-01) 拟合，验证集 V=[2025-01-01, 2025-07-01) 比较。',
+          '- 未运行：树模型、历史锚点、walk-forward、盘中模型、T∪V 重训、测试集。本报告不含测试集成绩，'
+          '不宣称全部模型中的最终胜者。', '',
+          '## 指标定义', '',
+          '- 全部指标在 log 空间（y = log1p(V^A)）、验证集 V 上计算；同一市场各模型使用完全相同的行（样本哈希一致）。',
+          '- **R²_OOS（相对 MA22）** = 1 − SSE(模型) / SSE(MA22)：相对 MA22 基准，样本外平方误差降低的比例。'
+          'MA22 自身为 0，正值表示优于 MA22。这是本报告的主要 R² 指标。',
+          '- **R²_OOS（训练均值基准）** = 1 − SSE / Σ(y − ȳ_T)²，ȳ_T 为该市场训练集 y 的均值。y 的变化主要来自股票间的'
+          '水平差异，因此即使 MA22 该值也约为 0.93；它反映水平的可预测性，不宜用来比较模型间的增益，仅作参考。',
+          '- ΔRMSE vs D1：与同一模型族在 D1 下的最优超参数结果之差（负值表示更好）。', '',
+          '## 样本', '', '| 市场 | 期间 | 行数 | 证券数 | 样本哈希（前 16 位） |', '|---|---|---:|---:|---|']
     for r in smp.itertuples():
         L.append(f'| {r.market} | {r.period} | {r.n_rows} | {r.n_securities} | `{r.sample_hash[:16]}` |')
     for market, s in sel.items():
         m = met[met.market == market]
         L += ['', f'## {market}', '', '### 验证集指标（每个实验 × K × 模型取验证 RMSE 最优超参数）', '',
-              '| 实验 | K | 模型 | 超参数 | RMSE | MAE | R²_OOS | ΔRMSE vs MA22 | ΔRMSE vs D1 |',
-              '|---|---|---|---|---:|---:|---:|---:|---:|']
+              '| 实验 | K | 模型 | 超参数 | RMSE | MAE | R²_OOS（相对 MA22） | R²_OOS（训练均值基准） | ΔRMSE vs MA22 | '
+              'ΔRMSE vs D1 |', '|---|---|---|---|---:|---:|---:|---:|---:|---:|']
         for r in m.itertuples():
-            L.append(f'| {r.experiment} | {"" if pd.isna(r.K) else int(r.K)} | {r.model} | {r.hp_id} | '
-                     f'{_fmt(r.rmse)} | {_fmt(r.mae)} | {_fmt(r.r2_oos)} | {_fmt(r.d_rmse_vs_ma22)} | '
+            L.append(f'| {r.experiment} | {_k(r.K)} | {r.model} | {r.hp_id} | {_fmt(r.rmse)} | {_fmt(r.mae)} | '
+                     f'{_fmt(r.r2_oos_vs_ma22)} | {_fmt(r.r2_oos_trainmean)} | {_fmt(r.d_rmse_vs_ma22)} | '
                      f'{_fmt(r.d_rmse_vs_D1)} |')
-        L += ['', '### 线性模型族内暂定选择（预注册规则，τ = 0.5%）', '',
-              f'- R(K)：' + '，'.join(f'K={k}: {_fmt(v)}' for k, v in s['K']['R'].items()) +
-              f'；上限 {_fmt(s["K"]["limit"])} → **K* = {s["K"]["K_star"]}**',
-              f'- R(E)：' + '，'.join(f'{e}: {_fmt(v)}' for e, v in s['experiment']['R'].items()) +
-              f'；上限 {_fmt(s["experiment"]["limit"])}；候选 {s["experiment"]["candidates"]} → '
-              f'**E* = {s["experiment"]["E_star"]}**（{s["experiment"]["retention"]}）',
-              f'- E* 内最优线性模型：{s["model"]["model"]} {s["model"]["hp_id"]}（RMSE {_fmt(s["model"]["rmse"])}）',
-              '- 以上为线性模型族内的暂定结果；树模型运行后按同一规则在全部模型上重新执行。', '',
-              '### 增量与 DM-NW（只作解释）', '',
-              '| 实验 | K | 模型 | ΔRMSE vs D1 | DM 统计量 | p | ΔRMSE vs MA22 |', '|---|---|---|---:|---:|---:|---:|']
-        for r in inc[(inc.market == market) & inc.experiment.isin(['D2', 'D3'])].itertuples():
-            L.append(f'| {r.experiment} | {"" if pd.isna(r.K) else int(r.K)} | {r.model} | {_fmt(r.d_rmse_vs_parent, 5)} | '
-                     f'{_fmt(r.dm_vs_parent_stat, 2)} | {_fmt(r.dm_vs_parent_p, 3)} | {_fmt(r.d_rmse_vs_ma22, 5)} |')
+        L += ['', '### 线性模型族内的暂定选择（预注册规则，τ = 0.5%，只用验证 RMSE）', ''] + selection_lines(s, m)
+        L += ['', '### 相对 D1 的增量与 DM-NW 检验（探索性，见下文说明）', '',
+              '| 实验 | K | 模型 | ΔRMSE vs D1 | 相对变化 | R²_OOS（相对 MA22） | DM-NW 统计量 | p 值（探索性） |',
+              '|---|---|---|---:|---:|---:|---:|---:|']
+        mi = inc[(inc.market == market) & inc.experiment.isin(['D2', 'D3'])]
+        for r in mi.itertuples():
+            base = r.rmse - r.d_rmse_vs_parent
+            L.append(f'| {r.experiment} | {_k(r.K)} | {r.model} | {_fmt(r.d_rmse_vs_parent, 5)} | '
+                     f'{_pct(r.rmse, base)} | {_fmt(r.r2_oos_vs_ma22)} | {_fmt(r.dm_vs_parent_stat, 2)} | '
+                     f'{_p(r.dm_vs_parent_p)} |')
         c = cov[cov.market == market]
         L += ['', '### 画像可用性（行级，评估样本）', '', '| 期间 | 状态 | 行数 | 占比 |', '|---|---|---:|---:|']
         for r in c.itertuples():
             L.append(f'| {r.period} | {r.profile_lookup} | {r.rows} | {_fmt(r.share, 4)} |')
-    L += ['', '## 严格性边界', '',
+    n_sess = int(inc.n_sessions.dropna().iloc[0]) if inc.n_sessions.notna().any() else None
+    bw = int(inc.nw_bandwidth.dropna().iloc[0]) if inc.nw_bandwidth.notna().any() else None
+    n_cmp = int(inc[inc.experiment.isin(['D2', 'D3'])].groupby('market').size().max())
+    L += ['', '## 验证集检验的性质：探索性', '',
+          f'- 增量表中的 DM-NW 检验在验证集 V 上进行（{n_sess} 个交易日，Newey-West 带宽 {bw}）。'
+          'V 同时用于超参数、K 与实验的选择，检验在首次查看指标之后整理，'
+          f'且每个市场同时报告 {n_cmp} 组比较而未做多重比较校正。因此 p 值只具探索性，不作为确认性证据。',
+          '- DM-NW 的原假设是两模型日度横截面平均平方误差相等，与 0.5% 实用容忍度无关。p 值小只说明差异可以检出，'
+          '不说明差异在实用上重要；p 值不参与任何选择。',
+          '- p 值低于 0.001 时显示为 “<0.001”；精确值见 increments.csv。',
+          '- 确认性评估只在测试集上进行一次；测试集尚未评估，继续隔离。', '',
+          '## 严格性边界', '',
           '- 由构造保证：预处理、聚类与模型参数只用 T 拟合；V 只用于打分与线性模型族内选择；测试集的行在读取时即被过滤，'
           '未被拟合、打分或展示。读取方式：' + READ_METHOD,
           '- 未由构造保证：候选空间与定义（特征列表、窗口 22/126、画像阈值、K∈{3,5,8,10}、τ=0.5%、网格、选择规则）'
           '是在看过全期数据摘要后设计的，已在运行前提交；A1 拆股公告可得性假设；`research_included_pit` 以当日标签存在为条件、'
           '暂缓证券与 `tpci` 为全窗口判定；数据为下载快照。',
           '- 训练集内的聚类指派属样本内拟合（早期行的簇参数受后期训练数据影响），不作为样本外证据。',
-          '- DM-NW 与置信区间只作解释；V 约 6 个月，检验功效有限，"不显著"不等于"等效"。',
-          '- 首次查看验证指标的时间见 `viewing.json`；此后候选空间如有修改须另开 change 并披露。', '']
+          '- 首次查看验证指标的时间见 `viewing.json`；此后候选空间与网格未作修改，如有修改须另开 change 并披露。', '']
     return '\n'.join(L) + '\n'
 
 
@@ -416,25 +513,101 @@ def limitations_md(d):
     d = Path(d)
     sc = pd.read_csv(d / 'scores_all.csv')
     nonconv = sc[(sc.model == 'lasso') & (sc.converged == False)]  # noqa: E712
+    met = pd.read_csv(d / 'metrics.csv')
+    edge = []
+    for model, key in [('ridge', 'alpha'), ('lasso', 'alpha')]:
+        sub = sc[sc.model == model]
+        grid_vals = sorted({float(h.split('=')[1]) for h in sub.hp_id})
+        for r in met[met.model == model].itertuples():
+            a = float(r.hp_id.split('=')[1])
+            if a in (grid_vals[0], grid_vals[-1]):
+                edge.append(f'{r.market} {r.experiment}{"" if pd.isna(r.K) else f" K={int(r.K)}"} {model} {r.hp_id}')
     L = ['# 已知限制（部分实验）', '',
          '1. 只含基准与线性模型族。K* 与 E* 是线性模型族内按预注册规则得到的暂定结果，不是官方 C_final，'
          '不代表全部模型中的胜者；树模型运行后按同一规则在全部模型上重新执行，结论可能改变。',
          '2. 只做单次 T→V 比较：未运行历史锚点、walk-forward、盘中 g_b、T∪V 重训与测试集评估。',
          '3. 线性模型只能利用画像与簇的截距/加性平移，不能利用交互（如 `pf_dev_std` 调节偏离可信度）；'
-         'D2/D3 在线性模型族下无增益时，只能说明在该市场、线性模型族与样本下画像未提供额外预测价值。',
-         '4. V 约 6 个月，DM-NW 检验功效有限；p 值不参与选择，"不显著"不写成"等效"。',
-         '5. 训练集行的簇指派与 D3 画像预处理参数在 T 上拟合，训练期内属样本内；验证期为冻结参数下的样本外。',
-         '6. 诊断缺项：画像重测可靠性、`pf_dev_ac1`/`pf_dollar_auc` 的诊断相关、树模型重要性（gain/SHAP）本批未计算；'
+         'D2/D3 在线性模型族下的增益低于容忍度时，只能说明在该市场、线性模型族与样本下画像未提供超过容忍度的额外预测价值。',
+         '4. 验证集检验是探索性的：V 同时用于选择，检验在查看指标后整理，多组比较未校正；V 约 6 个月，'
+         'DM-NW 功效有限；p 值不参与选择，“不显著”不写成“等效”，“显著”也不等于超过实用容忍度。',
+         '5. R² 有两种口径：主要指标为相对 MA22 的 R²_OOS；训练均值基准的 R²_OOS 主要反映水平可预测性（MA22 也约 0.93），'
+         '不宜用于比较模型间的增益。',
+         '6. 训练集行的簇指派与 D3 画像预处理参数在 T 上拟合，训练期内属样本内；验证期为冻结参数下的样本外。',
+         '7. 诊断缺项：画像重测可靠性、`pf_dev_ac1`/`pf_dollar_auc` 的诊断相关、树模型重要性（gain/SHAP）本批未计算；'
          '线性重要性以标准化系数给出（coefficients.csv）。',
-         '7. 测试集隔离方式：' + READ_METHOD + ' 不为避免物理读取而重构存储。',
-         '8. 与后续完整实验的对照：在相同特征输入、相同解析后父配置、相同代码与依赖版本下，完整实验应复现本批相同单元格；'
+         '8. 测试集隔离方式：' + READ_METHOD + ' 不为避免物理读取而重构存储。',
+         '9. 与后续完整实验的对照：在相同特征输入、相同解析后父配置、相同代码与依赖版本下，完整实验应复现本批相同单元格；'
          '代码或依赖版本不同时不承诺逐位一致，只报告差异及原因。',
-         '9. 严格性边界见 report.md：候选空间在看过全期数据摘要后设计；A1 假设；`research_included_pit` 当日标签条件；数据快照。',
-         f'10. Lasso 未收敛的网格点：{len(nonconv)} 个' + (
+         '10. 严格性边界见 report.md：候选空间在看过全期数据摘要后设计；A1 假设；`research_included_pit` 当日标签条件；数据快照。',
+         f'11. Lasso 未收敛的网格点：{len(nonconv)} 个' + (
              '（' + '；'.join(f'{r.market} {r.experiment}{"" if pd.isna(r.K) else f" K={int(r.K)}"} {r.hp_id}'
-                             for r in nonconv.itertuples()) + '）' if len(nonconv) else '。'),
-         '11. 首次查看验证指标的实际时间记录在 viewing.json。', '']
+                             for r in nonconv.itertuples()) + '）。' if len(nonconv) else '。'),
+         f'12. 最优超参数落在预注册网格端点的组合：{len(edge)} 个' + ('（' + '；'.join(edge) + '）' if edge else '') +
+         '。同一实验内 OLS、Ridge、Lasso 的验证 RMSE 几乎相同，因此不影响结论；网格按预注册保持不变。',
+         '13. 首次查看验证指标的实际时间记录在 viewing.json。', '']
     return '\n'.join(L) + '\n'
+
+
+# ---------------------------------------------------------------- revisions (no refit)
+
+REVISIONS = {
+    'rev1': [
+        '增补相对 MA22 的样本外 R²：r2_oos_vs_ma22 = 1 − SSE/SSE(MA22)，SSE 由已保存的验证集逐行预测重新求和得到（新增 sse 列）。',
+        '原 r2_oos（训练均值基准）更名为 r2_oos_trainmean；相应差值列更名为 d_r2_oos_trainmean_vs_*。数值不变。',
+        'report.md：p 值低于 0.001 显示为 “<0.001”；K* 表述为 D2 内部按最小 K 规则的设置（不表示误差最低）；'
+        'E* = D1 表述为“D2/D3 的增益未超过 0.5% 容忍度”而非“D1 误差最低”；新增“验证集检验的性质：探索性”一节。',
+        'LIMITATIONS.md：增补 R² 口径、检验探索性与网格端点说明。',
+    ]}
+
+
+def revise(run_dir, name='rev1', git=None, log=print):
+    """Derive a revised summary from a run's saved outputs without refitting; originals are left untouched."""
+    run_dir = Path(run_dir)
+    run = read_json(run_dir / 'run.json')
+    if run.get('run_kind') != 'partial':
+        raise ValueError('not a partial run')
+    state = git if git is not None else git_state()
+    rev = run_dir / 'revisions' / name
+    if rev.exists():
+        shutil.rmtree(rev)
+    rev.mkdir(parents=True)
+    sources = ['scores_all.csv', 'metrics.csv', 'increments.csv', 'selection.json'] + sorted(
+        str(p.relative_to(run_dir)) for p in (run_dir / 'predictions').glob('*.parquet'))
+    hashes = {s: hashlib.sha256((run_dir / s).read_bytes()).hexdigest() for s in sources}
+    scores = pd.read_csv(run_dir / 'scores_all.csv')
+    sse_map, check = {}, []
+    for market in scores.market.unique():
+        P = pd.read_parquet(run_dir / 'predictions' / f'{market}.parquet')
+        for r in scores[scores.market == market].itertuples():
+            v = sse(P[_spec_of(r)].to_numpy(), P.y.to_numpy())
+            sse_map[(market, _spec_of(r))] = v
+            check.append(abs(np.sqrt(v / r.n) - r.rmse) / r.rmse)
+    if max(check) > 1e-8:
+        raise AssertionError('saved predictions do not reproduce the recorded RMSE')
+    new_scores = finalize_scores(scores, sse_map)
+    new_inc = finalize_increments(pd.read_csv(run_dir / 'increments.csv'), new_scores)
+    met = pd.read_csv(run_dir / 'metrics.csv').rename(columns=LEGACY)
+    k = new_scores[KEYS + ['sse', 'r2_oos_vs_ma22']].copy()
+    met = met.merge(k, on=KEYS, how='left', validate='one_to_one')
+    for f in PUBLISH:
+        if f not in ('README.md', 'report.md', 'LIMITATIONS.md') and (run_dir / f).exists():
+            shutil.copy2(run_dir / f, rev / f)
+    write_csv(rev / 'scores_all.csv', new_scores)
+    write_csv(rev / 'increments.csv', new_inc)
+    write_csv(rev / 'metrics.csv', met)
+    info = dict(revision=name, created=now(), source_run_id=run['run_id'], source_commit=run['git']['commit'],
+                code_commit=state['commit'], code_dirty=state['dirty'], refit=False, source_files_sha256=hashes,
+                rmse_reproduction_max_rel_error=float(max(check)), changes=REVISIONS[name])
+    write_json(rev / 'revision.json', info)
+    (rev / 'report.md').write_text(report_md(rev, info))
+    (rev / 'LIMITATIONS.md').write_text(limitations_md(rev))
+    (rev / 'REVISION.md').write_text(
+        f'# 修订 {name}（未重新拟合）\n\n- 来源：run `{run["run_id"]}`（代码提交 `{run["git"]["commit"]}`）的原始输出，'
+        f'原始文件保持不变；源文件 sha256 见 revision.json。\n- 修订代码提交：`{state["commit"]}`。\n'
+        f'- 校验：由已保存预测重算的 RMSE 与原记录的最大相对差 {max(check):.1e}。\n\n## 变更\n\n'
+        + '\n'.join(f'- {c}' for c in REVISIONS[name]) + '\n')
+    log(f'revision {name} written to {rev}')
+    return rev
 
 
 def view(run_dir, log=print):
@@ -451,6 +624,11 @@ def view(run_dir, log=print):
     return v
 
 
+def latest_revision(run_dir):
+    revs = sorted(p for p in (Path(run_dir) / 'revisions').glob('rev*') if (p / 'revision.json').exists())
+    return revs[-1] if revs else None
+
+
 def publish(run_dir, results_root=None, log=print):
     run_dir = Path(run_dir)
     if not (run_dir / 'viewing.json').exists():
@@ -458,15 +636,18 @@ def publish(run_dir, results_root=None, log=print):
     run = read_json(run_dir / 'run.json')
     if run.get('run_kind') != 'partial':
         raise ValueError('not a partial run')
+    rev = latest_revision(run_dir)
+    top = rev or run_dir
     dest = Path(results_root or ROOT / 'results') / f'partial-{run["run_id"]}'
     if dest.exists():
         shutil.rmtree(dest)
     dest.mkdir(parents=True)
     files = []
-    for name in PUBLISH:
+    for name in PUBLISH + (['REVISION.md', 'revision.json'] if rev else []):
         if name == 'README.md':
             continue
-        shutil.copy2(run_dir / name, dest / name)
+        src = top / name if (top / name).exists() else run_dir / name
+        shutil.copy2(src, dest / name)
         files.append(name)
     for sub, suffixes in PUBLISH_DIRS.items():
         for p in sorted((run_dir / sub).rglob('*')):
@@ -477,7 +658,8 @@ def publish(run_dir, results_root=None, log=print):
                 files.append(str(rel))
     if any(f.endswith(('.parquet', '.feather')) for f in files):
         raise AssertionError('row-level products must not be published')
-    (dest / 'README.md').write_text(readme_md(run, read_json(run_dir / 'viewing.json'), files))
+    rinfo = read_json(rev / 'revision.json') if rev else None
+    (dest / 'README.md').write_text(readme_md(run, read_json(run_dir / 'viewing.json'), files, rinfo))
     log(f'published {len(files) + 1} files to {dest}')
     return dest
 
@@ -485,17 +667,19 @@ def publish(run_dir, results_root=None, log=print):
 DESCRIPTIONS = {
     'PARTIAL.md': '部分实验标记与范围说明',
     'LIMITATIONS.md': '已知限制',
-    'report.md': '汇总报告（样本、验证指标、线性模型族内暂定选择、增量、画像可用性、严格性边界）',
+    'REVISION.md': '修订说明（未重新拟合；来源与校验）',
+    'revision.json': '修订记录：源文件 sha256、修订代码提交、RMSE 重算校验',
+    'report.md': '汇总报告（指标定义、样本、验证指标、线性模型族内暂定选择、增量与探索性检验、画像可用性、严格性边界）',
     'run.json': 'run_id、git 提交、特征指纹、包版本、种子、读取过滤记录、未运行项',
     'config_resolved.json': '解析后配置（父配置 + scope）与源文件哈希',
     'viewing.json': '首次查看验证指标的实际时间',
     'samples.csv': '各市场 × 期间样本行数、证券数与样本哈希',
     'features.json': '各实验展开列清单与列清单哈希（各模型相同）',
-    'metrics.csv': '基准与每个实验 × K × 模型的最优超参数验证指标（RMSE/MAE/R²_OOS 及相对 MA22、D1 的差）',
-    'scores_all.csv': '全部网格点的验证指标（含收敛与耗时）',
+    'metrics.csv': '基准与每个实验 × K × 模型的最优超参数验证指标（RMSE、MAE、r2_oos_vs_ma22、r2_oos_trainmean 及差值）',
+    'scores_all.csv': '全部网格点的验证指标（含 SSE、两种 R²、收敛与耗时）',
     'selection.json': '线性模型族内按预注册规则的完整选择记录（超参数、R(K)、K*、R(E)、E*、模型）',
-    'k_selection.csv': 'K 选择表',
-    'increments.csv': '增量表：相对 MA22 与 D1 的差、DM-NW 统计量、p 值、置信区间',
+    'k_selection.csv': 'K 选择表（D2 内部）',
+    'increments.csv': '增量表：相对 MA22 与 D1 的差、r2_oos_vs_ma22、DM-NW 统计量、精确 p 值（探索性）、置信区间',
     'groups.csv': '按市值五分位、月末/普通日、K* 簇的分组误差',
     'coefficients.csv': '最优超参数线性模型与 HAR 的标准化系数',
     'cluster_coverage.csv': '按月 × 画像状态的行数与占比（评估样本）',
@@ -505,17 +689,22 @@ DESCRIPTIONS = {
 }
 
 
-def readme_md(run, viewing, files):
+def readme_md(run, viewing, files, revision=None):
     L = [f'# {LABEL}（部分实验，run_kind = partial）', '',
          f'- run_id：`{run["run_id"]}`（目录名 `partial-{run["run_id"]}`；与后续完整实验 run_id 不同）',
          f'- 代码提交：`{run["git"]["commit"]}`；特征：{run["feature_version"]} `{run["feature_fingerprint"]}`',
-         f'- 运行：{run["started"]} → {run["finished"]}；首次查看验证指标：{viewing["first_viewed_at"]}',
-         '- 范围：NYSE、Nasdaq；naive_last、MA22、HAR；D1/D3 × OLS/Ridge/Lasso；D2 × K∈{3,5,8,10} × OLS/Ridge/Lasso；'
-         'T 拟合、V 比较。',
-         '- 未包含：测试集成绩、树模型、历史锚点、walk-forward、盘中模型。K*、E* 为线性模型族内暂定结果，'
-         '不是全部模型中的最终胜者。',
-         '- 行级产物（逐股票日预测、画像、指派表）只保存在本地 `Data/experiments/partial/<run_id>/`，不在本目录。', '',
-         '## 文件', '']
+         f'- 运行：{run["started"]} → {run["finished"]}；首次查看验证指标：{viewing["first_viewed_at"]}']
+    if revision:
+        L.append(f'- 当前版本：修订 {revision["revision"]}（{revision["created"]}，代码提交 `{revision["code_commit"]}`），'
+                 '由原始输出派生、未重新拟合；见 REVISION.md。')
+    L += ['- 范围：NYSE、Nasdaq；naive_last、MA22、HAR；D1/D3 × OLS/Ridge/Lasso；D2 × K∈{3,5,8,10} × OLS/Ridge/Lasso；'
+          'T 拟合、V 比较。',
+          '- 主要 R² 指标为相对 MA22 的 R²_OOS（r2_oos_vs_ma22）；训练均值基准的 R²（r2_oos_trainmean）仅作参考。',
+          '- 验证集上的 DM-NW 检验为探索性，p 值不作确认性证据。',
+          '- 未包含：测试集成绩、树模型、历史锚点、walk-forward、盘中模型。K*、E* 为线性模型族内暂定结果，'
+          '不是全部模型中的最终胜者。',
+          '- 行级产物（逐股票日预测、画像、指派表）只保存在本地 `Data/experiments/partial/<run_id>/`，不在本目录。', '',
+          '## 文件', '']
     for f in ['README.md'] + files:
         desc = DESCRIPTIONS.get(f)
         if desc is None:

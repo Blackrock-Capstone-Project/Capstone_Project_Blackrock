@@ -2,8 +2,10 @@
 
 Definitions (log space, y = log1p(V^A)):
 - RMSE, MAE over scored rows.
-- R2_OOS = 1 - SSE / sum((y - ybar_fit)^2), ybar_fit = mean of y on the fit rows (out-of-sample R2 against the
-  fit-window unconditional mean). Differences against MA22 or a parent are plain differences of these numbers.
+- r2_oos_vs_ma22 = 1 - SSE_model / SSE_MA22 on the same rows: the out-of-sample reduction in squared error relative
+  to the MA22 benchmark (0 for MA22 itself). This is the headline R2.
+- r2_oos_trainmean = 1 - SSE / sum((y - ybar_fit)^2), ybar_fit = mean of y on the fit rows. Because y varies
+  mostly in cross-sectional level, this is ~0.93 even for MA22; it is reported for reference only.
 - DM-NW: d_t = cross-sectional mean over date t of (e_a^2 - e_b^2); statistic = mean(d) / sqrt(LRV / T) with a
   Bartlett-kernel Newey-West LRV, bandwidth floor(4 (T/100)^(2/9)); two-sided normal p-value. Negative = a better.
   Interpretation only; never used for selection.
@@ -14,12 +16,20 @@ import numpy as np
 import pandas as pd
 
 
+def sse(pred, y):
+    return float(np.sum((np.asarray(pred, float) - np.asarray(y, float)) ** 2))
+
+
+def r2_vs(sse_model, sse_benchmark):
+    return 1 - sse_model / sse_benchmark
+
+
 def metrics(y, pred, ybar_fit):
     e = np.asarray(pred, float) - np.asarray(y, float)
     sse = float((e ** 2).sum())
     sst = float(((np.asarray(y, float) - ybar_fit) ** 2).sum())
     return dict(n=int(len(e)), rmse=math.sqrt(sse / len(e)), mae=float(np.abs(e).mean()),
-                r2_oos=1 - sse / sst if sst > 0 else float('nan'))
+                r2_oos_trainmean=1 - sse / sst if sst > 0 else float('nan'))
 
 
 def nw_bandwidth(t):
