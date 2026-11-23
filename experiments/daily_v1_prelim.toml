@@ -1,0 +1,11 @@
+# Partial run (design M10): "基准与线性模型初步验证结果".
+# Inherits every definition from daily_v1.toml and may only narrow scope; any other key is rejected.
+# Fit on T, score on V; the test period is filtered out at read time and never fitted, scored or shown.
+extends = "daily_v1.toml"
+run_kind = "partial"
+title = "基准与线性模型初步验证结果"
+
+[scope]
+models = ["ols", "ridge", "lasso"]
+phase = "official_selection"
+periods = ["train", "valid"]

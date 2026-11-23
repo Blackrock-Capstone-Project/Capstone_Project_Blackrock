@@ -121,6 +121,19 @@ D2 与 D3 统一使用 `pf_lshare`、`pf_dev_std`（features-v2，`e_s` 为 ln �
 
 `experiment.py`（配置解析、校验、哈希）、`data.py`（样本、切分、锚点与折）、`preprocess.py`、`cluster.py`、`models.py`（基准与六类模型统一接口）、`pipeline.py`（`fit_daily(config, 窗口)` = 预处理 + 聚类 + 模型，是唯一拟合入口）、`selection.py`（锚点选择规则）、`stage2.py`（walk-forward 与 g_b）、`evaluate.py`（指标、DM-NW、分组、增量）、`__main__.py`。
 
+### M10 部分实验：基准与线性模型初步验证（2026-11-23 加入，执行优先级调整）
+
+目的：为汇报先产出可引用的固定结果。研究定义、D1/D2/D3、候选空间与选择规则均不变；本节只规定一次**部分实验**的范围、标识与发布。
+
+- **范围**：M5 中“官方选择”一行的子集。NYSE、Nasdaq 分别：基准 naive_last、MA22、HAR；D1、D3 × {OLS, Ridge, Lasso}；D2 × K∈{3,5,8,10} × {OLS, Ridge, Lasso}。预处理、聚类、模型在 T = `[2022-04-01, 2025-01-01)` 拟合，在 V = `[2025-01-01, 2025-07-01)` 打分。不运行树模型、历史锚点、walk-forward、g_b、T∪V 重训与测试评估。
+- **配置继承与覆盖**：`experiments/daily_v1_prelim.toml` 以 `extends = "daily_v1.toml"` 继承完整配置；`daily_v1.toml` 不改。子配置只允许以下键：`extends`、`run_kind`（必须为 `"partial"`）、`title`、`[scope]` 中的 `models`（必须是父配置 `[models]` 的子集）、`phase`（只允许 `"official_selection"`）、`periods`（只允许 `["train","valid"]` 的子集，且必须含两者）。其他任何键（特征、实验、K、网格、切分、选择参数、种子等）出现即报错，即子配置只能**缩小**范围，不能改写定义。解析结果 = 父配置全部内容 + `scope` + `run_kind`，并记录父、子文件的 sha256。
+- **标识**：`run_id = sha256(run_kind + 解析后配置 + 特征指纹 + git 提交)[:12]`，`run_kind` 进入哈希，部分实验与完整实验的 run_id 必不相同。运行目录 `Data/experiments/partial/<run_id>/`（含 `PARTIAL.md` 标记），每个 json/csv 都带 `run_kind = partial`；完整实验使用 `Data/experiments/<run_id>/`。
+- **测试集隔离（读取过滤方式）**：日频特征按 `daily/<市场>/<年>.parquet` 分区存储，本次不为物理隔离重构存储。读取时：起始年份晚于 `test_start` 的文件不打开（2026.parquet）；跨界文件（2025.parquet）用 pyarrow `filters=[('date','<',test_start)]` 读取，跨界文件会被物理读取，但 `date ≥ test_start` 的行在转换为 pandas 之前即被丢弃，不进入任何 DataFrame；画像表为单文件，按 `month < test_start 所在月` 同样过滤。读入后再断言 `max(date) < test_start`。因此 S 的行不被拟合、打分或展示；运行记录写明上述过滤方式。
+- **线性模型族内的选择**：按 M7 规则在 {OLS, Ridge, Lasso} 内执行，得到“线性模型族内暂定”的 K* 与 E*（即 M7 第 7 条“按模型族的同规则结果”中的线性一族），不是官方 C_final，不宣称全部模型中的胜者。
+- **验证结果的查看时间**：运行过程只在控制台输出进度与耗时，不输出指标；首次查看指标通过 `view` 子命令进行，该命令记录实际查看时间（`viewing.json`，只写一次）。此后候选空间若有任何修改，须另开 change 并在报告中披露。
+- **发布**：`publish` 把汇总文件复制到受版本控制的 `results/partial-<run_id>/`：汇总指标、选择记录、K 选择、样本数量与哈希、特征列清单与配置、预处理与聚类参数（窗口级参数，非行级）、聚类覆盖与诊断、耗时、查看时间、已知限制与 README。逐股票日预测、画像、指派表与其他行级产物只留在 `Data/`，不进入 Git。
+- **与后续完整实验的对照**：完整实验在相同输入（特征指纹）、相同解析后父配置、相同包版本与相同代码下，应复现本批相同单元格（市场 × 实验 × 模型 × K × 超参数）的指标与参数；完整实验运行时作为复现检查执行并报告差异。代码版本或依赖版本不同时不承诺逐位一致，只报告差异及原因。
+
 ## Risks / Trade-offs
 
 - [验证期短，DM 功效低] → 报告置信区间；不以不显著作为"无效"的证明。

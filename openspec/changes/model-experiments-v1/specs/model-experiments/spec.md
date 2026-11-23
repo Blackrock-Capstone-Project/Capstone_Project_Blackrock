@@ -87,6 +87,21 @@ g_b SHALL 在 2023Q3–2024Q4 的 walk-forward 残差上拟合，在 2025Q1–Q2
 - **WHEN** 生成增量表
 - **THEN** 每个模型族一行，含 DM 统计量与 p 值
 
+### Requirement: Partial experiment runs
+系统 SHALL 支持以子配置 `extends` 完整配置的部分实验。子配置 MUST 只能缩小范围（`run_kind="partial"`、`scope.models` 为父配置模型子集、`phase="official_selection"`、`periods` 为 train 与 valid），出现任何改写定义的键 MUST 报错；完整配置文件 MUST NOT 因部分实验修改。`run_kind` SHALL 进入 `run_id`，部分实验写入 `Data/experiments/partial/<run_id>/` 并在每个记录中标明 `run_kind=partial`。部分实验 SHALL 在读取时按日期把数据限制在 T 与 V：起始年份晚于 `test_start` 的分区不打开，跨界分区以行过滤读取且 `date ≥ test_start` 的行不进入内存数据框，读入后断言；运行记录 SHALL 写明该过滤方式。部分实验的 K* 与 E* SHALL 标注为所含模型族内的暂定结果，MUST NOT 表述为全部模型的最终选择。首次查看验证指标的实际时间 SHALL 被记录。发布到 Git 的结果 SHALL 只含汇总文件，MUST NOT 含逐股票日预测、画像或指派表。后续完整实验 SHALL 对相同单元格执行复现检查；只在输入、解析后父配置、代码与依赖版本均相同的条件下要求一致，否则报告差异。
+
+#### Scenario: Override that changes a definition
+- **WHEN** 子配置包含 `[clustering] k_candidates = [3, 5]`
+- **THEN** 解析失败并指出该键
+
+#### Scenario: Distinct run identity
+- **WHEN** 部分实验与完整实验使用同一提交、同一特征版本
+- **THEN** 两者 run_id 不同，目录不同
+
+#### Scenario: Test rows never loaded
+- **WHEN** 扰动 `date ≥ test_start` 的全部行（标签与特征）
+- **THEN** 部分实验的全部 artifact、指标与预测不变
+
 ### Requirement: Reproducible runs
 `run_id` SHALL 由解析后配置、特征指纹与 git 提交确定；工作区有未提交改动时 MUST 拒绝正式运行。运行目录 SHALL 保存配置、包版本、种子、样本哈希、聚类与预处理 artifact、各锚点选择记录、预测、指标与报告。相同 `run_id` 重跑 MUST 得到逐位相同的 artifact 与预测。
 
