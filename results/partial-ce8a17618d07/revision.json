@@ -1,0 +1,24 @@
+{
+  "revision": "rev1",
+  "created": "2026-11-23T00:45:46-05:00",
+  "source_run_id": "ce8a17618d07",
+  "source_commit": "a97a1b9bc548fdd6c0ee02511dc93d6464d70407",
+  "code_commit": "4daa6ef0d72e3c4c0f72fdf4df8c87fa21a04f60",
+  "code_dirty": false,
+  "refit": false,
+  "source_files_sha256": {
+    "scores_all.csv": "7e60da8112001ecdf921c7dc3d1ffc0b1832c17160cb37d1874b1022e1c995ed",
+    "metrics.csv": "8a889aa5103a1882dc69bec4657beebd9bf4a712114ab217cda74fbfd84d88e6",
+    "increments.csv": "6edfbc9b7ef61977718412af67b18c2b2631ab5ad215dad20d385218202fc4f5",
+    "selection.json": "92d445228cfeb8c4427dae9de481004bc852ad691a7a869ce4336dc87b14a1f5",
+    "predictions/NASDAQ.parquet": "13a71d47ba9fb4bb336f9230f7e06480a84fc14963be3da1463690b4ae158148",
+    "predictions/NYSE.parquet": "559a450dfd034fbf5691700e54a1c3be337301b89da87285837b32d31d028474"
+  },
+  "rmse_reproduction_max_rel_error": 1.241780277897151e-10,
+  "changes": [
+    "增补相对 MA22 的样本外 R²：r2_oos_vs_ma22 = 1 − SSE/SSE(MA22)，SSE 由已保存的验证集逐行预测重新求和得到（新增 sse 列）。",
+    "原 r2_oos（训练均值基准）更名为 r2_oos_trainmean；相应差值列更名为 d_r2_oos_trainmean_vs_*。数值不变。",
+    "report.md：p 值低于 0.001 显示为 “<0.001”；K* 表述为 D2 内部按最小 K 规则的设置（不表示误差最低）；E* = D1 表述为“D2/D3 的增益未超过 0.5% 容忍度”而非“D1 误差最低”；新增“验证集检验的性质：探索性”一节。",
+    "LIMITATIONS.md：增补 R² 口径、检验探索性与网格端点说明。"
+  ]
+}

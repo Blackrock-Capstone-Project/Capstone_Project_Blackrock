@@ -3,7 +3,10 @@
 - run_id：`ce8a17618d07`（目录名 `partial-ce8a17618d07`；与后续完整实验 run_id 不同）
 - 代码提交：`a97a1b9bc548fdd6c0ee02511dc93d6464d70407`；特征：features-v2 `40fefddda0b3933c3f722b62061b126368b2453be6bbff632f44bb091927e1b4`
 - 运行：2026-11-23T00:37:09-05:00 → 2026-11-23T00:38:42-05:00；首次查看验证指标：2026-11-23T00:38:51-05:00
+- 当前版本：修订 rev1（2026-11-23T00:45:46-05:00，代码提交 `4daa6ef0d72e3c4c0f72fdf4df8c87fa21a04f60`），由原始输出派生、未重新拟合；见 REVISION.md。
 - 范围：NYSE、Nasdaq；naive_last、MA22、HAR；D1/D3 × OLS/Ridge/Lasso；D2 × K∈{3,5,8,10} × OLS/Ridge/Lasso；T 拟合、V 比较。
+- 主要 R² 指标为相对 MA22 的 R²_OOS（r2_oos_vs_ma22）；训练均值基准的 R²（r2_oos_trainmean）仅作参考。
+- 验证集上的 DM-NW 检验为探索性，p 值不作确认性证据。
 - 未包含：测试集成绩、树模型、历史锚点、walk-forward、盘中模型。K*、E* 为线性模型族内暂定结果，不是全部模型中的最终胜者。
 - 行级产物（逐股票日预测、画像、指派表）只保存在本地 `Data/experiments/partial/<run_id>/`，不在本目录。
 
@@ -12,23 +15,25 @@
 - `README.md`：本文件
 - `PARTIAL.md`：部分实验标记与范围说明
 - `LIMITATIONS.md`：已知限制
-- `report.md`：汇总报告（样本、验证指标、线性模型族内暂定选择、增量、画像可用性、严格性边界）
+- `report.md`：汇总报告（指标定义、样本、验证指标、线性模型族内暂定选择、增量与探索性检验、画像可用性、严格性边界）
 - `run.json`：run_id、git 提交、特征指纹、包版本、种子、读取过滤记录、未运行项
 - `config_resolved.json`：解析后配置（父配置 + scope）与源文件哈希
 - `viewing.json`：首次查看验证指标的实际时间
 - `samples.csv`：各市场 × 期间样本行数、证券数与样本哈希
 - `features.json`：各实验展开列清单与列清单哈希（各模型相同）
-- `metrics.csv`：基准与每个实验 × K × 模型的最优超参数验证指标（RMSE/MAE/R²_OOS 及相对 MA22、D1 的差）
-- `scores_all.csv`：全部网格点的验证指标（含收敛与耗时）
+- `metrics.csv`：基准与每个实验 × K × 模型的最优超参数验证指标（RMSE、MAE、r2_oos_vs_ma22、r2_oos_trainmean 及差值）
+- `scores_all.csv`：全部网格点的验证指标（含 SSE、两种 R²、收敛与耗时）
 - `selection.json`：线性模型族内按预注册规则的完整选择记录（超参数、R(K)、K*、R(E)、E*、模型）
-- `k_selection.csv`：K 选择表
-- `increments.csv`：增量表：相对 MA22 与 D1 的差、DM-NW 统计量、p 值、置信区间
+- `k_selection.csv`：K 选择表（D2 内部）
+- `increments.csv`：增量表：相对 MA22 与 D1 的差、r2_oos_vs_ma22、DM-NW 统计量、精确 p 值（探索性）、置信区间
 - `groups.csv`：按市值五分位、月末/普通日、K* 簇的分组误差
 - `coefficients.csv`：最优超参数线性模型与 HAR 的标准化系数
 - `cluster_coverage.csv`：按月 × 画像状态的行数与占比（评估样本）
 - `cluster_coverage_summary.csv`：按期间 × 画像状态的覆盖汇总
 - `cluster_sizes.csv`：各 K 的簇规模（拟合证券-月、训练/验证行）与中心
 - `timing.json`：耗时（加载、聚类与诊断、每次拟合）
+- `REVISION.md`：修订说明（未重新拟合；来源与校验）
+- `revision.json`：修订记录：源文件 sha256、修订代码提交、RMSE 重算校验
 - `cluster_diagnostics/NASDAQ_K10.json`：聚类诊断（种子 ARI、轮廓、转移率、η²、市值交叉表、画像相关与特征值）
 - `cluster_diagnostics/NASDAQ_K10_mcap_quintile_crosstab.csv`：聚类诊断（种子 ARI、轮廓、转移率、η²、市值交叉表、画像相关与特征值）
 - `cluster_diagnostics/NASDAQ_K3.json`：聚类诊断（种子 ARI、轮廓、转移率、η²、市值交叉表、画像相关与特征值）
