@@ -2,9 +2,9 @@
 
 - [x] 0.1 `experiments/daily_v1_prelim.toml`（`extends` 完整配置，只缩小范围）；继承与覆盖校验；`run_kind` 进入 run_id；`Data/experiments/partial/<run_id>/`
 - [x] 0.2 读取时按日期限制在 T、V（不打开 2026 分区，跨界分区行过滤，读入后断言）；测试：扰动 S 行不改变结果
-- [ ] 0.3 测试通过后提交代码，再运行：NYSE、Nasdaq × {naive_last, MA22, HAR, D1/D3 × OLS/Ridge/Lasso, D2 × K∈{3,5,8,10} × OLS/Ridge/Lasso}，T 拟合、V 打分
-- [ ] 0.4 `view` 记录首次查看验证指标的实际时间；线性模型族内暂定 K*、E*
-- [ ] 0.5 `publish` 汇总结果到 `results/partial-<run_id>/`（不含行级产物）并本地提交
+- [x] 0.3 测试通过后提交代码，再运行：NYSE、Nasdaq × {naive_last, MA22, HAR, D1/D3 × OLS/Ridge/Lasso, D2 × K∈{3,5,8,10} × OLS/Ridge/Lasso}，T 拟合、V 打分
+- [x] 0.4 `view` 记录首次查看验证指标的实际时间；线性模型族内暂定 K*、E*
+- [x] 0.5 `publish` 汇总结果到 `results/partial-<run_id>/`（不含行级产物）并本地提交
 
 ## 1. 配置与数据
 

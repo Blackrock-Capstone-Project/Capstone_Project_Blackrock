@@ -1,0 +1,250 @@
+{
+  "load_profiles_s": 0.05951783399996202,
+  "markets": {
+    "NYSE": {
+      "load_and_prepare_s": 1.2073188340000343,
+      "clustering_and_diagnostics_s": 19.668807917000095,
+      "kmeans_fit_s": {
+        "K3": 0.13863075000017488,
+        "K5": 0.2560113749998436,
+        "K8": 0.6640285409998796,
+        "K10": 1.220424082999898
+      },
+      "model_fits_s": 17.161076587999332,
+      "fits": [
+        {
+          "experiment": "D1",
+          "K": null,
+          "model": "ols",
+          "seconds": 0.29066833299998507
+        },
+        {
+          "experiment": "D1",
+          "K": null,
+          "model": "ridge",
+          "seconds": 0.3224104169999009
+        },
+        {
+          "experiment": "D1",
+          "K": null,
+          "model": "lasso",
+          "seconds": 0.430269583999916
+        },
+        {
+          "experiment": "D2",
+          "K": 3,
+          "model": "ols",
+          "seconds": 0.911751041999878
+        },
+        {
+          "experiment": "D2",
+          "K": 3,
+          "model": "ridge",
+          "seconds": 0.7523438339999302
+        },
+        {
+          "experiment": "D2",
+          "K": 3,
+          "model": "lasso",
+          "seconds": 0.9244958750000478
+        },
+        {
+          "experiment": "D2",
+          "K": 5,
+          "model": "ols",
+          "seconds": 1.1034345000000485
+        },
+        {
+          "experiment": "D2",
+          "K": 5,
+          "model": "ridge",
+          "seconds": 0.8586219999999685
+        },
+        {
+          "experiment": "D2",
+          "K": 5,
+          "model": "lasso",
+          "seconds": 1.1303741670001273
+        },
+        {
+          "experiment": "D2",
+          "K": 8,
+          "model": "ols",
+          "seconds": 1.6689932089998365
+        },
+        {
+          "experiment": "D2",
+          "K": 8,
+          "model": "ridge",
+          "seconds": 0.9937229170000137
+        },
+        {
+          "experiment": "D2",
+          "K": 8,
+          "model": "lasso",
+          "seconds": 1.3751890419998745
+        },
+        {
+          "experiment": "D2",
+          "K": 10,
+          "model": "ols",
+          "seconds": 2.3661867920000077
+        },
+        {
+          "experiment": "D2",
+          "K": 10,
+          "model": "ridge",
+          "seconds": 1.1307880419999492
+        },
+        {
+          "experiment": "D2",
+          "K": 10,
+          "model": "lasso",
+          "seconds": 1.4504749169998377
+        },
+        {
+          "experiment": "D3",
+          "K": null,
+          "model": "ols",
+          "seconds": 0.411216333000084
+        },
+        {
+          "experiment": "D3",
+          "K": null,
+          "model": "ridge",
+          "seconds": 0.4299410839998927
+        },
+        {
+          "experiment": "D3",
+          "K": null,
+          "model": "lasso",
+          "seconds": 0.6101945000000342
+        }
+      ]
+    },
+    "NASDAQ": {
+      "load_and_prepare_s": 1.869064291000086,
+      "clustering_and_diagnostics_s": 25.102564291999897,
+      "kmeans_fit_s": {
+        "K3": 0.1756067090000215,
+        "K5": 0.2662859170000047,
+        "K8": 0.9254908329999125,
+        "K10": 1.2861266659999728
+      },
+      "model_fits_s": 23.908402998000156,
+      "fits": [
+        {
+          "experiment": "D1",
+          "K": null,
+          "model": "ols",
+          "seconds": 0.41209024999989197
+        },
+        {
+          "experiment": "D1",
+          "K": null,
+          "model": "ridge",
+          "seconds": 0.4544217079999271
+        },
+        {
+          "experiment": "D1",
+          "K": null,
+          "model": "lasso",
+          "seconds": 0.6143089160000272
+        },
+        {
+          "experiment": "D2",
+          "K": 3,
+          "model": "ols",
+          "seconds": 1.221467500000017
+        },
+        {
+          "experiment": "D2",
+          "K": 3,
+          "model": "ridge",
+          "seconds": 1.066903375000038
+        },
+        {
+          "experiment": "D2",
+          "K": 3,
+          "model": "lasso",
+          "seconds": 1.3306913330000043
+        },
+        {
+          "experiment": "D2",
+          "K": 5,
+          "model": "ols",
+          "seconds": 1.4882687909998822
+        },
+        {
+          "experiment": "D2",
+          "K": 5,
+          "model": "ridge",
+          "seconds": 1.2185833749999802
+        },
+        {
+          "experiment": "D2",
+          "K": 5,
+          "model": "lasso",
+          "seconds": 1.6171963750000486
+        },
+        {
+          "experiment": "D2",
+          "K": 8,
+          "model": "ols",
+          "seconds": 2.363987624999936
+        },
+        {
+          "experiment": "D2",
+          "K": 8,
+          "model": "ridge",
+          "seconds": 1.4285979169999337
+        },
+        {
+          "experiment": "D2",
+          "K": 8,
+          "model": "lasso",
+          "seconds": 1.958766624999953
+        },
+        {
+          "experiment": "D2",
+          "K": 10,
+          "model": "ols",
+          "seconds": 2.9419987080000283
+        },
+        {
+          "experiment": "D2",
+          "K": 10,
+          "model": "ridge",
+          "seconds": 1.654636458000141
+        },
+        {
+          "experiment": "D2",
+          "K": 10,
+          "model": "lasso",
+          "seconds": 2.0694470830001137
+        },
+        {
+          "experiment": "D3",
+          "K": null,
+          "model": "ols",
+          "seconds": 0.5866298750001988
+        },
+        {
+          "experiment": "D3",
+          "K": null,
+          "model": "ridge",
+          "seconds": 0.6125504589999764
+        },
+        {
+          "experiment": "D3",
+          "K": null,
+          "model": "lasso",
+          "seconds": 0.8678566250000586
+        }
+      ]
+    }
+  },
+  "total_s": 93.2394508750001,
+  "machine": "arm64",
+  "processor": "arm"
+}

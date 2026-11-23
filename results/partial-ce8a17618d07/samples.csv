@@ -1,0 +1,5 @@
+run_kind,market,period,stage,n_rows,n_securities,date_min,date_max,sample_hash
+partial,NYSE,train,daily,1071438,1865,2022-04-01,2024-12-31,c107e79e15370602c488aeb587d0ce84a4bd67398fcc2568da30bff569ec8a4b
+partial,NYSE,valid,daily,186288,1627,2025-01-02,2025-06-30,4bc160a41f6d82401a8b7b85cfa94ee187efb2a136756847c60479f9efa9648d
+partial,NASDAQ,train,daily,1533833,2888,2022-04-01,2024-12-31,0ae44b5f35e7b579f38056b81e362b9c09e864be45f155517cfd94a2a17c7a58
+partial,NASDAQ,valid,daily,249186,2226,2025-01-02,2025-06-30,2cf6f160eb3c0e1ad8ddaac9d67bcc103f1674dd458168f97f2d8f2bd8dcd157

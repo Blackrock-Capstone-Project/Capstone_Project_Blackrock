@@ -1,0 +1,87 @@
+{
+  "run_kind": "partial",
+  "experiments": {
+    "D1": {
+      "columns": [
+        "a_last",
+        "a_last_age",
+        "a_ma5",
+        "a_ma22",
+        "d_last",
+        "d_last_age",
+        "d_ma22",
+        "logmcap_lag1",
+        "dow",
+        "month_end",
+        "quarter_end",
+        "opex"
+      ],
+      "column_hash": "3cee04ef5b3a24a0bf4b95d5ba01c43b1b0ea7bc3db9883cbeee2b1da6584356",
+      "models": {
+        "ols": "3cee04ef5b3a24a0bf4b95d5ba01c43b1b0ea7bc3db9883cbeee2b1da6584356",
+        "ridge": "3cee04ef5b3a24a0bf4b95d5ba01c43b1b0ea7bc3db9883cbeee2b1da6584356",
+        "lasso": "3cee04ef5b3a24a0bf4b95d5ba01c43b1b0ea7bc3db9883cbeee2b1da6584356"
+      }
+    },
+    "D2": {
+      "columns": [
+        "a_last",
+        "a_last_age",
+        "a_ma5",
+        "a_ma22",
+        "d_last",
+        "d_last_age",
+        "d_ma22",
+        "logmcap_lag1",
+        "dow",
+        "month_end",
+        "quarter_end",
+        "opex",
+        "cluster_id"
+      ],
+      "column_hash": "19ccb0275a43e8a71537eed7bb97ebe74eb3c6505704cb217e3513718972a308",
+      "models": {
+        "ols": "19ccb0275a43e8a71537eed7bb97ebe74eb3c6505704cb217e3513718972a308",
+        "ridge": "19ccb0275a43e8a71537eed7bb97ebe74eb3c6505704cb217e3513718972a308",
+        "lasso": "19ccb0275a43e8a71537eed7bb97ebe74eb3c6505704cb217e3513718972a308"
+      }
+    },
+    "D3": {
+      "columns": [
+        "a_last",
+        "a_last_age",
+        "a_ma5",
+        "a_ma22",
+        "d_last",
+        "d_last_age",
+        "d_ma22",
+        "logmcap_lag1",
+        "dow",
+        "month_end",
+        "quarter_end",
+        "opex",
+        "pf_lshare",
+        "pf_dev_std"
+      ],
+      "column_hash": "9c159cdee1aff7fa45671edd7a8ff25e8d105c728f0123b2590e24c952bee6f6",
+      "models": {
+        "ols": "9c159cdee1aff7fa45671edd7a8ff25e8d105c728f0123b2590e24c952bee6f6",
+        "ridge": "9c159cdee1aff7fa45671edd7a8ff25e8d105c728f0123b2590e24c952bee6f6",
+        "lasso": "9c159cdee1aff7fa45671edd7a8ff25e8d105c728f0123b2590e24c952bee6f6"
+      }
+    }
+  },
+  "baselines": {
+    "naive_last": "a_last",
+    "ma22": "a_ma22",
+    "har": [
+      "a_last",
+      "a_ma5",
+      "a_ma22",
+      "dow",
+      "month_end",
+      "quarter_end",
+      "opex"
+    ]
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "market": "NASDAQ",
+  "window": [
+    "2022-04-01",
+    "2025-01-01"
+  ],
+  "k": 3,
+  "seed": 20261122,
+  "n_init": 20,
+  "algorithm": "k-means++ / lloyd, single thread",
+  "label_rule": "renumbered by centre pf_lshare ascending; identifiers only",
+  "categories": [
+    "0",
+    "1",
+    "2",
+    "unassigned"
+  ],
+  "linear_reference": "2",
+  "n_security_months": 74917,
+  "sizes": [
+    11652,
+    14641,
+    48624
+  ],
+  "inertia": 23127.956982374788,
+  "centers_z": [
+    [
+      -1.7278635242022617,
+      1.99896960133366
+    ],
+    [
+      -0.744068963932381,
+      0.3301082674094588
+    ],
+    [
+      0.63612249221249,
+      -0.5765113441557868
+    ]
+  ],
+  "centers_winsorized": [
+    [
+      -5.639742850402217,
+      1.6030796954056479
+    ],
+    [
+      -4.2422088595668255,
+      0.8260190635086773
+    ],
+    [
+      -2.28157139345407,
+      0.4038758968283751
+    ]
+  ],
+  "preprocessing": {
+    "columns": [
+      "pf_lshare",
+      "pf_dev_std"
+    ],
+    "winsor": {
+      "q": [
+        0.01,
+        0.99
+      ],
+      "columns": [
+        "pf_lshare",
+        "pf_dev_std"
+      ],
+      "lo": [
+        -6.859083968058358,
+        0.2711029872129663
+      ],
+      "hi": [
+        -1.4629525547532312,
+        2.221249759802972
+      ]
+    },
+    "standardize": {
+      "mean": [
+        -3.185218192393474,
+        0.6723129804128251
+      ],
+      "scale": [
+        1.4205547044822153,
+        0.4656232462824045
+      ]
+    }
+  },
+  "fit_data_hash": "9ec48e85bb2d74ec7b95c6973debb6e8b7a7792d8e6b7cd009305aeb9b36c0e1",
+  "feature_version": "features-v2",
+  "feature_fingerprint": "40fefddda0b3933c3f722b62061b126368b2453be6bbff632f44bb091927e1b4",
+  "profile_spec": {
+    "window": 126,
+    "min_obs": 60,
+    "min_pairs": 50,
+    "clip": 4.0,
+    "mad_scale": 1.4826,
+    "eps": 1e-06
+  },
+  "run_id": "ce8a17618d07",
+  "run_kind": "partial"
+}

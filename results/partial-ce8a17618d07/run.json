@@ -1,0 +1,117 @@
+{
+  "run_id": "ce8a17618d07",
+  "run_kind": "partial",
+  "label": "基准与线性模型初步验证结果",
+  "title": "基准与线性模型初步验证结果",
+  "scope": {
+    "models": [
+      "ols",
+      "ridge",
+      "lasso"
+    ],
+    "phase": "official_selection",
+    "periods": [
+      "train",
+      "valid"
+    ]
+  },
+  "started": "2026-11-23T00:37:09-05:00",
+  "finished": "2026-11-23T00:38:42-05:00",
+  "git": {
+    "commit": "a97a1b9bc548fdd6c0ee02511dc93d6464d70407",
+    "dirty": false
+  },
+  "feature_version": "features-v2",
+  "feature_fingerprint": "40fefddda0b3933c3f722b62061b126368b2453be6bbff632f44bb091927e1b4",
+  "seed": 20261122,
+  "versions": {
+    "python": "3.13.1",
+    "platform": "macOS-15.6.1-arm64-arm-64bit-Mach-O",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.17.1",
+    "pyarrow": "26.0.1"
+  },
+  "read_log": {
+    "method": "daily/<market>/<year>.parquet: files starting on/after test_start are not opened; other files are read with pyarrow filters [date < test_start], so test rows are dropped before any pandas frame exists (a straddling file is still physically read). profiles.parquet: pyarrow filter month < month(test_start). After reading, max(date) < test_start is asserted.",
+    "profiles": {
+      "file": "profiles/profiles.parquet",
+      "opened": true,
+      "rows_kept": 221296,
+      "method": "pyarrow filter month < 2025-07"
+    },
+    "NYSE": [
+      {
+        "file": "daily/NYSE/2022.parquet",
+        "opened": true,
+        "rows_kept": 504421,
+        "method": "pyarrow filter date < 2025-07-01"
+      },
+      {
+        "file": "daily/NYSE/2023.parquet",
+        "opened": true,
+        "rows_kept": 466363,
+        "method": "pyarrow filter date < 2025-07-01"
+      },
+      {
+        "file": "daily/NYSE/2024.parquet",
+        "opened": true,
+        "rows_kept": 447652,
+        "method": "pyarrow filter date < 2025-07-01"
+      },
+      {
+        "file": "daily/NYSE/2025.parquet",
+        "opened": true,
+        "rows_kept": 211454,
+        "method": "pyarrow filter date < 2025-07-01"
+      },
+      {
+        "file": "daily/NYSE/2026.parquet",
+        "opened": false,
+        "rows_kept": 0,
+        "method": "not opened (starts on/after end)"
+      }
+    ],
+    "NASDAQ": [
+      {
+        "file": "daily/NASDAQ/2022.parquet",
+        "opened": true,
+        "rows_kept": 902914,
+        "method": "pyarrow filter date < 2025-07-01"
+      },
+      {
+        "file": "daily/NASDAQ/2023.parquet",
+        "opened": true,
+        "rows_kept": 850974,
+        "method": "pyarrow filter date < 2025-07-01"
+      },
+      {
+        "file": "daily/NASDAQ/2024.parquet",
+        "opened": true,
+        "rows_kept": 814338,
+        "method": "pyarrow filter date < 2025-07-01"
+      },
+      {
+        "file": "daily/NASDAQ/2025.parquet",
+        "opened": true,
+        "rows_kept": 386176,
+        "method": "pyarrow filter date < 2025-07-01"
+      },
+      {
+        "file": "daily/NASDAQ/2026.parquet",
+        "opened": false,
+        "rows_kept": 0,
+        "method": "not opened (starts on/after end)"
+      }
+    ]
+  },
+  "not_run": [
+    "tree models (lgbm, xgb, catboost)",
+    "rolling-origin anchors",
+    "walk-forward yD_hat",
+    "intraday g_b",
+    "T∪V refit",
+    "test-set evaluation"
+  ]
+}

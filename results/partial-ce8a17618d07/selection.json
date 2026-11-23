@@ -1,0 +1,360 @@
+{
+  "run_kind": "partial",
+  "label": "基准与线性模型初步验证结果",
+  "markets": {
+    "NYSE": {
+      "model_families": [
+        "lasso",
+        "ols",
+        "ridge"
+      ],
+      "tolerance": 0.005,
+      "metric": "rmse",
+      "best_hyperparameters": [
+        {
+          "experiment": "D1",
+          "model": "lasso",
+          "K": null,
+          "hp_id": "alpha=0.0001",
+          "rmse": 0.40159855749689305
+        },
+        {
+          "experiment": "D1",
+          "model": "ols",
+          "K": null,
+          "hp_id": "default",
+          "rmse": 0.40160157819620235
+        },
+        {
+          "experiment": "D1",
+          "model": "ridge",
+          "K": null,
+          "hp_id": "alpha=0.1",
+          "rmse": 0.4016015867696934
+        },
+        {
+          "experiment": "D2",
+          "model": "lasso",
+          "K": 3.0,
+          "hp_id": "alpha=0.0001",
+          "rmse": 0.40132448597484194
+        },
+        {
+          "experiment": "D2",
+          "model": "lasso",
+          "K": 5.0,
+          "hp_id": "alpha=0.0001",
+          "rmse": 0.40126641126069995
+        },
+        {
+          "experiment": "D2",
+          "model": "lasso",
+          "K": 8.0,
+          "hp_id": "alpha=0.0001",
+          "rmse": 0.4011831209891612
+        },
+        {
+          "experiment": "D2",
+          "model": "lasso",
+          "K": 10.0,
+          "hp_id": "alpha=0.0001",
+          "rmse": 0.4010722665168781
+        },
+        {
+          "experiment": "D2",
+          "model": "ols",
+          "K": 3.0,
+          "hp_id": "default",
+          "rmse": 0.4013282962547549
+        },
+        {
+          "experiment": "D2",
+          "model": "ols",
+          "K": 5.0,
+          "hp_id": "default",
+          "rmse": 0.40126913286022836
+        },
+        {
+          "experiment": "D2",
+          "model": "ols",
+          "K": 8.0,
+          "hp_id": "default",
+          "rmse": 0.4011820205600608
+        },
+        {
+          "experiment": "D2",
+          "model": "ols",
+          "K": 10.0,
+          "hp_id": "default",
+          "rmse": 0.4010751036652181
+        },
+        {
+          "experiment": "D2",
+          "model": "ridge",
+          "K": 3.0,
+          "hp_id": "alpha=0.1",
+          "rmse": 0.40132830309351814
+        },
+        {
+          "experiment": "D2",
+          "model": "ridge",
+          "K": 5.0,
+          "hp_id": "alpha=0.1",
+          "rmse": 0.4012691395209014
+        },
+        {
+          "experiment": "D2",
+          "model": "ridge",
+          "K": 8.0,
+          "hp_id": "alpha=0.1",
+          "rmse": 0.40118202637965783
+        },
+        {
+          "experiment": "D2",
+          "model": "ridge",
+          "K": 10.0,
+          "hp_id": "alpha=0.1",
+          "rmse": 0.40107510804980473
+        },
+        {
+          "experiment": "D3",
+          "model": "lasso",
+          "K": null,
+          "hp_id": "alpha=0.001",
+          "rmse": 0.4006862897969703
+        },
+        {
+          "experiment": "D3",
+          "model": "ols",
+          "K": null,
+          "hp_id": "default",
+          "rmse": 0.4007380846580201
+        },
+        {
+          "experiment": "D3",
+          "model": "ridge",
+          "K": null,
+          "hp_id": "alpha=100",
+          "rmse": 0.4007380009820533
+        }
+      ],
+      "K": {
+        "R": {
+          "3": 0.40132448597484194,
+          "5": 0.40126641126069995,
+          "8": 0.4011820205600608,
+          "10": 0.4010722665168781
+        },
+        "limit": 0.40307762784946244,
+        "K_star": 3
+      },
+      "experiment": {
+        "R": {
+          "D1": 0.40159855749689305,
+          "D2": 0.40132448597484194,
+          "D3": 0.4006862897969703
+        },
+        "limit": 0.4026897212459551,
+        "candidates": [
+          "D1",
+          "D3",
+          "D2"
+        ],
+        "order": [
+          "D1",
+          "D3",
+          "D2"
+        ],
+        "E_star": "D1",
+        "retention": "不采用画像与聚类"
+      },
+      "model": {
+        "model": "lasso",
+        "hp_id": "alpha=0.0001",
+        "rmse": 0.40159855749689305,
+        "K": null
+      },
+      "market": "NYSE",
+      "scope": "linear family only (OLS/Ridge/Lasso); provisional; not the overall configuration C_final",
+      "run_kind": "partial",
+      "sample_hash_valid": "4bc160a41f6d82401a8b7b85cfa94ee187efb2a136756847c60479f9efa9648d"
+    },
+    "NASDAQ": {
+      "model_families": [
+        "lasso",
+        "ols",
+        "ridge"
+      ],
+      "tolerance": 0.005,
+      "metric": "rmse",
+      "best_hyperparameters": [
+        {
+          "experiment": "D1",
+          "model": "lasso",
+          "K": null,
+          "hp_id": "alpha=0.0001",
+          "rmse": 0.6694770799104688
+        },
+        {
+          "experiment": "D1",
+          "model": "ols",
+          "K": null,
+          "hp_id": "default",
+          "rmse": 0.66947470899522
+        },
+        {
+          "experiment": "D1",
+          "model": "ridge",
+          "K": null,
+          "hp_id": "alpha=0.1",
+          "rmse": 0.6694747124340864
+        },
+        {
+          "experiment": "D2",
+          "model": "lasso",
+          "K": 3.0,
+          "hp_id": "alpha=0.0001",
+          "rmse": 0.6680826878248768
+        },
+        {
+          "experiment": "D2",
+          "model": "lasso",
+          "K": 5.0,
+          "hp_id": "alpha=0.0001",
+          "rmse": 0.6677144245618729
+        },
+        {
+          "experiment": "D2",
+          "model": "lasso",
+          "K": 8.0,
+          "hp_id": "alpha=0.0001",
+          "rmse": 0.6674208747784834
+        },
+        {
+          "experiment": "D2",
+          "model": "lasso",
+          "K": 10.0,
+          "hp_id": "alpha=0.0001",
+          "rmse": 0.6673242692925596
+        },
+        {
+          "experiment": "D2",
+          "model": "ols",
+          "K": 3.0,
+          "hp_id": "default",
+          "rmse": 0.6680831388900358
+        },
+        {
+          "experiment": "D2",
+          "model": "ols",
+          "K": 5.0,
+          "hp_id": "default",
+          "rmse": 0.6677136815901722
+        },
+        {
+          "experiment": "D2",
+          "model": "ols",
+          "K": 8.0,
+          "hp_id": "default",
+          "rmse": 0.6674179045386521
+        },
+        {
+          "experiment": "D2",
+          "model": "ols",
+          "K": 10.0,
+          "hp_id": "default",
+          "rmse": 0.6673197876890515
+        },
+        {
+          "experiment": "D2",
+          "model": "ridge",
+          "K": 3.0,
+          "hp_id": "alpha=0.1",
+          "rmse": 0.6680831389318873
+        },
+        {
+          "experiment": "D2",
+          "model": "ridge",
+          "K": 5.0,
+          "hp_id": "alpha=100",
+          "rmse": 0.6677131069023515
+        },
+        {
+          "experiment": "D2",
+          "model": "ridge",
+          "K": 8.0,
+          "hp_id": "alpha=100",
+          "rmse": 0.6674171458078964
+        },
+        {
+          "experiment": "D2",
+          "model": "ridge",
+          "K": 10.0,
+          "hp_id": "alpha=1000",
+          "rmse": 0.6673143542391542
+        },
+        {
+          "experiment": "D3",
+          "model": "lasso",
+          "K": null,
+          "hp_id": "alpha=0.001",
+          "rmse": 0.6670052859553562
+        },
+        {
+          "experiment": "D3",
+          "model": "ols",
+          "K": null,
+          "hp_id": "default",
+          "rmse": 0.6670218902741465
+        },
+        {
+          "experiment": "D3",
+          "model": "ridge",
+          "K": null,
+          "hp_id": "alpha=1000",
+          "rmse": 0.6670032386693779
+        }
+      ],
+      "K": {
+        "R": {
+          "3": 0.6680826878248768,
+          "5": 0.6677131069023515,
+          "8": 0.6674171458078964,
+          "10": 0.6673143542391542
+        },
+        "limit": 0.6706509260103499,
+        "K_star": 3
+      },
+      "experiment": {
+        "R": {
+          "D1": 0.66947470899522,
+          "D2": 0.6680826878248768,
+          "D3": 0.6670032386693779
+        },
+        "limit": 0.6703382548627248,
+        "candidates": [
+          "D1",
+          "D3",
+          "D2"
+        ],
+        "order": [
+          "D1",
+          "D3",
+          "D2"
+        ],
+        "E_star": "D1",
+        "retention": "不采用画像与聚类"
+      },
+      "model": {
+        "model": "ols",
+        "hp_id": "default",
+        "rmse": 0.66947470899522,
+        "K": null
+      },
+      "market": "NASDAQ",
+      "scope": "linear family only (OLS/Ridge/Lasso); provisional; not the overall configuration C_final",
+      "run_kind": "partial",
+      "sample_hash_valid": "2cf6f160eb3c0e1ad8ddaac9d67bcc103f1674dd458168f97f2d8f2bd8dcd157"
+    }
+  }
+}
