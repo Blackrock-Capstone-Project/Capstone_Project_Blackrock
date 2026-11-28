@@ -126,3 +126,66 @@ def design_for(columns, frame_dtypes, cluster_levels=None, cluster_reference=Non
     imp = [c for c in columns if c in impute]
     return LinearDesign(numeric, boolean, categorical, imp, 'pf_missing' if imp else None,
                         missing_source if imp else None)
+
+
+class TreeDesign:
+    """Input frame for tree models (design M7b): configured columns in order, no scaling or imputation.
+
+    numeric: float, must be complete unless listed in `nan_ok` (profiles: NaN passed to the tree as is);
+    boolean -> 0/1 float; categorical: values must lie in the fixed category set (else ValueError, never mapped to
+    'unassigned'); labels are strings. For lgbm / xgb the column is a pandas Categorical with the full fixed
+    category list (so codes do not depend on which levels a window happens to contain); for catboost it is a
+    plain string column passed through `cat_features`.
+    """
+
+    def __init__(self, columns, numeric, boolean, categorical, nan_ok=()):
+        self.columns, self.numeric, self.boolean = list(columns), list(numeric), list(boolean)
+        self.categorical = {c: [str(v) for v in lv] for c, lv in categorical.items()}
+        self.nan_ok = list(nan_ok)
+
+    def _labels(self, df, c):
+        vals = pd.Series(df[c].to_numpy()).astype(str)
+        unknown = ~vals.isin(self.categorical[c]).to_numpy()
+        if unknown.any():
+            raise ValueError(f'{c}: values outside the fixed category set: {sorted(set(vals[unknown]))[:5]}')
+        return vals.to_numpy(object)
+
+    def frame(self, df, library):
+        out = {}
+        for c in self.columns:
+            if c in self.categorical:
+                lab = self._labels(df, c)
+                out[c] = lab if library == 'catboost' else pd.Categorical(lab, categories=self.categorical[c])
+            elif c in self.boolean:
+                out[c] = df[c].to_numpy(bool).astype(float)
+            else:
+                v = df[c].to_numpy(float)
+                if c not in self.nan_ok and np.isnan(v).any():
+                    raise ValueError(f'numeric column {c} has missing values in the design rows')
+                out[c] = v
+        return pd.DataFrame(out, columns=self.columns)
+
+    def empty_levels(self, df):
+        """Levels of the fixed set without rows in `df` (allowed; recorded)."""
+        return {c: [lv for lv in levels if lv not in set(self._labels(df, c))] for c, levels in self.categorical.items()}
+
+    def cat_features(self):
+        return [c for c in self.columns if c in self.categorical]
+
+    def to_dict(self):
+        return dict(columns=self.columns, numeric=self.numeric, boolean=self.boolean, categorical=self.categorical,
+                    nan_passed=self.nan_ok, scaling='none', imputation='none (NaN passed to the tree)')
+
+
+def tree_design_for(columns, frame_dtypes, cluster_levels=None, dow_levels=None, nan_ok=()):
+    numeric, boolean, categorical = [], [], {}
+    for c in columns:
+        if c == 'cluster_id':
+            categorical[c] = list(cluster_levels)
+        elif c == 'dow':
+            categorical[c] = list(dow_levels if dow_levels is not None else CATEGORIES['dow'])
+        elif frame_dtypes[c] == bool:
+            boolean.append(c)
+        else:
+            numeric.append(c)
+    return TreeDesign(columns, numeric, boolean, categorical, [c for c in columns if c in nan_ok])

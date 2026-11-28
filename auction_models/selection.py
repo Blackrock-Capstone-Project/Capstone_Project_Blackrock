@@ -7,8 +7,12 @@ import pandas as pd
 
 
 def best_hyperparameters(scores):
-    """Lowest-RMSE grid point per (experiment, model, K). scores: experiment, model, K, hp_id, rmse."""
-    s = scores.sort_values(['experiment', 'model', 'K', 'rmse', 'hp_id'], kind='mergesort')
+    """Lowest-RMSE grid point per (experiment, model, K). scores: experiment, model, K, hp_id, rmse[, grid_index].
+
+    Exact RMSE ties go to the first grid point in configuration order (`grid_index`; hp_id when absent).
+    """
+    tie = 'grid_index' if 'grid_index' in scores else 'hp_id'
+    s = scores.sort_values(['experiment', 'model', 'K', 'rmse', tie], kind='mergesort')
     return s.groupby(['experiment', 'model', 'K'], dropna=False, sort=True).head(1).reset_index(drop=True)
 
 

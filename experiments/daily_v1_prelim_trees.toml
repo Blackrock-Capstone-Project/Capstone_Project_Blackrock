@@ -1,0 +1,13 @@
+# Partial run 2 (design M10 mechanism, task 3.5): "基准、线性与树模型 T→V 比较".
+# Inherits every definition from daily_v1.toml (tree rules: design M7b, registered before any tree run) and may
+# only narrow scope. Fit on T, early stopping and scoring on V; the test period is filtered out at read time.
+# The linear family is refitted in the same run so the pre-registered rule runs over all families at once; its
+# cells are compared with the first partial run (ce8a17618d07) as a reproduction check (reported only).
+extends = "daily_v1.toml"
+run_kind = "partial"
+title = "基准、线性与树模型 T→V 比较"
+
+[scope]
+models = ["ols", "ridge", "lasso", "lgbm", "xgb", "catboost"]
+phase = "official_selection"
+periods = ["train", "valid"]

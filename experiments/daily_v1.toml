@@ -69,19 +69,26 @@ fallback_anchors = ["2023-07-01", "2024-07-01", "2025-07-01"]   # triggered by t
 alpha = [0.1, 1.0, 10.0, 100.0, 1000.0]
 [models.lasso]
 alpha = [0.0001, 0.001, 0.01, 0.1]
+
+[trees]                               # design M7b; shared by lgbm, xgb, catboost (registered 2026-11-28, before any tree run)
+learning_rate = [0.03, 0.05, 0.10]    # hyperparameter axis: full grid = structure grid x learning_rate
+rounds_per_lr = 100                   # max_rounds = ceil(100 / lr)
+patience_per_lr = 5                   # patience   = ceil(5 / lr)
+max_rounds = [3334, 2000, 1000]       # expanded values, aligned with learning_rate; checked against the rule
+patience = [167, 100, 50]
+metric = "rmse"                       # early stopping on the inner validation rows, log space (same rows as selection)
+threads = 10                          # fixed thread count (Apple M4 Pro performance cores); part of the reproducibility claim
+categorical = ["cluster_id", "dow"]   # native categorical in every tree library; values outside the fixed set raise
+dow_levels = [0, 1, 2, 3, 4]
+estimate_median_fraction = 0.5        # runtime estimate only (design M7c): median guess = fraction x max_rounds
+
 [models.lgbm]
 grid = [{num_leaves = 31, min_child_samples = 100}, {num_leaves = 31, min_child_samples = 1000},
         {num_leaves = 127, min_child_samples = 100}, {num_leaves = 127, min_child_samples = 1000}]
-learning_rate = 0.05
-max_rounds = 2000
-early_stopping = 100
+params = {deterministic = true, force_row_wise = true, force_col_wise = false}
 [models.xgb]
 grid = [{max_depth = 6, min_child_weight = 10}, {max_depth = 8, min_child_weight = 100}]
-learning_rate = 0.05
-max_rounds = 2000
-early_stopping = 100
+params = {tree_method = "hist"}
 [models.catboost]
 grid = [{depth = 6, l2_leaf_reg = 3}, {depth = 8, l2_leaf_reg = 3}]
-learning_rate = 0.05
-max_rounds = 2000
-early_stopping = 100
+params = {one_hot_max_size = 11, boosting_type = "Plain"}

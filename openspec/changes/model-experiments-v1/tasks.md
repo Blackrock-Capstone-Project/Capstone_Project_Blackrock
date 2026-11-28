@@ -12,8 +12,8 @@
 - [x] 1.2 `experiment.py`：解析、字典与 stage 校验、列清单哈希、run_id、未提交改动拒绝
 - [ ] 1.3 `data.py`：评估样本、样本哈希、切分、锚点与季度折 （进度：评估样本、样本哈希、切分已完成；锚点与季度折未实现）
 - [x] 1.4 测试：未列出数值列不影响预测、stage 错误报错、D1/D2/D3 样本哈希相同
-- [ ] 1.5 树模型预登记（design M7b，任何树模型运行前提交）：`daily_v1.toml` 各树模型改为结构网格 × `learning_rate = [0.03, 0.05, 0.10]`，`max_rounds`/`patience` 由 `100/lr`、`5/lr` 规则生成（配置中写规则或展开值并校验一致）；CatBoost `one_hot_max_size`（≥ 11）与 `boosting_type`；LightGBM `deterministic` 与 `force_row_wise`/`force_col_wise`；各库线程数；运行时间中位估计比例。配置解析校验这些键；`dow` 类别全集登记在配置中
-- [ ] 1.6 运行时间预期与进度（design M7c）：工作单元展开与 `plan.json`；`estimate` 子命令（训练窗口、固定少量轮数、无 eval set、不输出指标）与 `timing_calibration.json`；`progress.jsonl` 与控制台进度（已完成/总数、已用、剩余估计，按库校正）；单元级落盘与续跑；测试：进度输出不含指标与早停量、中断续跑结果逐位一致
+- [x] 1.5 树模型预登记（design M7b，任何树模型运行前提交）：`daily_v1.toml` 各树模型改为结构网格 × `learning_rate = [0.03, 0.05, 0.10]`，`max_rounds`/`patience` 由 `100/lr`、`5/lr` 规则生成（配置中写规则或展开值并校验一致）；CatBoost `one_hot_max_size`（≥ 11）与 `boosting_type`；LightGBM `deterministic` 与 `force_row_wise`/`force_col_wise`；各库线程数；运行时间中位估计比例。配置解析校验这些键；`dow` 类别全集登记在配置中
+- [x] 1.6 运行时间预期与进度（design M7c）：工作单元展开与 `plan.json`；`estimate` 子命令（训练窗口、固定少量轮数、无 eval set、不输出指标）与 `timing_calibration.json`；`progress.jsonl` 与控制台进度（已完成/总数、已用、剩余估计，按库校正）；单元级落盘与续跑；测试：进度输出不含指标与早停量、中断续跑结果逐位一致
 
 ## 2. 预处理与聚类
 
@@ -23,10 +23,10 @@
 
 ## 3. 模型与流水线
 
-- [ ] 3.1 `models.py`：naive_last、MA22、HAR 与六类模型统一接口（类别编码按模型族） （进度：naive_last、MA22、HAR、OLS、Ridge、Lasso 已完成；三类树模型未实现，调用时报 NotImplementedError）。树模型按 design M7b：早停拟合（早停集 = 内部验证，log RMSE）与固定树数拟合两种模式；`best_n_trees` 1-based 统一换算；记录 `n_rounds_run`、`best_n_trees`、`stop_reason`、`hit_cap`；确定性参数
-- [ ] 3.2 `pipeline.py`：`fit_daily(config, 窗口)` 为唯一拟合入口 （进度：线性模型族的 `fit_daily` 已完成；树模型原生类别编码未接入）。树模型路径：`cluster_id`、`dow` 以原生类别传入，类别全集来自配置与 artifact；超出全集报错；CatBoost 阈值断言与 `unassigned` 字符串类别；画像 NaN 直接传入
+- [x] 3.1 `models.py`：naive_last、MA22、HAR 与六类模型统一接口（类别编码按模型族）。树模型按 design M7b：早停拟合（早停集 = 内部验证，log RMSE）与固定树数拟合两种模式；`best_n_trees` 1-based 统一换算；记录 `n_rounds_run`、`best_n_trees`、`stop_reason`、`hit_cap`；确定性参数
+- [x] 3.2 `pipeline.py`：`fit_daily(config, 窗口)` 为唯一拟合入口。树模型路径：`cluster_id`、`dow` 以原生类别传入，类别全集来自配置与 artifact；超出全集报错；CatBoost 阈值断言与 `unassigned` 字符串类别；画像 NaN 直接传入
 - [ ] 3.3 `selection.py`：超参数、K（τ=0.5%，最小 K）、实验（τ，D1→D3→D2）、模型规则；DM-NW 仅报告；每次选择写入 `selection/<anchor>.json` （进度：选择规则已实现，并在线性模型族内运行，写入 `selection.json`；按锚点的 `selection/<anchor>.json` 未实现）
-- [ ] 3.4 测试：测试期标签扰动不改变选择与预测；同实验各模型列一致 （进度：线性部分已覆盖——扰动 S 行不改变结果、同实验各模型列清单哈希相同；树模型未覆盖）。树模型另测：上限与耐心两种停止的记录、`best_n_trees` 截断预测与各库最佳模型一致、重训不传 eval set 且树数等于冻结值、全集内缺失类别允许、超出全集报错（三个库）、CatBoost 阈值断言、保存后重新加载预测逐位一致
+- [x] 3.4 测试：测试期标签扰动不改变选择与预测；同实验各模型列一致 （线性：`test_models_partial`；树模型：`test_models_trees`）。树模型另测：上限与耐心两种停止的记录、`best_n_trees` 截断预测与各库最佳模型一致、重训不传 eval set 且树数等于冻结值、全集内缺失类别允许、超出全集报错（三个库）、CatBoost 阈值断言、保存后重新加载预测逐位一致
 - [ ] 3.5 部分实验二：树模型 T→V（design M10 机制）：在 1.5、1.6 与树模型测试提交后，以子配置运行 NYSE、Nasdaq × {D1、D3、D2 × K∈{3,5,8,10}} × {LightGBM, XGBoost, CatBoost} × 全网格，T 拟合、V 打分；运行前打印预计耗时；`view` 记录首次查看树模型验证指标的时间；与第一次部分实验的线性结果合并，给出全部模型族的暂定 K*、E*（仍为暂定，非 C_final）；`publish` 并披露早停乐观偏差与网格变更
 
 ## 4. 滚动原点与盘中

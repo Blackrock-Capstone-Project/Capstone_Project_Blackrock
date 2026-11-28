@@ -102,6 +102,65 @@ def validate_structure(cfg):
     clu = cfg.get('clustering')
     if clu is not None and 'profiles' in sets and clu['profiles'] != sets['profiles']:
         raise ConfigError('clustering.profiles must equal feature_sets.profiles')
+    if cfg.get('stage') == 'daily' and any(m in cfg.get('models', {}) for m in TREE_FAMILIES):
+        validate_trees(cfg)
+
+
+TREE_FAMILIES = ('lgbm', 'xgb', 'catboost')
+TREE_KEYS = {'learning_rate', 'rounds_per_lr', 'patience_per_lr', 'max_rounds', 'patience', 'metric', 'threads',
+             'categorical', 'dow_levels', 'estimate_median_fraction'}
+TREE_PARAMS = {'lgbm': {'deterministic', 'force_row_wise', 'force_col_wise'}, 'xgb': {'tree_method'},
+               'catboost': {'one_hot_max_size', 'boosting_type'}}
+
+
+def scaled(per_lr, lr):
+    """ceil(per_lr / lr), robust to binary floating point (100 / 0.05 is 2000, not 2000.0000000001)."""
+    import math
+    return int(math.ceil(round(per_lr / lr, 9)))
+
+
+def validate_trees(cfg):
+    """Design M7b: learning-rate grid, 1/lr scaled max_rounds and patience, fixed categorical and determinism keys."""
+    t = cfg.get('trees')
+    if t is None:
+        raise ConfigError('tree models need a [trees] table (design M7b)')
+    missing, extra = TREE_KEYS - set(t), set(t) - TREE_KEYS
+    if missing or extra:
+        raise ConfigError(f'[trees]: missing {sorted(missing)}, unknown {sorted(extra)}')
+    lrs = [float(x) for x in t['learning_rate']]
+    if not lrs or len(set(lrs)) != len(lrs) or any(not 0 < x < 1 for x in lrs):
+        raise ConfigError('[trees].learning_rate must be distinct values in (0, 1)')
+    if len(t['max_rounds']) != len(lrs) or len(t['patience']) != len(lrs):
+        raise ConfigError('[trees].max_rounds and patience must align with learning_rate')
+    for lr, mr, pa in zip(lrs, t['max_rounds'], t['patience']):
+        if mr != scaled(t['rounds_per_lr'], lr) or pa != scaled(t['patience_per_lr'], lr):
+            raise ConfigError(f'[trees] lr={lr}: max_rounds/patience must be ceil({t["rounds_per_lr"]}/lr)='
+                              f'{scaled(t["rounds_per_lr"], lr)} / ceil({t["patience_per_lr"]}/lr)='
+                              f'{scaled(t["patience_per_lr"], lr)}, got {mr} / {pa}')
+    if t['metric'] != 'rmse' or cfg.get('selection', {}).get('metric') != 'rmse':
+        raise ConfigError('early stopping and selection must both use rmse')
+    if not isinstance(t['threads'], int) or t['threads'] < 1:
+        raise ConfigError('[trees].threads must be a positive integer')
+    if list(t['dow_levels']) != [0, 1, 2, 3, 4]:
+        raise ConfigError('[trees].dow_levels must be 0..4 (Mon..Fri)')
+    for m in TREE_FAMILIES:
+        spec = cfg['models'].get(m)
+        if spec is None:
+            continue
+        if set(spec) != {'grid', 'params'} or not spec['grid']:
+            raise ConfigError(f'[models.{m}] must have exactly grid and params (learning rate and rounds come from [trees])')
+        if set(spec['params']) != TREE_PARAMS[m]:
+            raise ConfigError(f'[models.{m}].params must be exactly {sorted(TREE_PARAMS[m])}')
+    lg = cfg['models'].get('lgbm')
+    if lg is not None:
+        p = lg['params']
+        if p['deterministic'] is not True or bool(p['force_row_wise']) == bool(p['force_col_wise']):
+            raise ConfigError('lgbm: deterministic = true and exactly one of force_row_wise / force_col_wise')
+    cb = cfg['models'].get('catboost')
+    if cb is not None:
+        k_max = max(cfg['clustering']['k_candidates']) + 1          # clusters + unassigned
+        if cb['params']['one_hot_max_size'] < max(k_max, len(t['dow_levels'])):
+            raise ConfigError(f'catboost one_hot_max_size must be >= {k_max} so cluster_id is one-hot (no Ctr)')
 
 
 def all_columns(cfg):
