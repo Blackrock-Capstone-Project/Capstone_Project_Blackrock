@@ -102,9 +102,66 @@ g_b SHALL 在 2023Q3–2024Q4 的 walk-forward 残差上拟合，在 2025Q1–Q2
 - **WHEN** 扰动 `date ≥ test_start` 的全部行（标签与特征）
 - **THEN** 部分实验的全部 artifact、指标与预测不变
 
+### Requirement: Tree model training rules
+日频 LightGBM、XGBoost、CatBoost 的网格 SHALL 为各自结构网格 × 学习率 {0.03, 0.05, 0.10}，每个学习率的 `max_rounds = ceil(100/lr)`、`patience = ceil(5/lr)`；网格与规则 MUST 在任何树模型运行前写入 TOML 并提交，MUST NOT 因触及上限、耗时或任何结果事后修改。提前停止 SHALL 只在选择阶段进行，早停集为该锚点的内部验证集（与选择评分同一样本哈希），指标为 log 空间 RMSE。冻结量 SHALL 为 `(lr, best_n_trees)`，`best_n_trees` 为最佳迭代所用树数（1-based，三个库统一换算）。walk-forward 折与 T∪V 最终重训 SHALL 不传 eval set、不提前停止，按冻结值固定训练 `best_n_trees` 棵树，MUST NOT 按样本量缩放轮数；缩放敏感性如做，只作诊断，MUST NOT 参与选择或据测试集修改正式配置。每次早停拟合 SHALL 分别记录 `n_rounds_run`、`best_n_trees`、`stop_reason ∈ {patience, max_rounds}` 与 `hit_cap = (stop_reason == max_rounds)`；触及上限只记录。报告 SHALL 说明早停与选择共用验证集带来的乐观偏差。
+
+#### Scenario: Cap reached before patience
+- **WHEN** lr = 0.05 的拟合运行到 2000 轮，最佳为第 1950 轮
+- **THEN** 记录 `n_rounds_run = 2000`、`best_n_trees = 1950`、`stop_reason = max_rounds`、`hit_cap = true`
+
+#### Scenario: Early stop by patience
+- **WHEN** lr = 0.10 的拟合最佳为第 400 轮，第 450 轮停止
+- **THEN** 记录 `n_rounds_run = 450`、`best_n_trees = 400`、`stop_reason = patience`、`hit_cap = false`
+
+#### Scenario: Frozen trees on refit
+- **WHEN** 锚点配置为 XGBoost、lr = 0.03、`best_n_trees = 1200`，执行该锚点之后的折重拟合
+- **THEN** 训练不使用 eval set，最终模型恰有 1200 棵树、学习率 0.03
+
+#### Scenario: Best-iteration indexing consistent
+- **WHEN** 三个库在同一合成数据上早停
+- **THEN** 以 `best_n_trees` 截断后的预测与各库“最佳模型”的预测逐位相同
+
+### Requirement: Categorical features in tree models
+`cluster_id` 与 `dow` 在树模型中 SHALL 作为类别特征经各库原生接口传入，MUST NOT 作为连续数值。类别全集 SHALL 由配置与聚类 artifact 固定。CatBoost 的 `one_hot_max_size` SHALL 在 TOML 中固定且不小于 11，每次拟合 MUST 断言每个类别特征的取值数不超过该阈值（否则报错），使这两个特征走 one-hot、不计算 Ctr；`boosting_type` SHALL 显式指定。全集内但训练窗口无样本的类别 SHALL 被允许并记录；超出固定全集的值 MUST 报错，MUST NOT 映射为 `unassigned`。
+
+#### Scenario: Value outside the fixed set
+- **WHEN** 预测数据中 `dow = 5`，或出现 artifact 未登记的簇号
+- **THEN** 三个库的拟合或预测都报错并指出列与取值
+
+#### Scenario: Empty cluster in a fold
+- **WHEN** 某早期折训练窗口内簇 7 没有行
+- **THEN** 拟合成功，类别全集不变，记录该类别无样本
+
+#### Scenario: CatBoost threshold guard
+- **WHEN** `cluster_id` 的取值数超过 `one_hot_max_size`
+- **THEN** 拟合报错，而不是改用目标统计编码
+
+#### Scenario: Save and reload
+- **WHEN** 树模型保存后重新加载并对同一数据预测
+- **THEN** 预测与内存中模型逐位相同，类别映射一致
+
+### Requirement: Runtime estimate and progress
+正式与部分实验运行 SHALL 在开始前展开全部拟合单元并写入 `plan.json`，给出各阶段与总计的预计墙钟时间（上界与中位估计）；`estimate` 子命令 SHALL 只用训练窗口、固定少量轮数、不传 eval set 测得计时校准。运行中每完成一个单元 SHALL 向 `progress.jsonl` 追加记录并在控制台打印已完成/总数、已用时间与剩余时间估计，剩余时间按已完成单元的实测/预计比校正。控制台与 `progress.jsonl` MUST NOT 含任何验证或测试指标，MUST NOT 含 `best_n_trees`、`n_rounds_run`、`stop_reason` 或所选超参数。进度与预计时间 MUST NOT 参与任何选择、网格或日程决定（年度回退仍只按首锚点实测 `T1`）。运行中断后续跑 SHALL 跳过已完成单元并得到与不中断相同的结果。
+
+#### Scenario: Plan before run
+- **WHEN** 启动一次锚点选择运行
+- **THEN** 计算开始前打印并写入单元总数与预计墙钟时间
+
+#### Scenario: No metrics in progress
+- **WHEN** 检查 `progress.jsonl` 与控制台输出
+- **THEN** 只出现单元标识、计数与耗时，不出现 RMSE、MAE、R² 或早停轮数
+
+#### Scenario: Resume after interruption
+- **WHEN** 运行在完成 40% 单元后中断并续跑
+- **THEN** 进度从已完成数继续，最终 artifact 与预测和一次跑完逐位相同
+
 ### Requirement: Reproducible runs
-`run_id` SHALL 由解析后配置、特征指纹与 git 提交确定；工作区有未提交改动时 MUST 拒绝正式运行。运行目录 SHALL 保存配置、包版本、种子、样本哈希、聚类与预处理 artifact、各锚点选择记录、预测、指标与报告。相同 `run_id` 重跑 MUST 得到逐位相同的 artifact 与预测。
+`run_id` SHALL 由解析后配置、特征指纹与 git 提交确定；工作区有未提交改动时 MUST 拒绝正式运行。运行目录 SHALL 保存配置、包版本、种子、样本哈希、聚类与预处理 artifact、各锚点选择记录、预测、指标与报告；`run.json` SHALL 记录库版本、Python、OS、CPU、线程数与各库确定性参数（LightGBM `deterministic` 与显式的 `force_row_wise`/`force_col_wise`）。相同 `run_id` 在相同库版本、相同环境、相同线程数下重跑 MUST 得到逐位相同的 artifact 与预测，该性质 SHALL 在真实数据上实际重复运行验证，不能只凭固定种子与线程数声明。
 
 #### Scenario: Dirty worktree
 - **WHEN** 存在未提交修改时执行正式运行
 - **THEN** 运行拒绝并提示提交
+
+#### Scenario: Repeat on real data
+- **WHEN** 在真实数据 T→V 上对每个树模型库各取一个配置重复拟合两次
+- **THEN** 两次的预测哈希相同，导出的树结构（JSON）哈希相同
