@@ -27,7 +27,7 @@
 - [x] 3.2 `pipeline.py`：`fit_daily(config, 窗口)` 为唯一拟合入口。树模型路径：`cluster_id`、`dow` 以原生类别传入，类别全集来自配置与 artifact；超出全集报错；CatBoost 阈值断言与 `unassigned` 字符串类别；画像 NaN 直接传入
 - [ ] 3.3 `selection.py`：超参数、K（τ=0.5%，最小 K）、实验（τ，D1→D3→D2）、模型规则；DM-NW 仅报告；每次选择写入 `selection/<anchor>.json` （进度：选择规则已实现，并在线性模型族内运行，写入 `selection.json`；按锚点的 `selection/<anchor>.json` 未实现）
 - [x] 3.4 测试：测试期标签扰动不改变选择与预测；同实验各模型列一致 （线性：`test_models_partial`；树模型：`test_models_trees`）。树模型另测：上限与耐心两种停止的记录、`best_n_trees` 截断预测与各库最佳模型一致、重训不传 eval set 且树数等于冻结值、全集内缺失类别允许、超出全集报错（三个库）、CatBoost 阈值断言、保存后重新加载预测逐位一致
-- [ ] 3.5 部分实验二：树模型 T→V（design M10 机制）：在 1.5、1.6 与树模型测试提交后，以子配置运行 NYSE、Nasdaq × {D1、D3、D2 × K∈{3,5,8,10}} × {LightGBM, XGBoost, CatBoost} × 全网格，T 拟合、V 打分；运行前打印预计耗时；`view` 记录首次查看树模型验证指标的时间；与第一次部分实验的线性结果合并，给出全部模型族的暂定 K*、E*（仍为暂定，非 C_final）；`publish` 并披露早停乐观偏差与网格变更
+- [x] 3.5 部分实验二：树模型 T→V（design M10 机制）：在 1.5、1.6 与树模型测试提交后，以子配置运行 NYSE、Nasdaq × {D1、D3、D2 × K∈{3,5,8,10}} × {LightGBM, XGBoost, CatBoost} × 全网格，T 拟合、V 打分；运行前打印预计耗时；`view` 记录首次查看树模型验证指标的时间；与第一次部分实验的线性结果合并，给出全部模型族的暂定 K*、E*（仍为暂定，非 C_final）；`publish` 并披露早停乐观偏差与网格变更（完成：run `0a4cd62dcdd6`，耗时 1h04m，已发布到 `results/partial-0a4cd62dcdd6/`。研究者决定不运行 `view`，首次查看时间未记录，README、report 与 LIMITATIONS 中已披露。暂定结果：两市场 E* = D1，K* = 3；NYSE 选 CatBoost，Nasdaq 选 XGBoost；三个树模型库之间的差距 < τ；树模型优于线性模型约 0.5–0.8%，含跨族早停乐观偏差）
 
 ## 4. 滚动原点与盘中
 
@@ -40,7 +40,7 @@
 - [ ] 5.1 `evaluate.py`：指标、DM-NW、分组、增量表、重要性 （进度：指标、DM-NW、分组、增量表、标准化系数已完成；树模型重要性 gain/SHAP 未做）
 - [ ] 5.2 聚类诊断：规模、中心、转移率、种子 ARI、轮廓、unassigned、相关矩阵、η² 与市值交叉表、重测可靠性 （进度：重测可靠性以外的各项已完成）
 - [ ] 5.3 `report.md` 含严格性边界一节 （进度：部分实验的 report.md 已含严格性边界一节；完整实验报告未做）
-- [ ] 5.4 相同 run_id 重跑逐位一致 （进度：合成数据上，同输入、同代码重跑的 artifact 与预测逐位一致；完整实验未验证）。补充：`run.json` 记录库版本、Python、OS、CPU、线程数与确定性参数；在真实数据 T→V 上每个树模型库取一个配置重复拟合，比对预测哈希与树结构 JSON 哈希；逐位一致只在相同版本、环境、线程数下声明
+- [ ] 5.4 相同 run_id 重跑逐位一致 （进度：合成数据上，同输入、同代码重跑的 artifact 与预测逐位一致；完整实验未验证）。补充：`run.json` 记录库版本、Python、OS、CPU、线程数与确定性参数；在真实数据 T→V 上每个树模型库取一个配置重复拟合，比对预测哈希与树结构 JSON 哈希；逐位一致只在相同版本、环境、线程数下声明（进度：`repeat-check` 已在真实数据上通过——两市场 × 三库，预测、树结构与保存后重新加载均逐位一致，见 `Data/experiments/determinism/`；完整实验重跑未验证）
 
 ## 6. 正式运行与文档
 

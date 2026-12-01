@@ -1,0 +1,278 @@
+{
+  "config": {
+    "stage": "daily",
+    "markets": [
+      "NYSE",
+      "NASDAQ"
+    ],
+    "target": "y",
+    "seed": 20261122,
+    "feature_version": "features-v2",
+    "sample": {
+      "inclusion": "research_included_pit",
+      "core_required": [
+        "a_last",
+        "a_ma5",
+        "a_ma22",
+        "d_last",
+        "d_ma22",
+        "logmcap_lag1"
+      ]
+    },
+    "split": {
+      "train_start": "2022-04-01",
+      "valid_start": "2025-01-01",
+      "test_start": "2025-07-01"
+    },
+    "feature_sets": {
+      "core": [
+        "a_last",
+        "a_last_age",
+        "a_ma5",
+        "a_ma22",
+        "d_last",
+        "d_last_age",
+        "d_ma22",
+        "logmcap_lag1",
+        "dow",
+        "month_end",
+        "quarter_end",
+        "opex"
+      ],
+      "cluster": [
+        "cluster_id"
+      ],
+      "profiles": [
+        "pf_lshare",
+        "pf_dev_std"
+      ]
+    },
+    "baselines": {
+      "naive_last": "a_last",
+      "ma22": "a_ma22",
+      "har": [
+        "a_last",
+        "a_ma5",
+        "a_ma22",
+        "dow",
+        "month_end",
+        "quarter_end",
+        "opex"
+      ]
+    },
+    "experiment": [
+      {
+        "id": "D1",
+        "sets": [
+          "core"
+        ]
+      },
+      {
+        "id": "D2",
+        "sets": [
+          "core",
+          "cluster"
+        ]
+      },
+      {
+        "id": "D3",
+        "sets": [
+          "core",
+          "profiles"
+        ]
+      }
+    ],
+    "clustering": {
+      "profiles": [
+        "pf_lshare",
+        "pf_dev_std"
+      ],
+      "diagnostic_profiles": [
+        "pf_dev_ac1",
+        "pf_dollar_auc"
+      ],
+      "profile_available": "profile_status == 'ok'",
+      "k_candidates": [
+        3,
+        5,
+        8,
+        10
+      ],
+      "winsor": [
+        0.01,
+        0.99
+      ],
+      "n_init": 20,
+      "label_order": "pf_lshare"
+    },
+    "selection": {
+      "metric": "rmse",
+      "tolerance": 0.005,
+      "experiment_order": [
+        "D1",
+        "D3",
+        "D2"
+      ],
+      "k_rule": "smallest_within_tolerance",
+      "use_p_values": false
+    },
+    "rolling_origin": {
+      "anchors": [
+        "2023-07-01",
+        "2024-01-01",
+        "2024-07-01",
+        "2025-01-01",
+        "2025-07-01"
+      ],
+      "inner_valid_months": 6,
+      "official_anchor": "2025-07-01",
+      "fold_frequency": "quarter",
+      "first_fold": "2023-07-01",
+      "last_fold_end": "2025-07-01",
+      "budget_hours": 12.0,
+      "projection": "first_anchor_seconds * sum(train_rows_k) / train_rows_first",
+      "fallback_anchors": [
+        "2023-07-01",
+        "2024-07-01",
+        "2025-07-01"
+      ]
+    },
+    "models": {
+      "ols": {},
+      "ridge": {
+        "alpha": [
+          0.1,
+          1.0,
+          10.0,
+          100.0,
+          1000.0
+        ]
+      },
+      "lasso": {
+        "alpha": [
+          0.0001,
+          0.001,
+          0.01,
+          0.1
+        ]
+      },
+      "lgbm": {
+        "grid": [
+          {
+            "num_leaves": 31,
+            "min_child_samples": 100
+          },
+          {
+            "num_leaves": 31,
+            "min_child_samples": 1000
+          },
+          {
+            "num_leaves": 127,
+            "min_child_samples": 100
+          },
+          {
+            "num_leaves": 127,
+            "min_child_samples": 1000
+          }
+        ],
+        "params": {
+          "deterministic": true,
+          "force_row_wise": true,
+          "force_col_wise": false
+        }
+      },
+      "xgb": {
+        "grid": [
+          {
+            "max_depth": 6,
+            "min_child_weight": 10
+          },
+          {
+            "max_depth": 8,
+            "min_child_weight": 100
+          }
+        ],
+        "params": {
+          "tree_method": "hist"
+        }
+      },
+      "catboost": {
+        "grid": [
+          {
+            "depth": 6,
+            "l2_leaf_reg": 3
+          },
+          {
+            "depth": 8,
+            "l2_leaf_reg": 3
+          }
+        ],
+        "params": {
+          "one_hot_max_size": 11,
+          "boosting_type": "Plain"
+        }
+      }
+    },
+    "trees": {
+      "learning_rate": [
+        0.03,
+        0.05,
+        0.1
+      ],
+      "rounds_per_lr": 100,
+      "patience_per_lr": 5,
+      "max_rounds": [
+        3334,
+        2000,
+        1000
+      ],
+      "patience": [
+        167,
+        100,
+        50
+      ],
+      "metric": "rmse",
+      "threads": 10,
+      "categorical": [
+        "cluster_id",
+        "dow"
+      ],
+      "dow_levels": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "estimate_median_fraction": 0.5
+    },
+    "run_kind": "partial",
+    "title": "基准、线性与树模型 T→V 比较",
+    "scope": {
+      "models": [
+        "ols",
+        "ridge",
+        "lasso",
+        "lgbm",
+        "xgb",
+        "catboost"
+      ],
+      "phase": "official_selection",
+      "periods": [
+        "train",
+        "valid"
+      ]
+    }
+  },
+  "config_hash": "8e7e6390d613433d2fa53f74641b4079a1a9d21fc2c49f63dc486a75c0292610",
+  "sources": {
+    "parent": {
+      "path": "daily_v1.toml",
+      "sha256": "72441fbf8c5835fc6469607f86634c06884ea1353ba2bace05a51b4e7b3ff57c"
+    },
+    "child": {
+      "path": "daily_v1_prelim_trees.toml",
+      "sha256": "3857f51f4e4b81419381688d187c7698beef7b9bdd095070b602613cf9c1e00d"
+    }
+  }
+}

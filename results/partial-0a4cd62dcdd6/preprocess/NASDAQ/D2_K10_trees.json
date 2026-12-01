@@ -1,0 +1,81 @@
+{
+  "experiment": "D2",
+  "K": 10,
+  "fit_window": [
+    "2022-04-01",
+    "2025-01-01"
+  ],
+  "columns": [
+    "a_last",
+    "a_last_age",
+    "a_ma5",
+    "a_ma22",
+    "d_last",
+    "d_last_age",
+    "d_ma22",
+    "logmcap_lag1",
+    "dow",
+    "month_end",
+    "quarter_end",
+    "opex",
+    "cluster_id"
+  ],
+  "column_hash": "19ccb0275a43e8a71537eed7bb97ebe74eb3c6505704cb217e3513718972a308",
+  "design": {
+    "columns": [
+      "a_last",
+      "a_last_age",
+      "a_ma5",
+      "a_ma22",
+      "d_last",
+      "d_last_age",
+      "d_ma22",
+      "logmcap_lag1",
+      "dow",
+      "month_end",
+      "quarter_end",
+      "opex",
+      "cluster_id"
+    ],
+    "numeric": [
+      "a_last",
+      "a_last_age",
+      "a_ma5",
+      "a_ma22",
+      "d_last",
+      "d_last_age",
+      "d_ma22",
+      "logmcap_lag1"
+    ],
+    "boolean": [
+      "month_end",
+      "quarter_end",
+      "opex"
+    ],
+    "categorical": {
+      "dow": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "cluster_id": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "unassigned"
+      ]
+    },
+    "nan_passed": [],
+    "scaling": "none",
+    "imputation": "none (NaN passed to the tree)"
+  }
+}

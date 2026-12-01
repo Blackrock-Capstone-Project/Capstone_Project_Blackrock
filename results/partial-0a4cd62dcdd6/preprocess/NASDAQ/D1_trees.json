@@ -1,0 +1,66 @@
+{
+  "experiment": "D1",
+  "K": null,
+  "fit_window": [
+    "2022-04-01",
+    "2025-01-01"
+  ],
+  "columns": [
+    "a_last",
+    "a_last_age",
+    "a_ma5",
+    "a_ma22",
+    "d_last",
+    "d_last_age",
+    "d_ma22",
+    "logmcap_lag1",
+    "dow",
+    "month_end",
+    "quarter_end",
+    "opex"
+  ],
+  "column_hash": "3cee04ef5b3a24a0bf4b95d5ba01c43b1b0ea7bc3db9883cbeee2b1da6584356",
+  "design": {
+    "columns": [
+      "a_last",
+      "a_last_age",
+      "a_ma5",
+      "a_ma22",
+      "d_last",
+      "d_last_age",
+      "d_ma22",
+      "logmcap_lag1",
+      "dow",
+      "month_end",
+      "quarter_end",
+      "opex"
+    ],
+    "numeric": [
+      "a_last",
+      "a_last_age",
+      "a_ma5",
+      "a_ma22",
+      "d_last",
+      "d_last_age",
+      "d_ma22",
+      "logmcap_lag1"
+    ],
+    "boolean": [
+      "month_end",
+      "quarter_end",
+      "opex"
+    ],
+    "categorical": {
+      "dow": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4"
+      ]
+    },
+    "nan_passed": [],
+    "scaling": "none",
+    "imputation": "none (NaN passed to the tree)"
+  }
+}

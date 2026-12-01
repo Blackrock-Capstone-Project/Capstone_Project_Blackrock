@@ -1,0 +1,2321 @@
+{
+  "run_id": "0a4cd62dcdd6",
+  "run_kind": "partial",
+  "created": "2026-11-28T13:36:42-05:00",
+  "n_units": 330,
+  "est_median_s": 5247.3849611497,
+  "est_upper_s": 10358.074601016711,
+  "calibration": "9a33d669819c",
+  "units": [
+    {
+      "id": "NYSE/setup",
+      "family": "setup",
+      "market": "NYSE",
+      "est_upper_s": 1.3205966669993359,
+      "est_median_s": 1.3205966669993359
+    },
+    {
+      "id": "NYSE/har",
+      "family": "linear",
+      "market": "NYSE",
+      "est_upper_s": 0.15688947910020942,
+      "est_median_s": 0.15688947910020942
+    },
+    {
+      "id": "NYSE/D1/ols",
+      "family": "linear",
+      "market": "NYSE",
+      "est_upper_s": 0.15688947910020942,
+      "est_median_s": 0.15688947910020942
+    },
+    {
+      "id": "NYSE/D1/ridge",
+      "family": "linear",
+      "market": "NYSE",
+      "est_upper_s": 0.7844473955010471,
+      "est_median_s": 0.7844473955010471
+    },
+    {
+      "id": "NYSE/D1/lasso",
+      "family": "linear",
+      "market": "NYSE",
+      "est_upper_s": 0.6275579164008377,
+      "est_median_s": 0.6275579164008377
+    },
+    {
+      "id": "NYSE/D1/lgbm/learning_rate=0.03,min_child_samples=100,num_leaves=31",
+      "family": "lgbm",
+      "market": "NYSE",
+      "est_upper_s": 25.35079458817927,
+      "est_median_s": 12.757848280424998
+    },
+    {
+      "id": "NYSE/D1/lgbm/learning_rate=0.05,min_child_samples=100,num_leaves=31",
+      "family": "lgbm",
+      "market": "NYSE",
+      "est_upper_s": 15.273415839202546,
+      "est_median_s": 7.719158905936638
+    },
+    {
+      "id": "NYSE/D1/lgbm/learning_rate=0.1,min_child_samples=100,num_leaves=31",
+      "family": "lgbm",
+      "market": "NYSE",
+      "est_upper_s": 7.719158905936638,
+      "est_median_s": 3.942030439303683
+    },
+    {
+      "id": "NYSE/D1/lgbm/learning_rate=0.03,min_child_samples=1000,num_leaves=31",
+      "family": "lgbm",
+      "market": "NYSE",
+      "est_upper_s": 30.48492585742206,
+      "est_median_s": 15.286546511878504
+    },
+    {
+      "id": "NYSE/D1/lgbm/learning_rate=0.05,min_child_samples=1000,num_leaves=31",
+      "family": "lgbm",
+      "market": "NYSE",
+      "est_upper_s": 18.322575499320614,
+      "est_median_s": 9.20537133282778
+    },
+    {
+      "id": "NYSE/D1/lgbm/learning_rate=0.1,min_child_samples=1000,num_leaves=31",
+      "family": "lgbm",
+      "market": "NYSE",
+      "est_upper_s": 9.20537133282778,
+      "est_median_s": 4.646769249581363
+    },
+    {
+      "id": "NYSE/D1/lgbm/learning_rate=0.03,min_child_samples=100,num_leaves=127",
+      "family": "lgbm",
+      "market": "NYSE",
+      "est_upper_s": 91.71113776072889,
+      "est_median_s": 45.91320689452793
+    },
+    {
+      "id": "NYSE/D1/lgbm/learning_rate=0.05,min_child_samples=100,num_leaves=127",
+      "family": "lgbm",
+      "market": "NYSE",
+      "est_upper_s": 55.061803762221345,
+      "est_median_s": 27.588539895274153
+    },
+    {
+      "id": "NYSE/D1/lgbm/learning_rate=0.1,min_child_samples=100,num_leaves=127",
+      "family": "lgbm",
+      "market": "NYSE",
+      "est_upper_s": 27.588539895274153,
+      "est_median_s": 13.85190796180056
+    },
+    {
+      "id": "NYSE/D1/lgbm/learning_rate=0.03,min_child_samples=1000,num_leaves=127",
+      "family": "lgbm",
+      "market": "NYSE",
+      "est_upper_s": 95.18479742886412,
+      "est_median_s": 47.636092811597585
+    },
+    {
+      "id": "NYSE/D1/lgbm/learning_rate=0.05,min_child_samples=1000,num_leaves=127",
+      "family": "lgbm",
+      "market": "NYSE",
+      "est_upper_s": 57.13442432782419,
+      "est_median_s": 28.610906261077616
+    },
+    {
+      "id": "NYSE/D1/lgbm/learning_rate=0.1,min_child_samples=1000,num_leaves=127",
+      "family": "lgbm",
+      "market": "NYSE",
+      "est_upper_s": 28.610906261077616,
+      "est_median_s": 14.349147227704332
+    },
+    {
+      "id": "NYSE/D1/xgb/learning_rate=0.03,max_depth=6,min_child_weight=10",
+      "family": "xgb",
+      "market": "NYSE",
+      "est_upper_s": 20.395473474705064,
+      "est_median_s": 10.27976323735517
+    },
+    {
+      "id": "NYSE/D1/xgb/learning_rate=0.05,max_depth=6,min_child_weight=10",
+      "family": "xgb",
+      "market": "NYSE",
+      "est_upper_s": 12.300477999825185,
+      "est_median_s": 6.232265499915228
+    },
+    {
+      "id": "NYSE/D1/xgb/learning_rate=0.1,max_depth=6,min_child_weight=10",
+      "family": "xgb",
+      "market": "NYSE",
+      "est_upper_s": 6.232265499915228,
+      "est_median_s": 3.1981592499602507
+    },
+    {
+      "id": "NYSE/D1/xgb/learning_rate=0.03,max_depth=8,min_child_weight=100",
+      "family": "xgb",
+      "market": "NYSE",
+      "est_upper_s": 32.09888341814513,
+      "est_median_s": 16.118007271242337
+    },
+    {
+      "id": "NYSE/D1/xgb/learning_rate=0.05,max_depth=8,min_child_weight=100",
+      "family": "xgb",
+      "market": "NYSE",
+      "est_upper_s": 19.310347857276305,
+      "est_median_s": 9.72373949080793
+    },
+    {
+      "id": "NYSE/D1/xgb/learning_rate=0.1,max_depth=8,min_child_weight=100",
+      "family": "xgb",
+      "market": "NYSE",
+      "est_upper_s": 9.72373949080793,
+      "est_median_s": 4.93043530757374
+    },
+    {
+      "id": "NYSE/D1/catboost/depth=6,l2_leaf_reg=3,learning_rate=0.03",
+      "family": "catboost",
+      "market": "NYSE",
+      "est_upper_s": 25.409192503205848,
+      "est_median_s": 12.96832749460688
+    },
+    {
+      "id": "NYSE/D1/catboost/depth=6,l2_leaf_reg=3,learning_rate=0.05",
+      "family": "catboost",
+      "market": "NYSE",
+      "est_upper_s": 15.453515285766724,
+      "est_median_s": 7.990488885887316
+    },
+    {
+      "id": "NYSE/D1/catboost/depth=6,l2_leaf_reg=3,learning_rate=0.1",
+      "family": "catboost",
+      "market": "NYSE",
+      "est_upper_s": 7.990488885887316,
+      "est_median_s": 4.258975685947614
+    },
+    {
+      "id": "NYSE/D1/catboost/depth=8,l2_leaf_reg=3,learning_rate=0.03",
+      "family": "catboost",
+      "market": "NYSE",
+      "est_upper_s": 56.38163231883809,
+      "est_median_s": 28.326473742419818
+    },
+    {
+      "id": "NYSE/D1/catboost/depth=8,l2_leaf_reg=3,learning_rate=0.05",
+      "family": "catboost",
+      "market": "NYSE",
+      "est_upper_s": 33.93077356602346,
+      "est_median_s": 17.101044366012502
+    },
+    {
+      "id": "NYSE/D1/catboost/depth=8,l2_leaf_reg=3,learning_rate=0.1",
+      "family": "catboost",
+      "market": "NYSE",
+      "est_upper_s": 17.101044366012502,
+      "est_median_s": 8.686179766007019
+    },
+    {
+      "id": "NYSE/D2/K3/ols",
+      "family": "linear",
+      "market": "NYSE",
+      "est_upper_s": 0.15688947910020942,
+      "est_median_s": 0.15688947910020942
+    },
+    {
+      "id": "NYSE/D2/K3/ridge",
+      "family": "linear",
+      "market": "NYSE",
+      "est_upper_s": 0.7844473955010471,
+      "est_median_s": 0.7844473955010471
+    },
+    {
+      "id": "NYSE/D2/K3/lasso",
+      "family": "linear",
+      "market": "NYSE",
+      "est_upper_s": 0.6275579164008377,
+      "est_median_s": 0.6275579164008377
+    },
+    {
+      "id": "NYSE/D2/K3/lgbm/learning_rate=0.03,min_child_samples=100,num_leaves=31",
+      "family": "lgbm",
+      "market": "NYSE",
+      "est_upper_s": 25.35079458817927,
+      "est_median_s": 12.757848280424998
+    },
+    {
+      "id": "NYSE/D2/K3/lgbm/learning_rate=0.05,min_child_samples=100,num_leaves=31",
+      "family": "lgbm",
+      "market": "NYSE",
+      "est_upper_s": 15.273415839202546,
+      "est_median_s": 7.719158905936638
+    },
+    {
+      "id": "NYSE/D2/K3/lgbm/learning_rate=0.1,min_child_samples=100,num_leaves=31",
+      "family": "lgbm",
+      "market": "NYSE",
+      "est_upper_s": 7.719158905936638,
+      "est_median_s": 3.942030439303683
+    },
+    {
+      "id": "NYSE/D2/K3/lgbm/learning_rate=0.03,min_child_samples=1000,num_leaves=31",
+      "family": "lgbm",
+      "market": "NYSE",
+      "est_upper_s": 30.48492585742206,
+      "est_median_s": 15.286546511878504
+    },
+    {
+      "id": "NYSE/D2/K3/lgbm/learning_rate=0.05,min_child_samples=1000,num_leaves=31",
+      "family": "lgbm",
+      "market": "NYSE",
+      "est_upper_s": 18.322575499320614,
+      "est_median_s": 9.20537133282778
+    },
+    {
+      "id": "NYSE/D2/K3/lgbm/learning_rate=0.1,min_child_samples=1000,num_leaves=31",
+      "family": "lgbm",
+      "market": "NYSE",
+      "est_upper_s": 9.20537133282778,
+      "est_median_s": 4.646769249581363
+    },
+    {
+      "id": "NYSE/D2/K3/lgbm/learning_rate=0.03,min_child_samples=100,num_leaves=127",
+      "family": "lgbm",
+      "market": "NYSE",
+      "est_upper_s": 91.71113776072889,
+      "est_median_s": 45.91320689452793
+    },
+    {
+      "id": "NYSE/D2/K3/lgbm/learning_rate=0.05,min_child_samples=100,num_leaves=127",
+      "family": "lgbm",
+      "market": "NYSE",
+      "est_upper_s": 55.061803762221345,
+      "est_median_s": 27.588539895274153
+    },
+    {
+      "id": "NYSE/D2/K3/lgbm/learning_rate=0.1,min_child_samples=100,num_leaves=127",
+      "family": "lgbm",
+      "market": "NYSE",
+      "est_upper_s": 27.588539895274153,
+      "est_median_s": 13.85190796180056
+    },
+    {
+      "id": "NYSE/D2/K3/lgbm/learning_rate=0.03,min_child_samples=1000,num_leaves=127",
+      "family": "lgbm",
+      "market": "NYSE",
+      "est_upper_s": 95.18479742886412,
+      "est_median_s": 47.636092811597585
+    },
+    {
+      "id": "NYSE/D2/K3/lgbm/learning_rate=0.05,min_child_samples=1000,num_leaves=127",
+      "family": "lgbm",
+      "market": "NYSE",
+      "est_upper_s": 57.13442432782419,
+      "est_median_s": 28.610906261077616
+    },
+    {
+      "id": "NYSE/D2/K3/lgbm/learning_rate=0.1,min_child_samples=1000,num_leaves=127",
+      "family": "lgbm",
+      "market": "NYSE",
+      "est_upper_s": 28.610906261077616,
+      "est_median_s": 14.349147227704332
+    },
+    {
+      "id": "NYSE/D2/K3/xgb/learning_rate=0.03,max_depth=6,min_child_weight=10",
+      "family": "xgb",
+      "market": "NYSE",
+      "est_upper_s": 20.395473474705064,
+      "est_median_s": 10.27976323735517
+    },
+    {
+      "id": "NYSE/D2/K3/xgb/learning_rate=0.05,max_depth=6,min_child_weight=10",
+      "family": "xgb",
+      "market": "NYSE",
+      "est_upper_s": 12.300477999825185,
+      "est_median_s": 6.232265499915228
+    },
+    {
+      "id": "NYSE/D2/K3/xgb/learning_rate=0.1,max_depth=6,min_child_weight=10",
+      "family": "xgb",
+      "market": "NYSE",
+      "est_upper_s": 6.232265499915228,
+      "est_median_s": 3.1981592499602507
+    },
+    {
+      "id": "NYSE/D2/K3/xgb/learning_rate=0.03,max_depth=8,min_child_weight=100",
+      "family": "xgb",
+      "market": "NYSE",
+      "est_upper_s": 32.09888341814513,
+      "est_median_s": 16.118007271242337
+    },
+    {
+      "id": "NYSE/D2/K3/xgb/learning_rate=0.05,max_depth=8,min_child_weight=100",
+      "family": "xgb",
+      "market": "NYSE",
+      "est_upper_s": 19.310347857276305,
+      "est_median_s": 9.72373949080793
+    },
+    {
+      "id": "NYSE/D2/K3/xgb/learning_rate=0.1,max_depth=8,min_child_weight=100",
+      "family": "xgb",
+      "market": "NYSE",
+      "est_upper_s": 9.72373949080793,
+      "est_median_s": 4.93043530757374
+    },
+    {
+      "id": "NYSE/D2/K3/catboost/depth=6,l2_leaf_reg=3,learning_rate=0.03",
+      "family": "catboost",
+      "market": "NYSE",
+      "est_upper_s": 25.409192503205848,
+      "est_median_s": 12.96832749460688
+    },
+    {
+      "id": "NYSE/D2/K3/catboost/depth=6,l2_leaf_reg=3,learning_rate=0.05",
+      "family": "catboost",
+      "market": "NYSE",
+      "est_upper_s": 15.453515285766724,
+      "est_median_s": 7.990488885887316
+    },
+    {
+      "id": "NYSE/D2/K3/catboost/depth=6,l2_leaf_reg=3,learning_rate=0.1",
+      "family": "catboost",
+      "market": "NYSE",
+      "est_upper_s": 7.990488885887316,
+      "est_median_s": 4.258975685947614
+    },
+    {
+      "id": "NYSE/D2/K3/catboost/depth=8,l2_leaf_reg=3,learning_rate=0.03",
+      "family": "catboost",
+      "market": "NYSE",
+      "est_upper_s": 56.38163231883809,
+      "est_median_s": 28.326473742419818
+    },
+    {
+      "id": "NYSE/D2/K3/catboost/depth=8,l2_leaf_reg=3,learning_rate=0.05",
+      "family": "catboost",
+      "market": "NYSE",
+      "est_upper_s": 33.93077356602346,
+      "est_median_s": 17.101044366012502
+    },
+    {
+      "id": "NYSE/D2/K3/catboost/depth=8,l2_leaf_reg=3,learning_rate=0.1",
+      "family": "catboost",
+      "market": "NYSE",
+      "est_upper_s": 17.101044366012502,
+      "est_median_s": 8.686179766007019
+    },
+    {
+      "id": "NYSE/D2/K5/ols",
+      "family": "linear",
+      "market": "NYSE",
+      "est_upper_s": 0.15688947910020942,
+      "est_median_s": 0.15688947910020942
+    },
+    {
+      "id": "NYSE/D2/K5/ridge",
+      "family": "linear",
+      "market": "NYSE",
+      "est_upper_s": 0.7844473955010471,
+      "est_median_s": 0.7844473955010471
+    },
+    {
+      "id": "NYSE/D2/K5/lasso",
+      "family": "linear",
+      "market": "NYSE",
+      "est_upper_s": 0.6275579164008377,
+      "est_median_s": 0.6275579164008377
+    },
+    {
+      "id": "NYSE/D2/K5/lgbm/learning_rate=0.03,min_child_samples=100,num_leaves=31",
+      "family": "lgbm",
+      "market": "NYSE",
+      "est_upper_s": 25.35079458817927,
+      "est_median_s": 12.757848280424998
+    },
+    {
+      "id": "NYSE/D2/K5/lgbm/learning_rate=0.05,min_child_samples=100,num_leaves=31",
+      "family": "lgbm",
+      "market": "NYSE",
+      "est_upper_s": 15.273415839202546,
+      "est_median_s": 7.719158905936638
+    },
+    {
+      "id": "NYSE/D2/K5/lgbm/learning_rate=0.1,min_child_samples=100,num_leaves=31",
+      "family": "lgbm",
+      "market": "NYSE",
+      "est_upper_s": 7.719158905936638,
+      "est_median_s": 3.942030439303683
+    },
+    {
+      "id": "NYSE/D2/K5/lgbm/learning_rate=0.03,min_child_samples=1000,num_leaves=31",
+      "family": "lgbm",
+      "market": "NYSE",
+      "est_upper_s": 30.48492585742206,
+      "est_median_s": 15.286546511878504
+    },
+    {
+      "id": "NYSE/D2/K5/lgbm/learning_rate=0.05,min_child_samples=1000,num_leaves=31",
+      "family": "lgbm",
+      "market": "NYSE",
+      "est_upper_s": 18.322575499320614,
+      "est_median_s": 9.20537133282778
+    },
+    {
+      "id": "NYSE/D2/K5/lgbm/learning_rate=0.1,min_child_samples=1000,num_leaves=31",
+      "family": "lgbm",
+      "market": "NYSE",
+      "est_upper_s": 9.20537133282778,
+      "est_median_s": 4.646769249581363
+    },
+    {
+      "id": "NYSE/D2/K5/lgbm/learning_rate=0.03,min_child_samples=100,num_leaves=127",
+      "family": "lgbm",
+      "market": "NYSE",
+      "est_upper_s": 91.71113776072889,
+      "est_median_s": 45.91320689452793
+    },
+    {
+      "id": "NYSE/D2/K5/lgbm/learning_rate=0.05,min_child_samples=100,num_leaves=127",
+      "family": "lgbm",
+      "market": "NYSE",
+      "est_upper_s": 55.061803762221345,
+      "est_median_s": 27.588539895274153
+    },
+    {
+      "id": "NYSE/D2/K5/lgbm/learning_rate=0.1,min_child_samples=100,num_leaves=127",
+      "family": "lgbm",
+      "market": "NYSE",
+      "est_upper_s": 27.588539895274153,
+      "est_median_s": 13.85190796180056
+    },
+    {
+      "id": "NYSE/D2/K5/lgbm/learning_rate=0.03,min_child_samples=1000,num_leaves=127",
+      "family": "lgbm",
+      "market": "NYSE",
+      "est_upper_s": 95.18479742886412,
+      "est_median_s": 47.636092811597585
+    },
+    {
+      "id": "NYSE/D2/K5/lgbm/learning_rate=0.05,min_child_samples=1000,num_leaves=127",
+      "family": "lgbm",
+      "market": "NYSE",
+      "est_upper_s": 57.13442432782419,
+      "est_median_s": 28.610906261077616
+    },
+    {
+      "id": "NYSE/D2/K5/lgbm/learning_rate=0.1,min_child_samples=1000,num_leaves=127",
+      "family": "lgbm",
+      "market": "NYSE",
+      "est_upper_s": 28.610906261077616,
+      "est_median_s": 14.349147227704332
+    },
+    {
+      "id": "NYSE/D2/K5/xgb/learning_rate=0.03,max_depth=6,min_child_weight=10",
+      "family": "xgb",
+      "market": "NYSE",
+      "est_upper_s": 20.395473474705064,
+      "est_median_s": 10.27976323735517
+    },
+    {
+      "id": "NYSE/D2/K5/xgb/learning_rate=0.05,max_depth=6,min_child_weight=10",
+      "family": "xgb",
+      "market": "NYSE",
+      "est_upper_s": 12.300477999825185,
+      "est_median_s": 6.232265499915228
+    },
+    {
+      "id": "NYSE/D2/K5/xgb/learning_rate=0.1,max_depth=6,min_child_weight=10",
+      "family": "xgb",
+      "market": "NYSE",
+      "est_upper_s": 6.232265499915228,
+      "est_median_s": 3.1981592499602507
+    },
+    {
+      "id": "NYSE/D2/K5/xgb/learning_rate=0.03,max_depth=8,min_child_weight=100",
+      "family": "xgb",
+      "market": "NYSE",
+      "est_upper_s": 32.09888341814513,
+      "est_median_s": 16.118007271242337
+    },
+    {
+      "id": "NYSE/D2/K5/xgb/learning_rate=0.05,max_depth=8,min_child_weight=100",
+      "family": "xgb",
+      "market": "NYSE",
+      "est_upper_s": 19.310347857276305,
+      "est_median_s": 9.72373949080793
+    },
+    {
+      "id": "NYSE/D2/K5/xgb/learning_rate=0.1,max_depth=8,min_child_weight=100",
+      "family": "xgb",
+      "market": "NYSE",
+      "est_upper_s": 9.72373949080793,
+      "est_median_s": 4.93043530757374
+    },
+    {
+      "id": "NYSE/D2/K5/catboost/depth=6,l2_leaf_reg=3,learning_rate=0.03",
+      "family": "catboost",
+      "market": "NYSE",
+      "est_upper_s": 25.409192503205848,
+      "est_median_s": 12.96832749460688
+    },
+    {
+      "id": "NYSE/D2/K5/catboost/depth=6,l2_leaf_reg=3,learning_rate=0.05",
+      "family": "catboost",
+      "market": "NYSE",
+      "est_upper_s": 15.453515285766724,
+      "est_median_s": 7.990488885887316
+    },
+    {
+      "id": "NYSE/D2/K5/catboost/depth=6,l2_leaf_reg=3,learning_rate=0.1",
+      "family": "catboost",
+      "market": "NYSE",
+      "est_upper_s": 7.990488885887316,
+      "est_median_s": 4.258975685947614
+    },
+    {
+      "id": "NYSE/D2/K5/catboost/depth=8,l2_leaf_reg=3,learning_rate=0.03",
+      "family": "catboost",
+      "market": "NYSE",
+      "est_upper_s": 56.38163231883809,
+      "est_median_s": 28.326473742419818
+    },
+    {
+      "id": "NYSE/D2/K5/catboost/depth=8,l2_leaf_reg=3,learning_rate=0.05",
+      "family": "catboost",
+      "market": "NYSE",
+      "est_upper_s": 33.93077356602346,
+      "est_median_s": 17.101044366012502
+    },
+    {
+      "id": "NYSE/D2/K5/catboost/depth=8,l2_leaf_reg=3,learning_rate=0.1",
+      "family": "catboost",
+      "market": "NYSE",
+      "est_upper_s": 17.101044366012502,
+      "est_median_s": 8.686179766007019
+    },
+    {
+      "id": "NYSE/D2/K8/ols",
+      "family": "linear",
+      "market": "NYSE",
+      "est_upper_s": 0.15688947910020942,
+      "est_median_s": 0.15688947910020942
+    },
+    {
+      "id": "NYSE/D2/K8/ridge",
+      "family": "linear",
+      "market": "NYSE",
+      "est_upper_s": 0.7844473955010471,
+      "est_median_s": 0.7844473955010471
+    },
+    {
+      "id": "NYSE/D2/K8/lasso",
+      "family": "linear",
+      "market": "NYSE",
+      "est_upper_s": 0.6275579164008377,
+      "est_median_s": 0.6275579164008377
+    },
+    {
+      "id": "NYSE/D2/K8/lgbm/learning_rate=0.03,min_child_samples=100,num_leaves=31",
+      "family": "lgbm",
+      "market": "NYSE",
+      "est_upper_s": 25.35079458817927,
+      "est_median_s": 12.757848280424998
+    },
+    {
+      "id": "NYSE/D2/K8/lgbm/learning_rate=0.05,min_child_samples=100,num_leaves=31",
+      "family": "lgbm",
+      "market": "NYSE",
+      "est_upper_s": 15.273415839202546,
+      "est_median_s": 7.719158905936638
+    },
+    {
+      "id": "NYSE/D2/K8/lgbm/learning_rate=0.1,min_child_samples=100,num_leaves=31",
+      "family": "lgbm",
+      "market": "NYSE",
+      "est_upper_s": 7.719158905936638,
+      "est_median_s": 3.942030439303683
+    },
+    {
+      "id": "NYSE/D2/K8/lgbm/learning_rate=0.03,min_child_samples=1000,num_leaves=31",
+      "family": "lgbm",
+      "market": "NYSE",
+      "est_upper_s": 30.48492585742206,
+      "est_median_s": 15.286546511878504
+    },
+    {
+      "id": "NYSE/D2/K8/lgbm/learning_rate=0.05,min_child_samples=1000,num_leaves=31",
+      "family": "lgbm",
+      "market": "NYSE",
+      "est_upper_s": 18.322575499320614,
+      "est_median_s": 9.20537133282778
+    },
+    {
+      "id": "NYSE/D2/K8/lgbm/learning_rate=0.1,min_child_samples=1000,num_leaves=31",
+      "family": "lgbm",
+      "market": "NYSE",
+      "est_upper_s": 9.20537133282778,
+      "est_median_s": 4.646769249581363
+    },
+    {
+      "id": "NYSE/D2/K8/lgbm/learning_rate=0.03,min_child_samples=100,num_leaves=127",
+      "family": "lgbm",
+      "market": "NYSE",
+      "est_upper_s": 91.71113776072889,
+      "est_median_s": 45.91320689452793
+    },
+    {
+      "id": "NYSE/D2/K8/lgbm/learning_rate=0.05,min_child_samples=100,num_leaves=127",
+      "family": "lgbm",
+      "market": "NYSE",
+      "est_upper_s": 55.061803762221345,
+      "est_median_s": 27.588539895274153
+    },
+    {
+      "id": "NYSE/D2/K8/lgbm/learning_rate=0.1,min_child_samples=100,num_leaves=127",
+      "family": "lgbm",
+      "market": "NYSE",
+      "est_upper_s": 27.588539895274153,
+      "est_median_s": 13.85190796180056
+    },
+    {
+      "id": "NYSE/D2/K8/lgbm/learning_rate=0.03,min_child_samples=1000,num_leaves=127",
+      "family": "lgbm",
+      "market": "NYSE",
+      "est_upper_s": 95.18479742886412,
+      "est_median_s": 47.636092811597585
+    },
+    {
+      "id": "NYSE/D2/K8/lgbm/learning_rate=0.05,min_child_samples=1000,num_leaves=127",
+      "family": "lgbm",
+      "market": "NYSE",
+      "est_upper_s": 57.13442432782419,
+      "est_median_s": 28.610906261077616
+    },
+    {
+      "id": "NYSE/D2/K8/lgbm/learning_rate=0.1,min_child_samples=1000,num_leaves=127",
+      "family": "lgbm",
+      "market": "NYSE",
+      "est_upper_s": 28.610906261077616,
+      "est_median_s": 14.349147227704332
+    },
+    {
+      "id": "NYSE/D2/K8/xgb/learning_rate=0.03,max_depth=6,min_child_weight=10",
+      "family": "xgb",
+      "market": "NYSE",
+      "est_upper_s": 20.395473474705064,
+      "est_median_s": 10.27976323735517
+    },
+    {
+      "id": "NYSE/D2/K8/xgb/learning_rate=0.05,max_depth=6,min_child_weight=10",
+      "family": "xgb",
+      "market": "NYSE",
+      "est_upper_s": 12.300477999825185,
+      "est_median_s": 6.232265499915228
+    },
+    {
+      "id": "NYSE/D2/K8/xgb/learning_rate=0.1,max_depth=6,min_child_weight=10",
+      "family": "xgb",
+      "market": "NYSE",
+      "est_upper_s": 6.232265499915228,
+      "est_median_s": 3.1981592499602507
+    },
+    {
+      "id": "NYSE/D2/K8/xgb/learning_rate=0.03,max_depth=8,min_child_weight=100",
+      "family": "xgb",
+      "market": "NYSE",
+      "est_upper_s": 32.09888341814513,
+      "est_median_s": 16.118007271242337
+    },
+    {
+      "id": "NYSE/D2/K8/xgb/learning_rate=0.05,max_depth=8,min_child_weight=100",
+      "family": "xgb",
+      "market": "NYSE",
+      "est_upper_s": 19.310347857276305,
+      "est_median_s": 9.72373949080793
+    },
+    {
+      "id": "NYSE/D2/K8/xgb/learning_rate=0.1,max_depth=8,min_child_weight=100",
+      "family": "xgb",
+      "market": "NYSE",
+      "est_upper_s": 9.72373949080793,
+      "est_median_s": 4.93043530757374
+    },
+    {
+      "id": "NYSE/D2/K8/catboost/depth=6,l2_leaf_reg=3,learning_rate=0.03",
+      "family": "catboost",
+      "market": "NYSE",
+      "est_upper_s": 25.409192503205848,
+      "est_median_s": 12.96832749460688
+    },
+    {
+      "id": "NYSE/D2/K8/catboost/depth=6,l2_leaf_reg=3,learning_rate=0.05",
+      "family": "catboost",
+      "market": "NYSE",
+      "est_upper_s": 15.453515285766724,
+      "est_median_s": 7.990488885887316
+    },
+    {
+      "id": "NYSE/D2/K8/catboost/depth=6,l2_leaf_reg=3,learning_rate=0.1",
+      "family": "catboost",
+      "market": "NYSE",
+      "est_upper_s": 7.990488885887316,
+      "est_median_s": 4.258975685947614
+    },
+    {
+      "id": "NYSE/D2/K8/catboost/depth=8,l2_leaf_reg=3,learning_rate=0.03",
+      "family": "catboost",
+      "market": "NYSE",
+      "est_upper_s": 56.38163231883809,
+      "est_median_s": 28.326473742419818
+    },
+    {
+      "id": "NYSE/D2/K8/catboost/depth=8,l2_leaf_reg=3,learning_rate=0.05",
+      "family": "catboost",
+      "market": "NYSE",
+      "est_upper_s": 33.93077356602346,
+      "est_median_s": 17.101044366012502
+    },
+    {
+      "id": "NYSE/D2/K8/catboost/depth=8,l2_leaf_reg=3,learning_rate=0.1",
+      "family": "catboost",
+      "market": "NYSE",
+      "est_upper_s": 17.101044366012502,
+      "est_median_s": 8.686179766007019
+    },
+    {
+      "id": "NYSE/D2/K10/ols",
+      "family": "linear",
+      "market": "NYSE",
+      "est_upper_s": 0.15688947910020942,
+      "est_median_s": 0.15688947910020942
+    },
+    {
+      "id": "NYSE/D2/K10/ridge",
+      "family": "linear",
+      "market": "NYSE",
+      "est_upper_s": 0.7844473955010471,
+      "est_median_s": 0.7844473955010471
+    },
+    {
+      "id": "NYSE/D2/K10/lasso",
+      "family": "linear",
+      "market": "NYSE",
+      "est_upper_s": 0.6275579164008377,
+      "est_median_s": 0.6275579164008377
+    },
+    {
+      "id": "NYSE/D2/K10/lgbm/learning_rate=0.03,min_child_samples=100,num_leaves=31",
+      "family": "lgbm",
+      "market": "NYSE",
+      "est_upper_s": 25.35079458817927,
+      "est_median_s": 12.757848280424998
+    },
+    {
+      "id": "NYSE/D2/K10/lgbm/learning_rate=0.05,min_child_samples=100,num_leaves=31",
+      "family": "lgbm",
+      "market": "NYSE",
+      "est_upper_s": 15.273415839202546,
+      "est_median_s": 7.719158905936638
+    },
+    {
+      "id": "NYSE/D2/K10/lgbm/learning_rate=0.1,min_child_samples=100,num_leaves=31",
+      "family": "lgbm",
+      "market": "NYSE",
+      "est_upper_s": 7.719158905936638,
+      "est_median_s": 3.942030439303683
+    },
+    {
+      "id": "NYSE/D2/K10/lgbm/learning_rate=0.03,min_child_samples=1000,num_leaves=31",
+      "family": "lgbm",
+      "market": "NYSE",
+      "est_upper_s": 30.48492585742206,
+      "est_median_s": 15.286546511878504
+    },
+    {
+      "id": "NYSE/D2/K10/lgbm/learning_rate=0.05,min_child_samples=1000,num_leaves=31",
+      "family": "lgbm",
+      "market": "NYSE",
+      "est_upper_s": 18.322575499320614,
+      "est_median_s": 9.20537133282778
+    },
+    {
+      "id": "NYSE/D2/K10/lgbm/learning_rate=0.1,min_child_samples=1000,num_leaves=31",
+      "family": "lgbm",
+      "market": "NYSE",
+      "est_upper_s": 9.20537133282778,
+      "est_median_s": 4.646769249581363
+    },
+    {
+      "id": "NYSE/D2/K10/lgbm/learning_rate=0.03,min_child_samples=100,num_leaves=127",
+      "family": "lgbm",
+      "market": "NYSE",
+      "est_upper_s": 91.71113776072889,
+      "est_median_s": 45.91320689452793
+    },
+    {
+      "id": "NYSE/D2/K10/lgbm/learning_rate=0.05,min_child_samples=100,num_leaves=127",
+      "family": "lgbm",
+      "market": "NYSE",
+      "est_upper_s": 55.061803762221345,
+      "est_median_s": 27.588539895274153
+    },
+    {
+      "id": "NYSE/D2/K10/lgbm/learning_rate=0.1,min_child_samples=100,num_leaves=127",
+      "family": "lgbm",
+      "market": "NYSE",
+      "est_upper_s": 27.588539895274153,
+      "est_median_s": 13.85190796180056
+    },
+    {
+      "id": "NYSE/D2/K10/lgbm/learning_rate=0.03,min_child_samples=1000,num_leaves=127",
+      "family": "lgbm",
+      "market": "NYSE",
+      "est_upper_s": 95.18479742886412,
+      "est_median_s": 47.636092811597585
+    },
+    {
+      "id": "NYSE/D2/K10/lgbm/learning_rate=0.05,min_child_samples=1000,num_leaves=127",
+      "family": "lgbm",
+      "market": "NYSE",
+      "est_upper_s": 57.13442432782419,
+      "est_median_s": 28.610906261077616
+    },
+    {
+      "id": "NYSE/D2/K10/lgbm/learning_rate=0.1,min_child_samples=1000,num_leaves=127",
+      "family": "lgbm",
+      "market": "NYSE",
+      "est_upper_s": 28.610906261077616,
+      "est_median_s": 14.349147227704332
+    },
+    {
+      "id": "NYSE/D2/K10/xgb/learning_rate=0.03,max_depth=6,min_child_weight=10",
+      "family": "xgb",
+      "market": "NYSE",
+      "est_upper_s": 20.395473474705064,
+      "est_median_s": 10.27976323735517
+    },
+    {
+      "id": "NYSE/D2/K10/xgb/learning_rate=0.05,max_depth=6,min_child_weight=10",
+      "family": "xgb",
+      "market": "NYSE",
+      "est_upper_s": 12.300477999825185,
+      "est_median_s": 6.232265499915228
+    },
+    {
+      "id": "NYSE/D2/K10/xgb/learning_rate=0.1,max_depth=6,min_child_weight=10",
+      "family": "xgb",
+      "market": "NYSE",
+      "est_upper_s": 6.232265499915228,
+      "est_median_s": 3.1981592499602507
+    },
+    {
+      "id": "NYSE/D2/K10/xgb/learning_rate=0.03,max_depth=8,min_child_weight=100",
+      "family": "xgb",
+      "market": "NYSE",
+      "est_upper_s": 32.09888341814513,
+      "est_median_s": 16.118007271242337
+    },
+    {
+      "id": "NYSE/D2/K10/xgb/learning_rate=0.05,max_depth=8,min_child_weight=100",
+      "family": "xgb",
+      "market": "NYSE",
+      "est_upper_s": 19.310347857276305,
+      "est_median_s": 9.72373949080793
+    },
+    {
+      "id": "NYSE/D2/K10/xgb/learning_rate=0.1,max_depth=8,min_child_weight=100",
+      "family": "xgb",
+      "market": "NYSE",
+      "est_upper_s": 9.72373949080793,
+      "est_median_s": 4.93043530757374
+    },
+    {
+      "id": "NYSE/D2/K10/catboost/depth=6,l2_leaf_reg=3,learning_rate=0.03",
+      "family": "catboost",
+      "market": "NYSE",
+      "est_upper_s": 25.409192503205848,
+      "est_median_s": 12.96832749460688
+    },
+    {
+      "id": "NYSE/D2/K10/catboost/depth=6,l2_leaf_reg=3,learning_rate=0.05",
+      "family": "catboost",
+      "market": "NYSE",
+      "est_upper_s": 15.453515285766724,
+      "est_median_s": 7.990488885887316
+    },
+    {
+      "id": "NYSE/D2/K10/catboost/depth=6,l2_leaf_reg=3,learning_rate=0.1",
+      "family": "catboost",
+      "market": "NYSE",
+      "est_upper_s": 7.990488885887316,
+      "est_median_s": 4.258975685947614
+    },
+    {
+      "id": "NYSE/D2/K10/catboost/depth=8,l2_leaf_reg=3,learning_rate=0.03",
+      "family": "catboost",
+      "market": "NYSE",
+      "est_upper_s": 56.38163231883809,
+      "est_median_s": 28.326473742419818
+    },
+    {
+      "id": "NYSE/D2/K10/catboost/depth=8,l2_leaf_reg=3,learning_rate=0.05",
+      "family": "catboost",
+      "market": "NYSE",
+      "est_upper_s": 33.93077356602346,
+      "est_median_s": 17.101044366012502
+    },
+    {
+      "id": "NYSE/D2/K10/catboost/depth=8,l2_leaf_reg=3,learning_rate=0.1",
+      "family": "catboost",
+      "market": "NYSE",
+      "est_upper_s": 17.101044366012502,
+      "est_median_s": 8.686179766007019
+    },
+    {
+      "id": "NYSE/D3/ols",
+      "family": "linear",
+      "market": "NYSE",
+      "est_upper_s": 0.15688947910020942,
+      "est_median_s": 0.15688947910020942
+    },
+    {
+      "id": "NYSE/D3/ridge",
+      "family": "linear",
+      "market": "NYSE",
+      "est_upper_s": 0.7844473955010471,
+      "est_median_s": 0.7844473955010471
+    },
+    {
+      "id": "NYSE/D3/lasso",
+      "family": "linear",
+      "market": "NYSE",
+      "est_upper_s": 0.6275579164008377,
+      "est_median_s": 0.6275579164008377
+    },
+    {
+      "id": "NYSE/D3/lgbm/learning_rate=0.03,min_child_samples=100,num_leaves=31",
+      "family": "lgbm",
+      "market": "NYSE",
+      "est_upper_s": 25.35079458817927,
+      "est_median_s": 12.757848280424998
+    },
+    {
+      "id": "NYSE/D3/lgbm/learning_rate=0.05,min_child_samples=100,num_leaves=31",
+      "family": "lgbm",
+      "market": "NYSE",
+      "est_upper_s": 15.273415839202546,
+      "est_median_s": 7.719158905936638
+    },
+    {
+      "id": "NYSE/D3/lgbm/learning_rate=0.1,min_child_samples=100,num_leaves=31",
+      "family": "lgbm",
+      "market": "NYSE",
+      "est_upper_s": 7.719158905936638,
+      "est_median_s": 3.942030439303683
+    },
+    {
+      "id": "NYSE/D3/lgbm/learning_rate=0.03,min_child_samples=1000,num_leaves=31",
+      "family": "lgbm",
+      "market": "NYSE",
+      "est_upper_s": 30.48492585742206,
+      "est_median_s": 15.286546511878504
+    },
+    {
+      "id": "NYSE/D3/lgbm/learning_rate=0.05,min_child_samples=1000,num_leaves=31",
+      "family": "lgbm",
+      "market": "NYSE",
+      "est_upper_s": 18.322575499320614,
+      "est_median_s": 9.20537133282778
+    },
+    {
+      "id": "NYSE/D3/lgbm/learning_rate=0.1,min_child_samples=1000,num_leaves=31",
+      "family": "lgbm",
+      "market": "NYSE",
+      "est_upper_s": 9.20537133282778,
+      "est_median_s": 4.646769249581363
+    },
+    {
+      "id": "NYSE/D3/lgbm/learning_rate=0.03,min_child_samples=100,num_leaves=127",
+      "family": "lgbm",
+      "market": "NYSE",
+      "est_upper_s": 91.71113776072889,
+      "est_median_s": 45.91320689452793
+    },
+    {
+      "id": "NYSE/D3/lgbm/learning_rate=0.05,min_child_samples=100,num_leaves=127",
+      "family": "lgbm",
+      "market": "NYSE",
+      "est_upper_s": 55.061803762221345,
+      "est_median_s": 27.588539895274153
+    },
+    {
+      "id": "NYSE/D3/lgbm/learning_rate=0.1,min_child_samples=100,num_leaves=127",
+      "family": "lgbm",
+      "market": "NYSE",
+      "est_upper_s": 27.588539895274153,
+      "est_median_s": 13.85190796180056
+    },
+    {
+      "id": "NYSE/D3/lgbm/learning_rate=0.03,min_child_samples=1000,num_leaves=127",
+      "family": "lgbm",
+      "market": "NYSE",
+      "est_upper_s": 95.18479742886412,
+      "est_median_s": 47.636092811597585
+    },
+    {
+      "id": "NYSE/D3/lgbm/learning_rate=0.05,min_child_samples=1000,num_leaves=127",
+      "family": "lgbm",
+      "market": "NYSE",
+      "est_upper_s": 57.13442432782419,
+      "est_median_s": 28.610906261077616
+    },
+    {
+      "id": "NYSE/D3/lgbm/learning_rate=0.1,min_child_samples=1000,num_leaves=127",
+      "family": "lgbm",
+      "market": "NYSE",
+      "est_upper_s": 28.610906261077616,
+      "est_median_s": 14.349147227704332
+    },
+    {
+      "id": "NYSE/D3/xgb/learning_rate=0.03,max_depth=6,min_child_weight=10",
+      "family": "xgb",
+      "market": "NYSE",
+      "est_upper_s": 20.395473474705064,
+      "est_median_s": 10.27976323735517
+    },
+    {
+      "id": "NYSE/D3/xgb/learning_rate=0.05,max_depth=6,min_child_weight=10",
+      "family": "xgb",
+      "market": "NYSE",
+      "est_upper_s": 12.300477999825185,
+      "est_median_s": 6.232265499915228
+    },
+    {
+      "id": "NYSE/D3/xgb/learning_rate=0.1,max_depth=6,min_child_weight=10",
+      "family": "xgb",
+      "market": "NYSE",
+      "est_upper_s": 6.232265499915228,
+      "est_median_s": 3.1981592499602507
+    },
+    {
+      "id": "NYSE/D3/xgb/learning_rate=0.03,max_depth=8,min_child_weight=100",
+      "family": "xgb",
+      "market": "NYSE",
+      "est_upper_s": 32.09888341814513,
+      "est_median_s": 16.118007271242337
+    },
+    {
+      "id": "NYSE/D3/xgb/learning_rate=0.05,max_depth=8,min_child_weight=100",
+      "family": "xgb",
+      "market": "NYSE",
+      "est_upper_s": 19.310347857276305,
+      "est_median_s": 9.72373949080793
+    },
+    {
+      "id": "NYSE/D3/xgb/learning_rate=0.1,max_depth=8,min_child_weight=100",
+      "family": "xgb",
+      "market": "NYSE",
+      "est_upper_s": 9.72373949080793,
+      "est_median_s": 4.93043530757374
+    },
+    {
+      "id": "NYSE/D3/catboost/depth=6,l2_leaf_reg=3,learning_rate=0.03",
+      "family": "catboost",
+      "market": "NYSE",
+      "est_upper_s": 25.409192503205848,
+      "est_median_s": 12.96832749460688
+    },
+    {
+      "id": "NYSE/D3/catboost/depth=6,l2_leaf_reg=3,learning_rate=0.05",
+      "family": "catboost",
+      "market": "NYSE",
+      "est_upper_s": 15.453515285766724,
+      "est_median_s": 7.990488885887316
+    },
+    {
+      "id": "NYSE/D3/catboost/depth=6,l2_leaf_reg=3,learning_rate=0.1",
+      "family": "catboost",
+      "market": "NYSE",
+      "est_upper_s": 7.990488885887316,
+      "est_median_s": 4.258975685947614
+    },
+    {
+      "id": "NYSE/D3/catboost/depth=8,l2_leaf_reg=3,learning_rate=0.03",
+      "family": "catboost",
+      "market": "NYSE",
+      "est_upper_s": 56.38163231883809,
+      "est_median_s": 28.326473742419818
+    },
+    {
+      "id": "NYSE/D3/catboost/depth=8,l2_leaf_reg=3,learning_rate=0.05",
+      "family": "catboost",
+      "market": "NYSE",
+      "est_upper_s": 33.93077356602346,
+      "est_median_s": 17.101044366012502
+    },
+    {
+      "id": "NYSE/D3/catboost/depth=8,l2_leaf_reg=3,learning_rate=0.1",
+      "family": "catboost",
+      "market": "NYSE",
+      "est_upper_s": 17.101044366012502,
+      "est_median_s": 8.686179766007019
+    },
+    {
+      "id": "NYSE/clustering_diagnostics",
+      "family": "setup",
+      "market": "NYSE",
+      "est_upper_s": 23.160267750005005,
+      "est_median_s": 23.160267750005005
+    },
+    {
+      "id": "NASDAQ/setup",
+      "family": "setup",
+      "market": "NASDAQ",
+      "est_upper_s": 2.1294057089980925,
+      "est_median_s": 2.1294057089980925
+    },
+    {
+      "id": "NASDAQ/har",
+      "family": "linear",
+      "market": "NASDAQ",
+      "est_upper_s": 0.22551543339941416,
+      "est_median_s": 0.22551543339941416
+    },
+    {
+      "id": "NASDAQ/D1/ols",
+      "family": "linear",
+      "market": "NASDAQ",
+      "est_upper_s": 0.22551543339941416,
+      "est_median_s": 0.22551543339941416
+    },
+    {
+      "id": "NASDAQ/D1/ridge",
+      "family": "linear",
+      "market": "NASDAQ",
+      "est_upper_s": 1.127577166997071,
+      "est_median_s": 1.127577166997071
+    },
+    {
+      "id": "NASDAQ/D1/lasso",
+      "family": "linear",
+      "market": "NASDAQ",
+      "est_upper_s": 0.9020617335976566,
+      "est_median_s": 0.9020617335976566
+    },
+    {
+      "id": "NASDAQ/D1/lgbm/learning_rate=0.03,min_child_samples=100,num_leaves=31",
+      "family": "lgbm",
+      "market": "NASDAQ",
+      "est_upper_s": 40.11659426749393,
+      "est_median_s": 20.109112126913534
+    },
+    {
+      "id": "NASDAQ/D1/lgbm/learning_rate=0.05,min_child_samples=100,num_leaves=31",
+      "family": "lgbm",
+      "market": "NASDAQ",
+      "est_upper_s": 24.105807719482982,
+      "est_median_s": 12.10371885290806
+    },
+    {
+      "id": "NASDAQ/D1/lgbm/learning_rate=0.1,min_child_samples=100,num_leaves=31",
+      "family": "lgbm",
+      "market": "NASDAQ",
+      "est_upper_s": 12.10371885290806,
+      "est_median_s": 6.102674419620598
+    },
+    {
+      "id": "NASDAQ/D1/lgbm/learning_rate=0.03,min_child_samples=1000,num_leaves=31",
+      "family": "lgbm",
+      "market": "NASDAQ",
+      "est_upper_s": 39.06629540441208,
+      "est_median_s": 19.59031532020308
+    },
+    {
+      "id": "NASDAQ/D1/lgbm/learning_rate=0.05,min_child_samples=1000,num_leaves=31",
+      "family": "lgbm",
+      "market": "NASDAQ",
+      "est_upper_s": 23.480838036484784,
+      "est_median_s": 11.79758663623943
+    },
+    {
+      "id": "NASDAQ/D1/lgbm/learning_rate=0.1,min_child_samples=1000,num_leaves=31",
+      "family": "lgbm",
+      "market": "NASDAQ",
+      "est_upper_s": 11.79758663623943,
+      "est_median_s": 5.955960936116753
+    },
+    {
+      "id": "NASDAQ/D1/lgbm/learning_rate=0.03,min_child_samples=100,num_leaves=127",
+      "family": "lgbm",
+      "market": "NASDAQ",
+      "est_upper_s": 104.99120130429802,
+      "est_median_s": 52.54641122148121
+    },
+    {
+      "id": "NASDAQ/D1/lgbm/learning_rate=0.05,min_child_samples=100,num_leaves=127",
+      "family": "lgbm",
+      "market": "NASDAQ",
+      "est_upper_s": 63.02278500527125,
+      "est_median_s": 31.56220307196782
+    },
+    {
+      "id": "NASDAQ/D1/lgbm/learning_rate=0.1,min_child_samples=100,num_leaves=127",
+      "family": "lgbm",
+      "market": "NASDAQ",
+      "est_upper_s": 31.56220307196782,
+      "est_median_s": 15.831912105316105
+    },
+    {
+      "id": "NASDAQ/D1/lgbm/learning_rate=0.03,min_child_samples=1000,num_leaves=127",
+      "family": "lgbm",
+      "market": "NASDAQ",
+      "est_upper_s": 105.08721015618649,
+      "est_median_s": 52.61198809925943
+    },
+    {
+      "id": "NASDAQ/D1/lgbm/learning_rate=0.05,min_child_samples=1000,num_leaves=127",
+      "family": "lgbm",
+      "market": "NASDAQ",
+      "est_upper_s": 63.09444097565817,
+      "est_median_s": 31.615603508995264
+    },
+    {
+      "id": "NASDAQ/D1/lgbm/learning_rate=0.1,min_child_samples=1000,num_leaves=127",
+      "family": "lgbm",
+      "market": "NASDAQ",
+      "est_upper_s": 31.615603508995264,
+      "est_median_s": 15.876184775663813
+    },
+    {
+      "id": "NASDAQ/D1/xgb/learning_rate=0.03,max_depth=6,min_child_weight=10",
+      "family": "xgb",
+      "market": "NASDAQ",
+      "est_upper_s": 33.65302526641754,
+      "est_median_s": 16.92345780004277
+    },
+    {
+      "id": "NASDAQ/D1/xgb/learning_rate=0.05,max_depth=6,min_child_weight=10",
+      "family": "xgb",
+      "market": "NASDAQ",
+      "est_upper_s": 20.26535699998446,
+      "est_median_s": 10.22962366682623
+    },
+    {
+      "id": "NASDAQ/D1/xgb/learning_rate=0.1,max_depth=6,min_child_weight=10",
+      "family": "xgb",
+      "market": "NASDAQ",
+      "est_upper_s": 10.22962366682623,
+      "est_median_s": 5.211757000247114
+    },
+    {
+      "id": "NASDAQ/D1/xgb/learning_rate=0.03,max_depth=8,min_child_weight=100",
+      "family": "xgb",
+      "market": "NASDAQ",
+      "est_upper_s": 48.10539023235906,
+      "est_median_s": 24.150919741014516
+    },
+    {
+      "id": "NASDAQ/D1/xgb/learning_rate=0.05,max_depth=8,min_child_weight=100",
+      "family": "xgb",
+      "market": "NASDAQ",
+      "est_upper_s": 28.936065915950167,
+      "est_median_s": 14.566257582810067
+    },
+    {
+      "id": "NASDAQ/D1/xgb/learning_rate=0.1,max_depth=8,min_child_weight=100",
+      "family": "xgb",
+      "market": "NASDAQ",
+      "est_upper_s": 14.566257582810067,
+      "est_median_s": 7.381353416240017
+    },
+    {
+      "id": "NASDAQ/D1/catboost/depth=6,l2_leaf_reg=3,learning_rate=0.03",
+      "family": "catboost",
+      "market": "NASDAQ",
+      "est_upper_s": 69.21728512854462,
+      "est_median_s": 34.80147045310587
+    },
+    {
+      "id": "NASDAQ/D1/catboost/depth=6,l2_leaf_reg=3,learning_rate=0.05",
+      "family": "catboost",
+      "market": "NASDAQ",
+      "est_upper_s": 41.67637524430029,
+      "est_median_s": 21.031015510983707
+    },
+    {
+      "id": "NASDAQ/D1/catboost/depth=6,l2_leaf_reg=3,learning_rate=0.1",
+      "family": "catboost",
+      "market": "NASDAQ",
+      "est_upper_s": 21.031015510983707,
+      "est_median_s": 10.708335644325416
+    },
+    {
+      "id": "NASDAQ/D1/catboost/depth=8,l2_leaf_reg=3,learning_rate=0.03",
+      "family": "catboost",
+      "market": "NASDAQ",
+      "est_upper_s": 82.61859834680945,
+      "est_median_s": 41.503921055403524
+    },
+    {
+      "id": "NASDAQ/D1/catboost/depth=8,l2_leaf_reg=3,learning_rate=0.05",
+      "family": "catboost",
+      "market": "NASDAQ",
+      "est_upper_s": 49.71699096424466,
+      "est_median_s": 25.053117364121135
+    },
+    {
+      "id": "NASDAQ/D1/catboost/depth=8,l2_leaf_reg=3,learning_rate=0.1",
+      "family": "catboost",
+      "market": "NASDAQ",
+      "est_upper_s": 25.053117364121135,
+      "est_median_s": 12.72118056405937
+    },
+    {
+      "id": "NASDAQ/D2/K3/ols",
+      "family": "linear",
+      "market": "NASDAQ",
+      "est_upper_s": 0.22551543339941416,
+      "est_median_s": 0.22551543339941416
+    },
+    {
+      "id": "NASDAQ/D2/K3/ridge",
+      "family": "linear",
+      "market": "NASDAQ",
+      "est_upper_s": 1.127577166997071,
+      "est_median_s": 1.127577166997071
+    },
+    {
+      "id": "NASDAQ/D2/K3/lasso",
+      "family": "linear",
+      "market": "NASDAQ",
+      "est_upper_s": 0.9020617335976566,
+      "est_median_s": 0.9020617335976566
+    },
+    {
+      "id": "NASDAQ/D2/K3/lgbm/learning_rate=0.03,min_child_samples=100,num_leaves=31",
+      "family": "lgbm",
+      "market": "NASDAQ",
+      "est_upper_s": 40.11659426749393,
+      "est_median_s": 20.109112126913534
+    },
+    {
+      "id": "NASDAQ/D2/K3/lgbm/learning_rate=0.05,min_child_samples=100,num_leaves=31",
+      "family": "lgbm",
+      "market": "NASDAQ",
+      "est_upper_s": 24.105807719482982,
+      "est_median_s": 12.10371885290806
+    },
+    {
+      "id": "NASDAQ/D2/K3/lgbm/learning_rate=0.1,min_child_samples=100,num_leaves=31",
+      "family": "lgbm",
+      "market": "NASDAQ",
+      "est_upper_s": 12.10371885290806,
+      "est_median_s": 6.102674419620598
+    },
+    {
+      "id": "NASDAQ/D2/K3/lgbm/learning_rate=0.03,min_child_samples=1000,num_leaves=31",
+      "family": "lgbm",
+      "market": "NASDAQ",
+      "est_upper_s": 39.06629540441208,
+      "est_median_s": 19.59031532020308
+    },
+    {
+      "id": "NASDAQ/D2/K3/lgbm/learning_rate=0.05,min_child_samples=1000,num_leaves=31",
+      "family": "lgbm",
+      "market": "NASDAQ",
+      "est_upper_s": 23.480838036484784,
+      "est_median_s": 11.79758663623943
+    },
+    {
+      "id": "NASDAQ/D2/K3/lgbm/learning_rate=0.1,min_child_samples=1000,num_leaves=31",
+      "family": "lgbm",
+      "market": "NASDAQ",
+      "est_upper_s": 11.79758663623943,
+      "est_median_s": 5.955960936116753
+    },
+    {
+      "id": "NASDAQ/D2/K3/lgbm/learning_rate=0.03,min_child_samples=100,num_leaves=127",
+      "family": "lgbm",
+      "market": "NASDAQ",
+      "est_upper_s": 104.99120130429802,
+      "est_median_s": 52.54641122148121
+    },
+    {
+      "id": "NASDAQ/D2/K3/lgbm/learning_rate=0.05,min_child_samples=100,num_leaves=127",
+      "family": "lgbm",
+      "market": "NASDAQ",
+      "est_upper_s": 63.02278500527125,
+      "est_median_s": 31.56220307196782
+    },
+    {
+      "id": "NASDAQ/D2/K3/lgbm/learning_rate=0.1,min_child_samples=100,num_leaves=127",
+      "family": "lgbm",
+      "market": "NASDAQ",
+      "est_upper_s": 31.56220307196782,
+      "est_median_s": 15.831912105316105
+    },
+    {
+      "id": "NASDAQ/D2/K3/lgbm/learning_rate=0.03,min_child_samples=1000,num_leaves=127",
+      "family": "lgbm",
+      "market": "NASDAQ",
+      "est_upper_s": 105.08721015618649,
+      "est_median_s": 52.61198809925943
+    },
+    {
+      "id": "NASDAQ/D2/K3/lgbm/learning_rate=0.05,min_child_samples=1000,num_leaves=127",
+      "family": "lgbm",
+      "market": "NASDAQ",
+      "est_upper_s": 63.09444097565817,
+      "est_median_s": 31.615603508995264
+    },
+    {
+      "id": "NASDAQ/D2/K3/lgbm/learning_rate=0.1,min_child_samples=1000,num_leaves=127",
+      "family": "lgbm",
+      "market": "NASDAQ",
+      "est_upper_s": 31.615603508995264,
+      "est_median_s": 15.876184775663813
+    },
+    {
+      "id": "NASDAQ/D2/K3/xgb/learning_rate=0.03,max_depth=6,min_child_weight=10",
+      "family": "xgb",
+      "market": "NASDAQ",
+      "est_upper_s": 33.65302526641754,
+      "est_median_s": 16.92345780004277
+    },
+    {
+      "id": "NASDAQ/D2/K3/xgb/learning_rate=0.05,max_depth=6,min_child_weight=10",
+      "family": "xgb",
+      "market": "NASDAQ",
+      "est_upper_s": 20.26535699998446,
+      "est_median_s": 10.22962366682623
+    },
+    {
+      "id": "NASDAQ/D2/K3/xgb/learning_rate=0.1,max_depth=6,min_child_weight=10",
+      "family": "xgb",
+      "market": "NASDAQ",
+      "est_upper_s": 10.22962366682623,
+      "est_median_s": 5.211757000247114
+    },
+    {
+      "id": "NASDAQ/D2/K3/xgb/learning_rate=0.03,max_depth=8,min_child_weight=100",
+      "family": "xgb",
+      "market": "NASDAQ",
+      "est_upper_s": 48.10539023235906,
+      "est_median_s": 24.150919741014516
+    },
+    {
+      "id": "NASDAQ/D2/K3/xgb/learning_rate=0.05,max_depth=8,min_child_weight=100",
+      "family": "xgb",
+      "market": "NASDAQ",
+      "est_upper_s": 28.936065915950167,
+      "est_median_s": 14.566257582810067
+    },
+    {
+      "id": "NASDAQ/D2/K3/xgb/learning_rate=0.1,max_depth=8,min_child_weight=100",
+      "family": "xgb",
+      "market": "NASDAQ",
+      "est_upper_s": 14.566257582810067,
+      "est_median_s": 7.381353416240017
+    },
+    {
+      "id": "NASDAQ/D2/K3/catboost/depth=6,l2_leaf_reg=3,learning_rate=0.03",
+      "family": "catboost",
+      "market": "NASDAQ",
+      "est_upper_s": 69.21728512854462,
+      "est_median_s": 34.80147045310587
+    },
+    {
+      "id": "NASDAQ/D2/K3/catboost/depth=6,l2_leaf_reg=3,learning_rate=0.05",
+      "family": "catboost",
+      "market": "NASDAQ",
+      "est_upper_s": 41.67637524430029,
+      "est_median_s": 21.031015510983707
+    },
+    {
+      "id": "NASDAQ/D2/K3/catboost/depth=6,l2_leaf_reg=3,learning_rate=0.1",
+      "family": "catboost",
+      "market": "NASDAQ",
+      "est_upper_s": 21.031015510983707,
+      "est_median_s": 10.708335644325416
+    },
+    {
+      "id": "NASDAQ/D2/K3/catboost/depth=8,l2_leaf_reg=3,learning_rate=0.03",
+      "family": "catboost",
+      "market": "NASDAQ",
+      "est_upper_s": 82.61859834680945,
+      "est_median_s": 41.503921055403524
+    },
+    {
+      "id": "NASDAQ/D2/K3/catboost/depth=8,l2_leaf_reg=3,learning_rate=0.05",
+      "family": "catboost",
+      "market": "NASDAQ",
+      "est_upper_s": 49.71699096424466,
+      "est_median_s": 25.053117364121135
+    },
+    {
+      "id": "NASDAQ/D2/K3/catboost/depth=8,l2_leaf_reg=3,learning_rate=0.1",
+      "family": "catboost",
+      "market": "NASDAQ",
+      "est_upper_s": 25.053117364121135,
+      "est_median_s": 12.72118056405937
+    },
+    {
+      "id": "NASDAQ/D2/K5/ols",
+      "family": "linear",
+      "market": "NASDAQ",
+      "est_upper_s": 0.22551543339941416,
+      "est_median_s": 0.22551543339941416
+    },
+    {
+      "id": "NASDAQ/D2/K5/ridge",
+      "family": "linear",
+      "market": "NASDAQ",
+      "est_upper_s": 1.127577166997071,
+      "est_median_s": 1.127577166997071
+    },
+    {
+      "id": "NASDAQ/D2/K5/lasso",
+      "family": "linear",
+      "market": "NASDAQ",
+      "est_upper_s": 0.9020617335976566,
+      "est_median_s": 0.9020617335976566
+    },
+    {
+      "id": "NASDAQ/D2/K5/lgbm/learning_rate=0.03,min_child_samples=100,num_leaves=31",
+      "family": "lgbm",
+      "market": "NASDAQ",
+      "est_upper_s": 40.11659426749393,
+      "est_median_s": 20.109112126913534
+    },
+    {
+      "id": "NASDAQ/D2/K5/lgbm/learning_rate=0.05,min_child_samples=100,num_leaves=31",
+      "family": "lgbm",
+      "market": "NASDAQ",
+      "est_upper_s": 24.105807719482982,
+      "est_median_s": 12.10371885290806
+    },
+    {
+      "id": "NASDAQ/D2/K5/lgbm/learning_rate=0.1,min_child_samples=100,num_leaves=31",
+      "family": "lgbm",
+      "market": "NASDAQ",
+      "est_upper_s": 12.10371885290806,
+      "est_median_s": 6.102674419620598
+    },
+    {
+      "id": "NASDAQ/D2/K5/lgbm/learning_rate=0.03,min_child_samples=1000,num_leaves=31",
+      "family": "lgbm",
+      "market": "NASDAQ",
+      "est_upper_s": 39.06629540441208,
+      "est_median_s": 19.59031532020308
+    },
+    {
+      "id": "NASDAQ/D2/K5/lgbm/learning_rate=0.05,min_child_samples=1000,num_leaves=31",
+      "family": "lgbm",
+      "market": "NASDAQ",
+      "est_upper_s": 23.480838036484784,
+      "est_median_s": 11.79758663623943
+    },
+    {
+      "id": "NASDAQ/D2/K5/lgbm/learning_rate=0.1,min_child_samples=1000,num_leaves=31",
+      "family": "lgbm",
+      "market": "NASDAQ",
+      "est_upper_s": 11.79758663623943,
+      "est_median_s": 5.955960936116753
+    },
+    {
+      "id": "NASDAQ/D2/K5/lgbm/learning_rate=0.03,min_child_samples=100,num_leaves=127",
+      "family": "lgbm",
+      "market": "NASDAQ",
+      "est_upper_s": 104.99120130429802,
+      "est_median_s": 52.54641122148121
+    },
+    {
+      "id": "NASDAQ/D2/K5/lgbm/learning_rate=0.05,min_child_samples=100,num_leaves=127",
+      "family": "lgbm",
+      "market": "NASDAQ",
+      "est_upper_s": 63.02278500527125,
+      "est_median_s": 31.56220307196782
+    },
+    {
+      "id": "NASDAQ/D2/K5/lgbm/learning_rate=0.1,min_child_samples=100,num_leaves=127",
+      "family": "lgbm",
+      "market": "NASDAQ",
+      "est_upper_s": 31.56220307196782,
+      "est_median_s": 15.831912105316105
+    },
+    {
+      "id": "NASDAQ/D2/K5/lgbm/learning_rate=0.03,min_child_samples=1000,num_leaves=127",
+      "family": "lgbm",
+      "market": "NASDAQ",
+      "est_upper_s": 105.08721015618649,
+      "est_median_s": 52.61198809925943
+    },
+    {
+      "id": "NASDAQ/D2/K5/lgbm/learning_rate=0.05,min_child_samples=1000,num_leaves=127",
+      "family": "lgbm",
+      "market": "NASDAQ",
+      "est_upper_s": 63.09444097565817,
+      "est_median_s": 31.615603508995264
+    },
+    {
+      "id": "NASDAQ/D2/K5/lgbm/learning_rate=0.1,min_child_samples=1000,num_leaves=127",
+      "family": "lgbm",
+      "market": "NASDAQ",
+      "est_upper_s": 31.615603508995264,
+      "est_median_s": 15.876184775663813
+    },
+    {
+      "id": "NASDAQ/D2/K5/xgb/learning_rate=0.03,max_depth=6,min_child_weight=10",
+      "family": "xgb",
+      "market": "NASDAQ",
+      "est_upper_s": 33.65302526641754,
+      "est_median_s": 16.92345780004277
+    },
+    {
+      "id": "NASDAQ/D2/K5/xgb/learning_rate=0.05,max_depth=6,min_child_weight=10",
+      "family": "xgb",
+      "market": "NASDAQ",
+      "est_upper_s": 20.26535699998446,
+      "est_median_s": 10.22962366682623
+    },
+    {
+      "id": "NASDAQ/D2/K5/xgb/learning_rate=0.1,max_depth=6,min_child_weight=10",
+      "family": "xgb",
+      "market": "NASDAQ",
+      "est_upper_s": 10.22962366682623,
+      "est_median_s": 5.211757000247114
+    },
+    {
+      "id": "NASDAQ/D2/K5/xgb/learning_rate=0.03,max_depth=8,min_child_weight=100",
+      "family": "xgb",
+      "market": "NASDAQ",
+      "est_upper_s": 48.10539023235906,
+      "est_median_s": 24.150919741014516
+    },
+    {
+      "id": "NASDAQ/D2/K5/xgb/learning_rate=0.05,max_depth=8,min_child_weight=100",
+      "family": "xgb",
+      "market": "NASDAQ",
+      "est_upper_s": 28.936065915950167,
+      "est_median_s": 14.566257582810067
+    },
+    {
+      "id": "NASDAQ/D2/K5/xgb/learning_rate=0.1,max_depth=8,min_child_weight=100",
+      "family": "xgb",
+      "market": "NASDAQ",
+      "est_upper_s": 14.566257582810067,
+      "est_median_s": 7.381353416240017
+    },
+    {
+      "id": "NASDAQ/D2/K5/catboost/depth=6,l2_leaf_reg=3,learning_rate=0.03",
+      "family": "catboost",
+      "market": "NASDAQ",
+      "est_upper_s": 69.21728512854462,
+      "est_median_s": 34.80147045310587
+    },
+    {
+      "id": "NASDAQ/D2/K5/catboost/depth=6,l2_leaf_reg=3,learning_rate=0.05",
+      "family": "catboost",
+      "market": "NASDAQ",
+      "est_upper_s": 41.67637524430029,
+      "est_median_s": 21.031015510983707
+    },
+    {
+      "id": "NASDAQ/D2/K5/catboost/depth=6,l2_leaf_reg=3,learning_rate=0.1",
+      "family": "catboost",
+      "market": "NASDAQ",
+      "est_upper_s": 21.031015510983707,
+      "est_median_s": 10.708335644325416
+    },
+    {
+      "id": "NASDAQ/D2/K5/catboost/depth=8,l2_leaf_reg=3,learning_rate=0.03",
+      "family": "catboost",
+      "market": "NASDAQ",
+      "est_upper_s": 82.61859834680945,
+      "est_median_s": 41.503921055403524
+    },
+    {
+      "id": "NASDAQ/D2/K5/catboost/depth=8,l2_leaf_reg=3,learning_rate=0.05",
+      "family": "catboost",
+      "market": "NASDAQ",
+      "est_upper_s": 49.71699096424466,
+      "est_median_s": 25.053117364121135
+    },
+    {
+      "id": "NASDAQ/D2/K5/catboost/depth=8,l2_leaf_reg=3,learning_rate=0.1",
+      "family": "catboost",
+      "market": "NASDAQ",
+      "est_upper_s": 25.053117364121135,
+      "est_median_s": 12.72118056405937
+    },
+    {
+      "id": "NASDAQ/D2/K8/ols",
+      "family": "linear",
+      "market": "NASDAQ",
+      "est_upper_s": 0.22551543339941416,
+      "est_median_s": 0.22551543339941416
+    },
+    {
+      "id": "NASDAQ/D2/K8/ridge",
+      "family": "linear",
+      "market": "NASDAQ",
+      "est_upper_s": 1.127577166997071,
+      "est_median_s": 1.127577166997071
+    },
+    {
+      "id": "NASDAQ/D2/K8/lasso",
+      "family": "linear",
+      "market": "NASDAQ",
+      "est_upper_s": 0.9020617335976566,
+      "est_median_s": 0.9020617335976566
+    },
+    {
+      "id": "NASDAQ/D2/K8/lgbm/learning_rate=0.03,min_child_samples=100,num_leaves=31",
+      "family": "lgbm",
+      "market": "NASDAQ",
+      "est_upper_s": 40.11659426749393,
+      "est_median_s": 20.109112126913534
+    },
+    {
+      "id": "NASDAQ/D2/K8/lgbm/learning_rate=0.05,min_child_samples=100,num_leaves=31",
+      "family": "lgbm",
+      "market": "NASDAQ",
+      "est_upper_s": 24.105807719482982,
+      "est_median_s": 12.10371885290806
+    },
+    {
+      "id": "NASDAQ/D2/K8/lgbm/learning_rate=0.1,min_child_samples=100,num_leaves=31",
+      "family": "lgbm",
+      "market": "NASDAQ",
+      "est_upper_s": 12.10371885290806,
+      "est_median_s": 6.102674419620598
+    },
+    {
+      "id": "NASDAQ/D2/K8/lgbm/learning_rate=0.03,min_child_samples=1000,num_leaves=31",
+      "family": "lgbm",
+      "market": "NASDAQ",
+      "est_upper_s": 39.06629540441208,
+      "est_median_s": 19.59031532020308
+    },
+    {
+      "id": "NASDAQ/D2/K8/lgbm/learning_rate=0.05,min_child_samples=1000,num_leaves=31",
+      "family": "lgbm",
+      "market": "NASDAQ",
+      "est_upper_s": 23.480838036484784,
+      "est_median_s": 11.79758663623943
+    },
+    {
+      "id": "NASDAQ/D2/K8/lgbm/learning_rate=0.1,min_child_samples=1000,num_leaves=31",
+      "family": "lgbm",
+      "market": "NASDAQ",
+      "est_upper_s": 11.79758663623943,
+      "est_median_s": 5.955960936116753
+    },
+    {
+      "id": "NASDAQ/D2/K8/lgbm/learning_rate=0.03,min_child_samples=100,num_leaves=127",
+      "family": "lgbm",
+      "market": "NASDAQ",
+      "est_upper_s": 104.99120130429802,
+      "est_median_s": 52.54641122148121
+    },
+    {
+      "id": "NASDAQ/D2/K8/lgbm/learning_rate=0.05,min_child_samples=100,num_leaves=127",
+      "family": "lgbm",
+      "market": "NASDAQ",
+      "est_upper_s": 63.02278500527125,
+      "est_median_s": 31.56220307196782
+    },
+    {
+      "id": "NASDAQ/D2/K8/lgbm/learning_rate=0.1,min_child_samples=100,num_leaves=127",
+      "family": "lgbm",
+      "market": "NASDAQ",
+      "est_upper_s": 31.56220307196782,
+      "est_median_s": 15.831912105316105
+    },
+    {
+      "id": "NASDAQ/D2/K8/lgbm/learning_rate=0.03,min_child_samples=1000,num_leaves=127",
+      "family": "lgbm",
+      "market": "NASDAQ",
+      "est_upper_s": 105.08721015618649,
+      "est_median_s": 52.61198809925943
+    },
+    {
+      "id": "NASDAQ/D2/K8/lgbm/learning_rate=0.05,min_child_samples=1000,num_leaves=127",
+      "family": "lgbm",
+      "market": "NASDAQ",
+      "est_upper_s": 63.09444097565817,
+      "est_median_s": 31.615603508995264
+    },
+    {
+      "id": "NASDAQ/D2/K8/lgbm/learning_rate=0.1,min_child_samples=1000,num_leaves=127",
+      "family": "lgbm",
+      "market": "NASDAQ",
+      "est_upper_s": 31.615603508995264,
+      "est_median_s": 15.876184775663813
+    },
+    {
+      "id": "NASDAQ/D2/K8/xgb/learning_rate=0.03,max_depth=6,min_child_weight=10",
+      "family": "xgb",
+      "market": "NASDAQ",
+      "est_upper_s": 33.65302526641754,
+      "est_median_s": 16.92345780004277
+    },
+    {
+      "id": "NASDAQ/D2/K8/xgb/learning_rate=0.05,max_depth=6,min_child_weight=10",
+      "family": "xgb",
+      "market": "NASDAQ",
+      "est_upper_s": 20.26535699998446,
+      "est_median_s": 10.22962366682623
+    },
+    {
+      "id": "NASDAQ/D2/K8/xgb/learning_rate=0.1,max_depth=6,min_child_weight=10",
+      "family": "xgb",
+      "market": "NASDAQ",
+      "est_upper_s": 10.22962366682623,
+      "est_median_s": 5.211757000247114
+    },
+    {
+      "id": "NASDAQ/D2/K8/xgb/learning_rate=0.03,max_depth=8,min_child_weight=100",
+      "family": "xgb",
+      "market": "NASDAQ",
+      "est_upper_s": 48.10539023235906,
+      "est_median_s": 24.150919741014516
+    },
+    {
+      "id": "NASDAQ/D2/K8/xgb/learning_rate=0.05,max_depth=8,min_child_weight=100",
+      "family": "xgb",
+      "market": "NASDAQ",
+      "est_upper_s": 28.936065915950167,
+      "est_median_s": 14.566257582810067
+    },
+    {
+      "id": "NASDAQ/D2/K8/xgb/learning_rate=0.1,max_depth=8,min_child_weight=100",
+      "family": "xgb",
+      "market": "NASDAQ",
+      "est_upper_s": 14.566257582810067,
+      "est_median_s": 7.381353416240017
+    },
+    {
+      "id": "NASDAQ/D2/K8/catboost/depth=6,l2_leaf_reg=3,learning_rate=0.03",
+      "family": "catboost",
+      "market": "NASDAQ",
+      "est_upper_s": 69.21728512854462,
+      "est_median_s": 34.80147045310587
+    },
+    {
+      "id": "NASDAQ/D2/K8/catboost/depth=6,l2_leaf_reg=3,learning_rate=0.05",
+      "family": "catboost",
+      "market": "NASDAQ",
+      "est_upper_s": 41.67637524430029,
+      "est_median_s": 21.031015510983707
+    },
+    {
+      "id": "NASDAQ/D2/K8/catboost/depth=6,l2_leaf_reg=3,learning_rate=0.1",
+      "family": "catboost",
+      "market": "NASDAQ",
+      "est_upper_s": 21.031015510983707,
+      "est_median_s": 10.708335644325416
+    },
+    {
+      "id": "NASDAQ/D2/K8/catboost/depth=8,l2_leaf_reg=3,learning_rate=0.03",
+      "family": "catboost",
+      "market": "NASDAQ",
+      "est_upper_s": 82.61859834680945,
+      "est_median_s": 41.503921055403524
+    },
+    {
+      "id": "NASDAQ/D2/K8/catboost/depth=8,l2_leaf_reg=3,learning_rate=0.05",
+      "family": "catboost",
+      "market": "NASDAQ",
+      "est_upper_s": 49.71699096424466,
+      "est_median_s": 25.053117364121135
+    },
+    {
+      "id": "NASDAQ/D2/K8/catboost/depth=8,l2_leaf_reg=3,learning_rate=0.1",
+      "family": "catboost",
+      "market": "NASDAQ",
+      "est_upper_s": 25.053117364121135,
+      "est_median_s": 12.72118056405937
+    },
+    {
+      "id": "NASDAQ/D2/K10/ols",
+      "family": "linear",
+      "market": "NASDAQ",
+      "est_upper_s": 0.22551543339941416,
+      "est_median_s": 0.22551543339941416
+    },
+    {
+      "id": "NASDAQ/D2/K10/ridge",
+      "family": "linear",
+      "market": "NASDAQ",
+      "est_upper_s": 1.127577166997071,
+      "est_median_s": 1.127577166997071
+    },
+    {
+      "id": "NASDAQ/D2/K10/lasso",
+      "family": "linear",
+      "market": "NASDAQ",
+      "est_upper_s": 0.9020617335976566,
+      "est_median_s": 0.9020617335976566
+    },
+    {
+      "id": "NASDAQ/D2/K10/lgbm/learning_rate=0.03,min_child_samples=100,num_leaves=31",
+      "family": "lgbm",
+      "market": "NASDAQ",
+      "est_upper_s": 40.11659426749393,
+      "est_median_s": 20.109112126913534
+    },
+    {
+      "id": "NASDAQ/D2/K10/lgbm/learning_rate=0.05,min_child_samples=100,num_leaves=31",
+      "family": "lgbm",
+      "market": "NASDAQ",
+      "est_upper_s": 24.105807719482982,
+      "est_median_s": 12.10371885290806
+    },
+    {
+      "id": "NASDAQ/D2/K10/lgbm/learning_rate=0.1,min_child_samples=100,num_leaves=31",
+      "family": "lgbm",
+      "market": "NASDAQ",
+      "est_upper_s": 12.10371885290806,
+      "est_median_s": 6.102674419620598
+    },
+    {
+      "id": "NASDAQ/D2/K10/lgbm/learning_rate=0.03,min_child_samples=1000,num_leaves=31",
+      "family": "lgbm",
+      "market": "NASDAQ",
+      "est_upper_s": 39.06629540441208,
+      "est_median_s": 19.59031532020308
+    },
+    {
+      "id": "NASDAQ/D2/K10/lgbm/learning_rate=0.05,min_child_samples=1000,num_leaves=31",
+      "family": "lgbm",
+      "market": "NASDAQ",
+      "est_upper_s": 23.480838036484784,
+      "est_median_s": 11.79758663623943
+    },
+    {
+      "id": "NASDAQ/D2/K10/lgbm/learning_rate=0.1,min_child_samples=1000,num_leaves=31",
+      "family": "lgbm",
+      "market": "NASDAQ",
+      "est_upper_s": 11.79758663623943,
+      "est_median_s": 5.955960936116753
+    },
+    {
+      "id": "NASDAQ/D2/K10/lgbm/learning_rate=0.03,min_child_samples=100,num_leaves=127",
+      "family": "lgbm",
+      "market": "NASDAQ",
+      "est_upper_s": 104.99120130429802,
+      "est_median_s": 52.54641122148121
+    },
+    {
+      "id": "NASDAQ/D2/K10/lgbm/learning_rate=0.05,min_child_samples=100,num_leaves=127",
+      "family": "lgbm",
+      "market": "NASDAQ",
+      "est_upper_s": 63.02278500527125,
+      "est_median_s": 31.56220307196782
+    },
+    {
+      "id": "NASDAQ/D2/K10/lgbm/learning_rate=0.1,min_child_samples=100,num_leaves=127",
+      "family": "lgbm",
+      "market": "NASDAQ",
+      "est_upper_s": 31.56220307196782,
+      "est_median_s": 15.831912105316105
+    },
+    {
+      "id": "NASDAQ/D2/K10/lgbm/learning_rate=0.03,min_child_samples=1000,num_leaves=127",
+      "family": "lgbm",
+      "market": "NASDAQ",
+      "est_upper_s": 105.08721015618649,
+      "est_median_s": 52.61198809925943
+    },
+    {
+      "id": "NASDAQ/D2/K10/lgbm/learning_rate=0.05,min_child_samples=1000,num_leaves=127",
+      "family": "lgbm",
+      "market": "NASDAQ",
+      "est_upper_s": 63.09444097565817,
+      "est_median_s": 31.615603508995264
+    },
+    {
+      "id": "NASDAQ/D2/K10/lgbm/learning_rate=0.1,min_child_samples=1000,num_leaves=127",
+      "family": "lgbm",
+      "market": "NASDAQ",
+      "est_upper_s": 31.615603508995264,
+      "est_median_s": 15.876184775663813
+    },
+    {
+      "id": "NASDAQ/D2/K10/xgb/learning_rate=0.03,max_depth=6,min_child_weight=10",
+      "family": "xgb",
+      "market": "NASDAQ",
+      "est_upper_s": 33.65302526641754,
+      "est_median_s": 16.92345780004277
+    },
+    {
+      "id": "NASDAQ/D2/K10/xgb/learning_rate=0.05,max_depth=6,min_child_weight=10",
+      "family": "xgb",
+      "market": "NASDAQ",
+      "est_upper_s": 20.26535699998446,
+      "est_median_s": 10.22962366682623
+    },
+    {
+      "id": "NASDAQ/D2/K10/xgb/learning_rate=0.1,max_depth=6,min_child_weight=10",
+      "family": "xgb",
+      "market": "NASDAQ",
+      "est_upper_s": 10.22962366682623,
+      "est_median_s": 5.211757000247114
+    },
+    {
+      "id": "NASDAQ/D2/K10/xgb/learning_rate=0.03,max_depth=8,min_child_weight=100",
+      "family": "xgb",
+      "market": "NASDAQ",
+      "est_upper_s": 48.10539023235906,
+      "est_median_s": 24.150919741014516
+    },
+    {
+      "id": "NASDAQ/D2/K10/xgb/learning_rate=0.05,max_depth=8,min_child_weight=100",
+      "family": "xgb",
+      "market": "NASDAQ",
+      "est_upper_s": 28.936065915950167,
+      "est_median_s": 14.566257582810067
+    },
+    {
+      "id": "NASDAQ/D2/K10/xgb/learning_rate=0.1,max_depth=8,min_child_weight=100",
+      "family": "xgb",
+      "market": "NASDAQ",
+      "est_upper_s": 14.566257582810067,
+      "est_median_s": 7.381353416240017
+    },
+    {
+      "id": "NASDAQ/D2/K10/catboost/depth=6,l2_leaf_reg=3,learning_rate=0.03",
+      "family": "catboost",
+      "market": "NASDAQ",
+      "est_upper_s": 69.21728512854462,
+      "est_median_s": 34.80147045310587
+    },
+    {
+      "id": "NASDAQ/D2/K10/catboost/depth=6,l2_leaf_reg=3,learning_rate=0.05",
+      "family": "catboost",
+      "market": "NASDAQ",
+      "est_upper_s": 41.67637524430029,
+      "est_median_s": 21.031015510983707
+    },
+    {
+      "id": "NASDAQ/D2/K10/catboost/depth=6,l2_leaf_reg=3,learning_rate=0.1",
+      "family": "catboost",
+      "market": "NASDAQ",
+      "est_upper_s": 21.031015510983707,
+      "est_median_s": 10.708335644325416
+    },
+    {
+      "id": "NASDAQ/D2/K10/catboost/depth=8,l2_leaf_reg=3,learning_rate=0.03",
+      "family": "catboost",
+      "market": "NASDAQ",
+      "est_upper_s": 82.61859834680945,
+      "est_median_s": 41.503921055403524
+    },
+    {
+      "id": "NASDAQ/D2/K10/catboost/depth=8,l2_leaf_reg=3,learning_rate=0.05",
+      "family": "catboost",
+      "market": "NASDAQ",
+      "est_upper_s": 49.71699096424466,
+      "est_median_s": 25.053117364121135
+    },
+    {
+      "id": "NASDAQ/D2/K10/catboost/depth=8,l2_leaf_reg=3,learning_rate=0.1",
+      "family": "catboost",
+      "market": "NASDAQ",
+      "est_upper_s": 25.053117364121135,
+      "est_median_s": 12.72118056405937
+    },
+    {
+      "id": "NASDAQ/D3/ols",
+      "family": "linear",
+      "market": "NASDAQ",
+      "est_upper_s": 0.22551543339941416,
+      "est_median_s": 0.22551543339941416
+    },
+    {
+      "id": "NASDAQ/D3/ridge",
+      "family": "linear",
+      "market": "NASDAQ",
+      "est_upper_s": 1.127577166997071,
+      "est_median_s": 1.127577166997071
+    },
+    {
+      "id": "NASDAQ/D3/lasso",
+      "family": "linear",
+      "market": "NASDAQ",
+      "est_upper_s": 0.9020617335976566,
+      "est_median_s": 0.9020617335976566
+    },
+    {
+      "id": "NASDAQ/D3/lgbm/learning_rate=0.03,min_child_samples=100,num_leaves=31",
+      "family": "lgbm",
+      "market": "NASDAQ",
+      "est_upper_s": 40.11659426749393,
+      "est_median_s": 20.109112126913534
+    },
+    {
+      "id": "NASDAQ/D3/lgbm/learning_rate=0.05,min_child_samples=100,num_leaves=31",
+      "family": "lgbm",
+      "market": "NASDAQ",
+      "est_upper_s": 24.105807719482982,
+      "est_median_s": 12.10371885290806
+    },
+    {
+      "id": "NASDAQ/D3/lgbm/learning_rate=0.1,min_child_samples=100,num_leaves=31",
+      "family": "lgbm",
+      "market": "NASDAQ",
+      "est_upper_s": 12.10371885290806,
+      "est_median_s": 6.102674419620598
+    },
+    {
+      "id": "NASDAQ/D3/lgbm/learning_rate=0.03,min_child_samples=1000,num_leaves=31",
+      "family": "lgbm",
+      "market": "NASDAQ",
+      "est_upper_s": 39.06629540441208,
+      "est_median_s": 19.59031532020308
+    },
+    {
+      "id": "NASDAQ/D3/lgbm/learning_rate=0.05,min_child_samples=1000,num_leaves=31",
+      "family": "lgbm",
+      "market": "NASDAQ",
+      "est_upper_s": 23.480838036484784,
+      "est_median_s": 11.79758663623943
+    },
+    {
+      "id": "NASDAQ/D3/lgbm/learning_rate=0.1,min_child_samples=1000,num_leaves=31",
+      "family": "lgbm",
+      "market": "NASDAQ",
+      "est_upper_s": 11.79758663623943,
+      "est_median_s": 5.955960936116753
+    },
+    {
+      "id": "NASDAQ/D3/lgbm/learning_rate=0.03,min_child_samples=100,num_leaves=127",
+      "family": "lgbm",
+      "market": "NASDAQ",
+      "est_upper_s": 104.99120130429802,
+      "est_median_s": 52.54641122148121
+    },
+    {
+      "id": "NASDAQ/D3/lgbm/learning_rate=0.05,min_child_samples=100,num_leaves=127",
+      "family": "lgbm",
+      "market": "NASDAQ",
+      "est_upper_s": 63.02278500527125,
+      "est_median_s": 31.56220307196782
+    },
+    {
+      "id": "NASDAQ/D3/lgbm/learning_rate=0.1,min_child_samples=100,num_leaves=127",
+      "family": "lgbm",
+      "market": "NASDAQ",
+      "est_upper_s": 31.56220307196782,
+      "est_median_s": 15.831912105316105
+    },
+    {
+      "id": "NASDAQ/D3/lgbm/learning_rate=0.03,min_child_samples=1000,num_leaves=127",
+      "family": "lgbm",
+      "market": "NASDAQ",
+      "est_upper_s": 105.08721015618649,
+      "est_median_s": 52.61198809925943
+    },
+    {
+      "id": "NASDAQ/D3/lgbm/learning_rate=0.05,min_child_samples=1000,num_leaves=127",
+      "family": "lgbm",
+      "market": "NASDAQ",
+      "est_upper_s": 63.09444097565817,
+      "est_median_s": 31.615603508995264
+    },
+    {
+      "id": "NASDAQ/D3/lgbm/learning_rate=0.1,min_child_samples=1000,num_leaves=127",
+      "family": "lgbm",
+      "market": "NASDAQ",
+      "est_upper_s": 31.615603508995264,
+      "est_median_s": 15.876184775663813
+    },
+    {
+      "id": "NASDAQ/D3/xgb/learning_rate=0.03,max_depth=6,min_child_weight=10",
+      "family": "xgb",
+      "market": "NASDAQ",
+      "est_upper_s": 33.65302526641754,
+      "est_median_s": 16.92345780004277
+    },
+    {
+      "id": "NASDAQ/D3/xgb/learning_rate=0.05,max_depth=6,min_child_weight=10",
+      "family": "xgb",
+      "market": "NASDAQ",
+      "est_upper_s": 20.26535699998446,
+      "est_median_s": 10.22962366682623
+    },
+    {
+      "id": "NASDAQ/D3/xgb/learning_rate=0.1,max_depth=6,min_child_weight=10",
+      "family": "xgb",
+      "market": "NASDAQ",
+      "est_upper_s": 10.22962366682623,
+      "est_median_s": 5.211757000247114
+    },
+    {
+      "id": "NASDAQ/D3/xgb/learning_rate=0.03,max_depth=8,min_child_weight=100",
+      "family": "xgb",
+      "market": "NASDAQ",
+      "est_upper_s": 48.10539023235906,
+      "est_median_s": 24.150919741014516
+    },
+    {
+      "id": "NASDAQ/D3/xgb/learning_rate=0.05,max_depth=8,min_child_weight=100",
+      "family": "xgb",
+      "market": "NASDAQ",
+      "est_upper_s": 28.936065915950167,
+      "est_median_s": 14.566257582810067
+    },
+    {
+      "id": "NASDAQ/D3/xgb/learning_rate=0.1,max_depth=8,min_child_weight=100",
+      "family": "xgb",
+      "market": "NASDAQ",
+      "est_upper_s": 14.566257582810067,
+      "est_median_s": 7.381353416240017
+    },
+    {
+      "id": "NASDAQ/D3/catboost/depth=6,l2_leaf_reg=3,learning_rate=0.03",
+      "family": "catboost",
+      "market": "NASDAQ",
+      "est_upper_s": 69.21728512854462,
+      "est_median_s": 34.80147045310587
+    },
+    {
+      "id": "NASDAQ/D3/catboost/depth=6,l2_leaf_reg=3,learning_rate=0.05",
+      "family": "catboost",
+      "market": "NASDAQ",
+      "est_upper_s": 41.67637524430029,
+      "est_median_s": 21.031015510983707
+    },
+    {
+      "id": "NASDAQ/D3/catboost/depth=6,l2_leaf_reg=3,learning_rate=0.1",
+      "family": "catboost",
+      "market": "NASDAQ",
+      "est_upper_s": 21.031015510983707,
+      "est_median_s": 10.708335644325416
+    },
+    {
+      "id": "NASDAQ/D3/catboost/depth=8,l2_leaf_reg=3,learning_rate=0.03",
+      "family": "catboost",
+      "market": "NASDAQ",
+      "est_upper_s": 82.61859834680945,
+      "est_median_s": 41.503921055403524
+    },
+    {
+      "id": "NASDAQ/D3/catboost/depth=8,l2_leaf_reg=3,learning_rate=0.05",
+      "family": "catboost",
+      "market": "NASDAQ",
+      "est_upper_s": 49.71699096424466,
+      "est_median_s": 25.053117364121135
+    },
+    {
+      "id": "NASDAQ/D3/catboost/depth=8,l2_leaf_reg=3,learning_rate=0.1",
+      "family": "catboost",
+      "market": "NASDAQ",
+      "est_upper_s": 25.053117364121135,
+      "est_median_s": 12.72118056405937
+    },
+    {
+      "id": "NASDAQ/clustering_diagnostics",
+      "family": "setup",
+      "market": "NASDAQ",
+      "est_upper_s": 29.603191500005778,
+      "est_median_s": 29.603191500005778
+    }
+  ]
+}

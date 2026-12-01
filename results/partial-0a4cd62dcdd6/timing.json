@@ -1,0 +1,467 @@
+{
+  "load_profiles_s": 0.07318666700302856,
+  "markets": {
+    "NYSE": {
+      "load_and_prepare_s": 1.377664416002517,
+      "clustering_and_diagnostics_s": 20.7160130830016,
+      "kmeans_fit_s": {
+        "K3": 0.18276645799778635,
+        "K5": 0.29926075000548735,
+        "K8": 0.6828303750007763,
+        "K10": 1.1717932500032475
+      },
+      "model_fits_s": 2135.567071663012,
+      "fits": [
+        {
+          "experiment": "D1",
+          "K": null,
+          "model": "ols",
+          "seconds": 0.3556839590019081
+        },
+        {
+          "experiment": "D1",
+          "K": null,
+          "model": "ridge",
+          "seconds": 0.39725254199584015
+        },
+        {
+          "experiment": "D1",
+          "K": null,
+          "model": "lasso",
+          "seconds": 0.5311755000002449
+        },
+        {
+          "experiment": "D1",
+          "K": null,
+          "model": "lgbm",
+          "seconds": 144.74289433299418
+        },
+        {
+          "experiment": "D1",
+          "K": null,
+          "model": "xgb",
+          "seconds": 36.26368016600463
+        },
+        {
+          "experiment": "D1",
+          "K": null,
+          "model": "catboost",
+          "seconds": 176.3204658340037
+        },
+        {
+          "experiment": "D2",
+          "K": 3,
+          "model": "ols",
+          "seconds": 1.1071004160039593
+        },
+        {
+          "experiment": "D2",
+          "K": 3,
+          "model": "ridge",
+          "seconds": 0.9342082500006654
+        },
+        {
+          "experiment": "D2",
+          "K": 3,
+          "model": "lasso",
+          "seconds": 1.1123988749968703
+        },
+        {
+          "experiment": "D2",
+          "K": 3,
+          "model": "lgbm",
+          "seconds": 160.4894669169953
+        },
+        {
+          "experiment": "D2",
+          "K": 3,
+          "model": "xgb",
+          "seconds": 35.677820291995886
+        },
+        {
+          "experiment": "D2",
+          "K": 3,
+          "model": "catboost",
+          "seconds": 160.0872068749959
+        },
+        {
+          "experiment": "D2",
+          "K": 5,
+          "model": "ols",
+          "seconds": 1.3290320000014617
+        },
+        {
+          "experiment": "D2",
+          "K": 5,
+          "model": "ridge",
+          "seconds": 1.044431665999582
+        },
+        {
+          "experiment": "D2",
+          "K": 5,
+          "model": "lasso",
+          "seconds": 1.3405970000021625
+        },
+        {
+          "experiment": "D2",
+          "K": 5,
+          "model": "lgbm",
+          "seconds": 147.73049579100189
+        },
+        {
+          "experiment": "D2",
+          "K": 5,
+          "model": "xgb",
+          "seconds": 38.58947670800262
+        },
+        {
+          "experiment": "D2",
+          "K": 5,
+          "model": "catboost",
+          "seconds": 194.75454983300006
+        },
+        {
+          "experiment": "D2",
+          "K": 8,
+          "model": "ols",
+          "seconds": 1.8384875420015305
+        },
+        {
+          "experiment": "D2",
+          "K": 8,
+          "model": "ridge",
+          "seconds": 1.1215895409986842
+        },
+        {
+          "experiment": "D2",
+          "K": 8,
+          "model": "lasso",
+          "seconds": 1.5173755409996375
+        },
+        {
+          "experiment": "D2",
+          "K": 8,
+          "model": "lgbm",
+          "seconds": 151.2033870830055
+        },
+        {
+          "experiment": "D2",
+          "K": 8,
+          "model": "xgb",
+          "seconds": 34.18767533299979
+        },
+        {
+          "experiment": "D2",
+          "K": 8,
+          "model": "catboost",
+          "seconds": 170.960838125
+        },
+        {
+          "experiment": "D2",
+          "K": 10,
+          "model": "ols",
+          "seconds": 2.5486241250036983
+        },
+        {
+          "experiment": "D2",
+          "K": 10,
+          "model": "ridge",
+          "seconds": 1.37024116700195
+        },
+        {
+          "experiment": "D2",
+          "K": 10,
+          "model": "lasso",
+          "seconds": 1.7227960000018356
+        },
+        {
+          "experiment": "D2",
+          "K": 10,
+          "model": "lgbm",
+          "seconds": 144.16627820800204
+        },
+        {
+          "experiment": "D2",
+          "K": 10,
+          "model": "xgb",
+          "seconds": 34.326566875002754
+        },
+        {
+          "experiment": "D2",
+          "K": 10,
+          "model": "catboost",
+          "seconds": 158.23606058300356
+        },
+        {
+          "experiment": "D3",
+          "K": null,
+          "model": "ols",
+          "seconds": 0.5201636249985313
+        },
+        {
+          "experiment": "D3",
+          "K": null,
+          "model": "ridge",
+          "seconds": 0.5427299579969258
+        },
+        {
+          "experiment": "D3",
+          "K": null,
+          "model": "lasso",
+          "seconds": 0.7413246249998338
+        },
+        {
+          "experiment": "D3",
+          "K": null,
+          "model": "lgbm",
+          "seconds": 132.561986875
+        },
+        {
+          "experiment": "D3",
+          "K": null,
+          "model": "xgb",
+          "seconds": 36.70119474999956
+        },
+        {
+          "experiment": "D3",
+          "K": null,
+          "model": "catboost",
+          "seconds": 158.49181474999932
+        }
+      ]
+    },
+    "NASDAQ": {
+      "load_and_prepare_s": 2.0785201249964302,
+      "clustering_and_diagnostics_s": 26.392613584001083,
+      "kmeans_fit_s": {
+        "K3": 0.18633208399114665,
+        "K5": 0.2898964999913005,
+        "K8": 0.9557574579957873,
+        "K10": 1.2020410830009496
+      },
+      "model_fits_s": 1654.9600517919607,
+      "fits": [
+        {
+          "experiment": "D1",
+          "K": null,
+          "model": "ols",
+          "seconds": 0.48063904200535035
+        },
+        {
+          "experiment": "D1",
+          "K": null,
+          "model": "ridge",
+          "seconds": 0.530765582996537
+        },
+        {
+          "experiment": "D1",
+          "K": null,
+          "model": "lasso",
+          "seconds": 0.7029317919950699
+        },
+        {
+          "experiment": "D1",
+          "K": null,
+          "model": "lgbm",
+          "seconds": 104.3278652089939
+        },
+        {
+          "experiment": "D1",
+          "K": null,
+          "model": "xgb",
+          "seconds": 25.790761791999103
+        },
+        {
+          "experiment": "D1",
+          "K": null,
+          "model": "catboost",
+          "seconds": 125.16651512499811
+        },
+        {
+          "experiment": "D2",
+          "K": 3,
+          "model": "ols",
+          "seconds": 1.403816874997574
+        },
+        {
+          "experiment": "D2",
+          "K": 3,
+          "model": "ridge",
+          "seconds": 1.2548710409901105
+        },
+        {
+          "experiment": "D2",
+          "K": 3,
+          "model": "lasso",
+          "seconds": 1.5256478750088718
+        },
+        {
+          "experiment": "D2",
+          "K": 3,
+          "model": "lgbm",
+          "seconds": 106.83404683299887
+        },
+        {
+          "experiment": "D2",
+          "K": 3,
+          "model": "xgb",
+          "seconds": 28.91799854200508
+        },
+        {
+          "experiment": "D2",
+          "K": 3,
+          "model": "catboost",
+          "seconds": 160.5342809589929
+        },
+        {
+          "experiment": "D2",
+          "K": 5,
+          "model": "ols",
+          "seconds": 1.6838918330031447
+        },
+        {
+          "experiment": "D2",
+          "K": 5,
+          "model": "ridge",
+          "seconds": 1.3796507499937434
+        },
+        {
+          "experiment": "D2",
+          "K": 5,
+          "model": "lasso",
+          "seconds": 1.821648124998319
+        },
+        {
+          "experiment": "D2",
+          "K": 5,
+          "model": "lgbm",
+          "seconds": 100.78553895799269
+        },
+        {
+          "experiment": "D2",
+          "K": 5,
+          "model": "xgb",
+          "seconds": 27.54700741599663
+        },
+        {
+          "experiment": "D2",
+          "K": 5,
+          "model": "catboost",
+          "seconds": 125.83894783300639
+        },
+        {
+          "experiment": "D2",
+          "K": 8,
+          "model": "ols",
+          "seconds": 2.6286109169886913
+        },
+        {
+          "experiment": "D2",
+          "K": 8,
+          "model": "ridge",
+          "seconds": 1.6375444589939434
+        },
+        {
+          "experiment": "D2",
+          "K": 8,
+          "model": "lasso",
+          "seconds": 2.2036556660023052
+        },
+        {
+          "experiment": "D2",
+          "K": 8,
+          "model": "lgbm",
+          "seconds": 102.86209804099053
+        },
+        {
+          "experiment": "D2",
+          "K": 8,
+          "model": "xgb",
+          "seconds": 24.07271129199944
+        },
+        {
+          "experiment": "D2",
+          "K": 8,
+          "model": "catboost",
+          "seconds": 135.5741112090036
+        },
+        {
+          "experiment": "D2",
+          "K": 10,
+          "model": "ols",
+          "seconds": 3.0999549999978626
+        },
+        {
+          "experiment": "D2",
+          "K": 10,
+          "model": "ridge",
+          "seconds": 1.8239471660053823
+        },
+        {
+          "experiment": "D2",
+          "K": 10,
+          "model": "lasso",
+          "seconds": 2.300129625000409
+        },
+        {
+          "experiment": "D2",
+          "K": 10,
+          "model": "lgbm",
+          "seconds": 99.86283237500174
+        },
+        {
+          "experiment": "D2",
+          "K": 10,
+          "model": "xgb",
+          "seconds": 25.58146695799951
+        },
+        {
+          "experiment": "D2",
+          "K": 10,
+          "model": "catboost",
+          "seconds": 156.67366145800042
+        },
+        {
+          "experiment": "D3",
+          "K": null,
+          "model": "ols",
+          "seconds": 0.6799809170042863
+        },
+        {
+          "experiment": "D3",
+          "K": null,
+          "model": "ridge",
+          "seconds": 0.7534213329927297
+        },
+        {
+          "experiment": "D3",
+          "K": null,
+          "model": "lasso",
+          "seconds": 1.0061749589949613
+        },
+        {
+          "experiment": "D3",
+          "K": null,
+          "model": "lgbm",
+          "seconds": 102.06792091700481
+        },
+        {
+          "experiment": "D3",
+          "K": null,
+          "model": "xgb",
+          "seconds": 30.95600191700214
+        },
+        {
+          "experiment": "D3",
+          "K": null,
+          "model": "catboost",
+          "seconds": 144.64900200000557
+        }
+      ]
+    }
+  },
+  "total_s": 3849.455999957994,
+  "resumed": false,
+  "machine": "arm64",
+  "processor": "arm"
+}

@@ -1,0 +1,87 @@
+# 基准、线性与树模型 T→V 比较（部分实验，run_kind = partial）
+
+- run_id：`0a4cd62dcdd6`（目录名 `partial-0a4cd62dcdd6`；与后续完整实验 run_id 不同）
+- 代码提交：`5f597ddc8068c149548828b75f8a6ea8d3eac3dc`；特征：features-v2 `40fefddda0b3933c3f722b62061b126368b2453be6bbff632f44bb091927e1b4`
+- 运行：2026-11-28T13:36:42-05:00 → 2026-11-28T14:40:52-05:00；首次查看验证指标：未记录（研究者决定不运行 `view`；首次查看时间不作为发布条件）
+- 范围：NYSE、Nasdaq；naive_last、MA22、HAR；D1、D3、D2 × K∈{3,5,8,10} × {ols, ridge, lasso, lgbm, xgb, catboost}；T 拟合、V 比较；树模型在 V 上提前停止（验证 RMSE 含乐观偏差）。
+- 主要 R² 指标为相对 MA22 的 R²_OOS（r2_oos_vs_ma22）。验证集上的 DM-NW 检验为探索性。
+- 未包含：rolling-origin anchors、walk-forward yD_hat、intraday g_b、T∪V refit、test-set evaluation。K*、E* 与模型为暂定结果，不是官方 C_final。
+- 行级产物（逐股票日预测、画像、指派表）只保存在本地 `Data/experiments/partial/<run_id>/`，不在本目录。
+
+## 文件
+
+- `README.md`：本文件
+- `PARTIAL.md`：部分实验标记与范围说明
+- `LIMITATIONS.md`：已知限制
+- `report.md`：汇总报告（指标定义、样本、验证指标、线性模型族内暂定选择、增量与探索性检验、画像可用性、严格性边界）
+- `run.json`：run_id、git 提交、特征指纹、包版本、种子、读取过滤记录、未运行项
+- `config_resolved.json`：解析后配置（父配置 + scope）与源文件哈希
+- `samples.csv`：各市场 × 期间样本行数、证券数与样本哈希
+- `features.json`：各实验展开列清单与列清单哈希（各模型相同）
+- `metrics.csv`：基准与每个实验 × K × 模型的最优超参数验证指标（RMSE、MAE、r2_oos_vs_ma22、r2_oos_trainmean 及差值）
+- `scores_all.csv`：全部网格点的验证指标（含 SSE、两种 R²、收敛与耗时）
+- `selection.json`：线性模型族内按预注册规则的完整选择记录（超参数、R(K)、K*、R(E)、E*、模型）
+- `k_selection.csv`：K 选择表（D2 内部）
+- `increments.csv`：增量表：相对 MA22 与 D1 的差、r2_oos_vs_ma22、DM-NW 统计量、精确 p 值（探索性）、置信区间
+- `groups.csv`：按市值五分位、月末/普通日、K* 簇的分组误差
+- `coefficients.csv`：最优超参数线性模型与 HAR 的标准化系数
+- `cluster_coverage.csv`：按月 × 画像状态的行数与占比（评估样本）
+- `cluster_coverage_summary.csv`：按期间 × 画像状态的覆盖汇总
+- `cluster_sizes.csv`：各 K 的簇规模（拟合证券-月、训练/验证行）与中心
+- `timing.json`：耗时（加载、聚类与诊断、每次拟合）
+- `early_stopping.csv`：树模型每个网格点的早停记录：学习率、上限轮数、耐心、实际运行轮数、最佳树数、停止原因、是否触及上限、无样本类别
+- `importance.csv`：最优网格点的树模型重要性（LightGBM gain / XGBoost total_gain / CatBoost PredictionValuesChange）
+- `reproduction.csv`：与此前部分实验共同单元格的复现对照（只报告）
+- `plan.json`：运行前展开的工作单元与预计耗时（design M7c；只用于监控）
+- `cluster_diagnostics/NASDAQ_K10.json`：聚类诊断（种子 ARI、轮廓、转移率、η²、市值交叉表、画像相关与特征值）
+- `cluster_diagnostics/NASDAQ_K10_mcap_quintile_crosstab.csv`：聚类诊断（种子 ARI、轮廓、转移率、η²、市值交叉表、画像相关与特征值）
+- `cluster_diagnostics/NASDAQ_K3.json`：聚类诊断（种子 ARI、轮廓、转移率、η²、市值交叉表、画像相关与特征值）
+- `cluster_diagnostics/NASDAQ_K3_mcap_quintile_crosstab.csv`：聚类诊断（种子 ARI、轮廓、转移率、η²、市值交叉表、画像相关与特征值）
+- `cluster_diagnostics/NASDAQ_K5.json`：聚类诊断（种子 ARI、轮廓、转移率、η²、市值交叉表、画像相关与特征值）
+- `cluster_diagnostics/NASDAQ_K5_mcap_quintile_crosstab.csv`：聚类诊断（种子 ARI、轮廓、转移率、η²、市值交叉表、画像相关与特征值）
+- `cluster_diagnostics/NASDAQ_K8.json`：聚类诊断（种子 ARI、轮廓、转移率、η²、市值交叉表、画像相关与特征值）
+- `cluster_diagnostics/NASDAQ_K8_mcap_quintile_crosstab.csv`：聚类诊断（种子 ARI、轮廓、转移率、η²、市值交叉表、画像相关与特征值）
+- `cluster_diagnostics/NASDAQ_profile_structure.json`：聚类诊断（种子 ARI、轮廓、转移率、η²、市值交叉表、画像相关与特征值）
+- `cluster_diagnostics/NYSE_K10.json`：聚类诊断（种子 ARI、轮廓、转移率、η²、市值交叉表、画像相关与特征值）
+- `cluster_diagnostics/NYSE_K10_mcap_quintile_crosstab.csv`：聚类诊断（种子 ARI、轮廓、转移率、η²、市值交叉表、画像相关与特征值）
+- `cluster_diagnostics/NYSE_K3.json`：聚类诊断（种子 ARI、轮廓、转移率、η²、市值交叉表、画像相关与特征值）
+- `cluster_diagnostics/NYSE_K3_mcap_quintile_crosstab.csv`：聚类诊断（种子 ARI、轮廓、转移率、η²、市值交叉表、画像相关与特征值）
+- `cluster_diagnostics/NYSE_K5.json`：聚类诊断（种子 ARI、轮廓、转移率、η²、市值交叉表、画像相关与特征值）
+- `cluster_diagnostics/NYSE_K5_mcap_quintile_crosstab.csv`：聚类诊断（种子 ARI、轮廓、转移率、η²、市值交叉表、画像相关与特征值）
+- `cluster_diagnostics/NYSE_K8.json`：聚类诊断（种子 ARI、轮廓、转移率、η²、市值交叉表、画像相关与特征值）
+- `cluster_diagnostics/NYSE_K8_mcap_quintile_crosstab.csv`：聚类诊断（种子 ARI、轮廓、转移率、η²、市值交叉表、画像相关与特征值）
+- `cluster_diagnostics/NYSE_profile_structure.json`：聚类诊断（种子 ARI、轮廓、转移率、η²、市值交叉表、画像相关与特征值）
+- `preprocess/NASDAQ/D1.json`：窗口级预处理参数（标准化、填补、编码）
+- `preprocess/NASDAQ/D1_trees.json`：窗口级预处理参数（标准化、填补、编码）
+- `preprocess/NASDAQ/D2_K10.json`：窗口级预处理参数（标准化、填补、编码）
+- `preprocess/NASDAQ/D2_K10_trees.json`：窗口级预处理参数（标准化、填补、编码）
+- `preprocess/NASDAQ/D2_K3.json`：窗口级预处理参数（标准化、填补、编码）
+- `preprocess/NASDAQ/D2_K3_trees.json`：窗口级预处理参数（标准化、填补、编码）
+- `preprocess/NASDAQ/D2_K5.json`：窗口级预处理参数（标准化、填补、编码）
+- `preprocess/NASDAQ/D2_K5_trees.json`：窗口级预处理参数（标准化、填补、编码）
+- `preprocess/NASDAQ/D2_K8.json`：窗口级预处理参数（标准化、填补、编码）
+- `preprocess/NASDAQ/D2_K8_trees.json`：窗口级预处理参数（标准化、填补、编码）
+- `preprocess/NASDAQ/D3.json`：窗口级预处理参数（标准化、填补、编码）
+- `preprocess/NASDAQ/D3_trees.json`：窗口级预处理参数（标准化、填补、编码）
+- `preprocess/NASDAQ/baseline_har.json`：窗口级预处理参数（标准化、填补、编码）
+- `preprocess/NYSE/D1.json`：窗口级预处理参数（标准化、填补、编码）
+- `preprocess/NYSE/D1_trees.json`：窗口级预处理参数（标准化、填补、编码）
+- `preprocess/NYSE/D2_K10.json`：窗口级预处理参数（标准化、填补、编码）
+- `preprocess/NYSE/D2_K10_trees.json`：窗口级预处理参数（标准化、填补、编码）
+- `preprocess/NYSE/D2_K3.json`：窗口级预处理参数（标准化、填补、编码）
+- `preprocess/NYSE/D2_K3_trees.json`：窗口级预处理参数（标准化、填补、编码）
+- `preprocess/NYSE/D2_K5.json`：窗口级预处理参数（标准化、填补、编码）
+- `preprocess/NYSE/D2_K5_trees.json`：窗口级预处理参数（标准化、填补、编码）
+- `preprocess/NYSE/D2_K8.json`：窗口级预处理参数（标准化、填补、编码）
+- `preprocess/NYSE/D2_K8_trees.json`：窗口级预处理参数（标准化、填补、编码）
+- `preprocess/NYSE/D3.json`：窗口级预处理参数（标准化、填补、编码）
+- `preprocess/NYSE/D3_trees.json`：窗口级预处理参数（标准化、填补、编码）
+- `preprocess/NYSE/baseline_har.json`：窗口级预处理参数（标准化、填补、编码）
+- `cluster/NASDAQ/2022-04-01_2025-01-01/K10/artifact.json`：聚类 artifact（窗口、winsorize 与标准化参数、中心、规模、inertia、拟合数据哈希）
+- `cluster/NASDAQ/2022-04-01_2025-01-01/K3/artifact.json`：聚类 artifact（窗口、winsorize 与标准化参数、中心、规模、inertia、拟合数据哈希）
+- `cluster/NASDAQ/2022-04-01_2025-01-01/K5/artifact.json`：聚类 artifact（窗口、winsorize 与标准化参数、中心、规模、inertia、拟合数据哈希）
+- `cluster/NASDAQ/2022-04-01_2025-01-01/K8/artifact.json`：聚类 artifact（窗口、winsorize 与标准化参数、中心、规模、inertia、拟合数据哈希）
+- `cluster/NYSE/2022-04-01_2025-01-01/K10/artifact.json`：聚类 artifact（窗口、winsorize 与标准化参数、中心、规模、inertia、拟合数据哈希）
+- `cluster/NYSE/2022-04-01_2025-01-01/K3/artifact.json`：聚类 artifact（窗口、winsorize 与标准化参数、中心、规模、inertia、拟合数据哈希）
+- `cluster/NYSE/2022-04-01_2025-01-01/K5/artifact.json`：聚类 artifact（窗口、winsorize 与标准化参数、中心、规模、inertia、拟合数据哈希）
+- `cluster/NYSE/2022-04-01_2025-01-01/K8/artifact.json`：聚类 artifact（窗口、winsorize 与标准化参数、中心、规模、inertia、拟合数据哈希）

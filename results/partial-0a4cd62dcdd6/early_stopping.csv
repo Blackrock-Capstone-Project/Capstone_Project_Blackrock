@@ -1,0 +1,289 @@
+market,experiment,K,model,hp_id,learning_rate,max_rounds,patience,n_rounds_run,best_n_trees,stop_reason,hit_cap,empty_levels,seconds
+NYSE,D1,,lgbm,"learning_rate=0.03,min_child_samples=100,num_leaves=31",0.03,3334,167,2016,1849,patience,False,"{""dow"": []}",17.26745721
+NYSE,D1,,lgbm,"learning_rate=0.05,min_child_samples=100,num_leaves=31",0.05,2000,100,1031,931,patience,False,"{""dow"": []}",9.066176209
+NYSE,D1,,lgbm,"learning_rate=0.1,min_child_samples=100,num_leaves=31",0.1,1000,50,582,532,patience,False,"{""dow"": []}",5.062323417
+NYSE,D1,,lgbm,"learning_rate=0.03,min_child_samples=1000,num_leaves=31",0.03,3334,167,1877,1710,patience,False,"{""dow"": []}",17.18079225
+NYSE,D1,,lgbm,"learning_rate=0.05,min_child_samples=1000,num_leaves=31",0.05,2000,100,1145,1045,patience,False,"{""dow"": []}",10.53412142
+NYSE,D1,,lgbm,"learning_rate=0.1,min_child_samples=1000,num_leaves=31",0.1,1000,50,490,440,patience,False,"{""dow"": []}",4.609566666
+NYSE,D1,,lgbm,"learning_rate=0.03,min_child_samples=100,num_leaves=127",0.03,3334,167,886,719,patience,False,"{""dow"": []}",23.02456508
+NYSE,D1,,lgbm,"learning_rate=0.05,min_child_samples=100,num_leaves=127",0.05,2000,100,471,371,patience,False,"{""dow"": []}",12.44747967
+NYSE,D1,,lgbm,"learning_rate=0.1,min_child_samples=100,num_leaves=127",0.1,1000,50,202,152,patience,False,"{""dow"": []}",5.468617417
+NYSE,D1,,lgbm,"learning_rate=0.03,min_child_samples=1000,num_leaves=127",0.03,3334,167,683,516,patience,False,"{""dow"": []}",19.71673308
+NYSE,D1,,lgbm,"learning_rate=0.05,min_child_samples=1000,num_leaves=127",0.05,2000,100,477,377,patience,False,"{""dow"": []}",13.55753529
+NYSE,D1,,lgbm,"learning_rate=0.1,min_child_samples=1000,num_leaves=127",0.1,1000,50,208,158,patience,False,"{""dow"": []}",6.05247225
+NYSE,D1,,xgb,"learning_rate=0.03,max_depth=6,min_child_weight=10",0.03,3334,167,1508,1341,patience,False,"{""dow"": []}",10.10841837
+NYSE,D1,,xgb,"learning_rate=0.05,max_depth=6,min_child_weight=10",0.05,2000,100,892,792,patience,False,"{""dow"": []}",6.037619041
+NYSE,D1,,xgb,"learning_rate=0.1,max_depth=6,min_child_weight=10",0.1,1000,50,453,403,patience,False,"{""dow"": []}",3.151277042
+NYSE,D1,,xgb,"learning_rate=0.03,max_depth=8,min_child_weight=100",0.03,3334,167,1107,940,patience,False,"{""dow"": []}",9.078848709
+NYSE,D1,,xgb,"learning_rate=0.05,max_depth=8,min_child_weight=100",0.05,2000,100,543,443,patience,False,"{""dow"": []}",4.60725675
+NYSE,D1,,xgb,"learning_rate=0.1,max_depth=8,min_child_weight=100",0.1,1000,50,301,251,patience,False,"{""dow"": []}",2.547206958
+NYSE,D1,,catboost,"depth=6,l2_leaf_reg=3,learning_rate=0.03",0.03,3334,167,3334,3308,max_rounds,True,"{""dow"": []}",45.82762967
+NYSE,D1,,catboost,"depth=6,l2_leaf_reg=3,learning_rate=0.05",0.05,2000,100,2000,1993,max_rounds,True,"{""dow"": []}",27.96917971
+NYSE,D1,,catboost,"depth=6,l2_leaf_reg=3,learning_rate=0.1",0.1,1000,50,1000,1000,max_rounds,True,"{""dow"": []}",13.9752845
+NYSE,D1,,catboost,"depth=8,l2_leaf_reg=3,learning_rate=0.03",0.03,3334,167,2795,2628,patience,False,"{""dow"": []}",46.31687617
+NYSE,D1,,catboost,"depth=8,l2_leaf_reg=3,learning_rate=0.05",0.05,2000,100,1656,1556,patience,False,"{""dow"": []}",27.33432558
+NYSE,D1,,catboost,"depth=8,l2_leaf_reg=3,learning_rate=0.1",0.1,1000,50,846,796,patience,False,"{""dow"": []}",14.19070637
+NYSE,D2,3,lgbm,"learning_rate=0.03,min_child_samples=100,num_leaves=31",0.03,3334,167,1855,1688,patience,False,"{""cluster_id"": [], ""dow"": []}",16.13111908
+NYSE,D2,3,lgbm,"learning_rate=0.05,min_child_samples=100,num_leaves=31",0.05,2000,100,1256,1156,patience,False,"{""cluster_id"": [], ""dow"": []}",11.07522229
+NYSE,D2,3,lgbm,"learning_rate=0.1,min_child_samples=100,num_leaves=31",0.1,1000,50,463,413,patience,False,"{""cluster_id"": [], ""dow"": []}",4.251219667
+NYSE,D2,3,lgbm,"learning_rate=0.03,min_child_samples=1000,num_leaves=31",0.03,3334,167,2118,1951,patience,False,"{""cluster_id"": [], ""dow"": []}",19.58215188
+NYSE,D2,3,lgbm,"learning_rate=0.05,min_child_samples=1000,num_leaves=31",0.05,2000,100,1093,993,patience,False,"{""cluster_id"": [], ""dow"": []}",10.19865417
+NYSE,D2,3,lgbm,"learning_rate=0.1,min_child_samples=1000,num_leaves=31",0.1,1000,50,561,511,patience,False,"{""cluster_id"": [], ""dow"": []}",5.174977166
+NYSE,D2,3,lgbm,"learning_rate=0.03,min_child_samples=100,num_leaves=127",0.03,3334,167,848,681,patience,False,"{""cluster_id"": [], ""dow"": []}",22.42236875
+NYSE,D2,3,lgbm,"learning_rate=0.05,min_child_samples=100,num_leaves=127",0.05,2000,100,604,504,patience,False,"{""cluster_id"": [], ""dow"": []}",15.90501479
+NYSE,D2,3,lgbm,"learning_rate=0.1,min_child_samples=100,num_leaves=127",0.1,1000,50,247,197,patience,False,"{""cluster_id"": [], ""dow"": []}",6.619907334
+NYSE,D2,3,lgbm,"learning_rate=0.03,min_child_samples=1000,num_leaves=127",0.03,3334,167,892,725,patience,False,"{""cluster_id"": [], ""dow"": []}",25.67770221
+NYSE,D2,3,lgbm,"learning_rate=0.05,min_child_samples=1000,num_leaves=127",0.05,2000,100,533,433,patience,False,"{""cluster_id"": [], ""dow"": []}",15.0485405
+NYSE,D2,3,lgbm,"learning_rate=0.1,min_child_samples=1000,num_leaves=127",0.1,1000,50,244,194,patience,False,"{""cluster_id"": [], ""dow"": []}",7.086470458
+NYSE,D2,3,xgb,"learning_rate=0.03,max_depth=6,min_child_weight=10",0.03,3334,167,1661,1494,patience,False,"{""cluster_id"": [], ""dow"": []}",11.54915021
+NYSE,D2,3,xgb,"learning_rate=0.05,max_depth=6,min_child_weight=10",0.05,2000,100,923,823,patience,False,"{""cluster_id"": [], ""dow"": []}",6.493366334
+NYSE,D2,3,xgb,"learning_rate=0.1,max_depth=6,min_child_weight=10",0.1,1000,50,346,296,patience,False,"{""cluster_id"": [], ""dow"": []}",2.566548792
+NYSE,D2,3,xgb,"learning_rate=0.03,max_depth=8,min_child_weight=100",0.03,3334,167,922,755,patience,False,"{""cluster_id"": [], ""dow"": []}",8.130362833
+NYSE,D2,3,xgb,"learning_rate=0.05,max_depth=8,min_child_weight=100",0.05,2000,100,422,322,patience,False,"{""cluster_id"": [], ""dow"": []}",3.923777792
+NYSE,D2,3,xgb,"learning_rate=0.1,max_depth=8,min_child_weight=100",0.1,1000,50,171,121,patience,False,"{""cluster_id"": [], ""dow"": []}",1.722697667
+NYSE,D2,3,catboost,"depth=6,l2_leaf_reg=3,learning_rate=0.03",0.03,3334,167,3334,3302,max_rounds,True,"{""cluster_id"": [], ""dow"": []}",46.53571017
+NYSE,D2,3,catboost,"depth=6,l2_leaf_reg=3,learning_rate=0.05",0.05,2000,100,2000,1999,max_rounds,True,"{""cluster_id"": [], ""dow"": []}",27.84352188
+NYSE,D2,3,catboost,"depth=6,l2_leaf_reg=3,learning_rate=0.1",0.1,1000,50,1000,1000,max_rounds,True,"{""cluster_id"": [], ""dow"": []}",14.40257842
+NYSE,D2,3,catboost,"depth=8,l2_leaf_reg=3,learning_rate=0.03",0.03,3334,167,2144,1977,patience,False,"{""cluster_id"": [], ""dow"": []}",35.24337821
+NYSE,D2,3,catboost,"depth=8,l2_leaf_reg=3,learning_rate=0.05",0.05,2000,100,1250,1150,patience,False,"{""cluster_id"": [], ""dow"": []}",21.17975679
+NYSE,D2,3,catboost,"depth=8,l2_leaf_reg=3,learning_rate=0.1",0.1,1000,50,793,743,patience,False,"{""cluster_id"": [], ""dow"": []}",13.63536592
+NYSE,D2,5,lgbm,"learning_rate=0.03,min_child_samples=100,num_leaves=31",0.03,3334,167,1796,1629,patience,False,"{""cluster_id"": [], ""dow"": []}",15.83252025
+NYSE,D2,5,lgbm,"learning_rate=0.05,min_child_samples=100,num_leaves=31",0.05,2000,100,1400,1300,patience,False,"{""cluster_id"": [], ""dow"": []}",12.02689937
+NYSE,D2,5,lgbm,"learning_rate=0.1,min_child_samples=100,num_leaves=31",0.1,1000,50,477,427,patience,False,"{""cluster_id"": [], ""dow"": []}",4.362877625
+NYSE,D2,5,lgbm,"learning_rate=0.03,min_child_samples=1000,num_leaves=31",0.03,3334,167,1982,1815,patience,False,"{""cluster_id"": [], ""dow"": []}",18.53792633
+NYSE,D2,5,lgbm,"learning_rate=0.05,min_child_samples=1000,num_leaves=31",0.05,2000,100,1084,984,patience,False,"{""cluster_id"": [], ""dow"": []}",10.24261692
+NYSE,D2,5,lgbm,"learning_rate=0.1,min_child_samples=1000,num_leaves=31",0.1,1000,50,582,532,patience,False,"{""cluster_id"": [], ""dow"": []}",5.427647292
+NYSE,D2,5,lgbm,"learning_rate=0.03,min_child_samples=100,num_leaves=127",0.03,3334,167,792,625,patience,False,"{""cluster_id"": [], ""dow"": []}",20.90963483
+NYSE,D2,5,lgbm,"learning_rate=0.05,min_child_samples=100,num_leaves=127",0.05,2000,100,534,434,patience,False,"{""cluster_id"": [], ""dow"": []}",14.34140892
+NYSE,D2,5,lgbm,"learning_rate=0.1,min_child_samples=100,num_leaves=127",0.1,1000,50,332,282,patience,False,"{""cluster_id"": [], ""dow"": []}",8.682938
+NYSE,D2,5,lgbm,"learning_rate=0.03,min_child_samples=1000,num_leaves=127",0.03,3334,167,686,519,patience,False,"{""cluster_id"": [], ""dow"": []}",19.92768742
+NYSE,D2,5,lgbm,"learning_rate=0.05,min_child_samples=1000,num_leaves=127",0.05,2000,100,366,266,patience,False,"{""cluster_id"": [], ""dow"": []}",10.58663963
+NYSE,D2,5,lgbm,"learning_rate=0.1,min_child_samples=1000,num_leaves=127",0.1,1000,50,190,140,patience,False,"{""cluster_id"": [], ""dow"": []}",5.481561708
+NYSE,D2,5,xgb,"learning_rate=0.03,max_depth=6,min_child_weight=10",0.03,3334,167,1529,1362,patience,False,"{""cluster_id"": [], ""dow"": []}",10.72963617
+NYSE,D2,5,xgb,"learning_rate=0.05,max_depth=6,min_child_weight=10",0.05,2000,100,1013,913,patience,False,"{""cluster_id"": [], ""dow"": []}",7.006490416
+NYSE,D2,5,xgb,"learning_rate=0.1,max_depth=6,min_child_weight=10",0.1,1000,50,296,246,patience,False,"{""cluster_id"": [], ""dow"": []}",2.321301834
+NYSE,D2,5,xgb,"learning_rate=0.03,max_depth=8,min_child_weight=100",0.03,3334,167,867,700,patience,False,"{""cluster_id"": [], ""dow"": []}",8.108895459
+NYSE,D2,5,xgb,"learning_rate=0.05,max_depth=8,min_child_weight=100",0.05,2000,100,661,561,patience,False,"{""cluster_id"": [], ""dow"": []}",5.942461709
+NYSE,D2,5,xgb,"learning_rate=0.1,max_depth=8,min_child_weight=100",0.1,1000,50,344,294,patience,False,"{""cluster_id"": [], ""dow"": []}",3.122842708
+NYSE,D2,5,catboost,"depth=6,l2_leaf_reg=3,learning_rate=0.03",0.03,3334,167,3334,3331,max_rounds,True,"{""cluster_id"": [], ""dow"": []}",53.73160533
+NYSE,D2,5,catboost,"depth=6,l2_leaf_reg=3,learning_rate=0.05",0.05,2000,100,2000,1997,max_rounds,True,"{""cluster_id"": [], ""dow"": []}",30.33557508
+NYSE,D2,5,catboost,"depth=6,l2_leaf_reg=3,learning_rate=0.1",0.1,1000,50,1000,993,max_rounds,True,"{""cluster_id"": [], ""dow"": []}",15.31316229
+NYSE,D2,5,catboost,"depth=8,l2_leaf_reg=3,learning_rate=0.03",0.03,3334,167,2745,2578,patience,False,"{""cluster_id"": [], ""dow"": []}",53.15352183
+NYSE,D2,5,catboost,"depth=8,l2_leaf_reg=3,learning_rate=0.05",0.05,2000,100,1521,1421,patience,False,"{""cluster_id"": [], ""dow"": []}",27.58274713
+NYSE,D2,5,catboost,"depth=8,l2_leaf_reg=3,learning_rate=0.1",0.1,1000,50,832,782,patience,False,"{""cluster_id"": [], ""dow"": []}",13.31937363
+NYSE,D2,8,lgbm,"learning_rate=0.03,min_child_samples=100,num_leaves=31",0.03,3334,167,1947,1780,patience,False,"{""cluster_id"": [], ""dow"": []}",16.33360121
+NYSE,D2,8,lgbm,"learning_rate=0.05,min_child_samples=100,num_leaves=31",0.05,2000,100,1072,972,patience,False,"{""cluster_id"": [], ""dow"": []}",9.118280166
+NYSE,D2,8,lgbm,"learning_rate=0.1,min_child_samples=100,num_leaves=31",0.1,1000,50,607,557,patience,False,"{""cluster_id"": [], ""dow"": []}",5.136391583
+NYSE,D2,8,lgbm,"learning_rate=0.03,min_child_samples=1000,num_leaves=31",0.03,3334,167,2157,1990,patience,False,"{""cluster_id"": [], ""dow"": []}",19.41152321
+NYSE,D2,8,lgbm,"learning_rate=0.05,min_child_samples=1000,num_leaves=31",0.05,2000,100,1161,1061,patience,False,"{""cluster_id"": [], ""dow"": []}",10.61022371
+NYSE,D2,8,lgbm,"learning_rate=0.1,min_child_samples=1000,num_leaves=31",0.1,1000,50,575,525,patience,False,"{""cluster_id"": [], ""dow"": []}",5.338254625
+NYSE,D2,8,lgbm,"learning_rate=0.03,min_child_samples=100,num_leaves=127",0.03,3334,167,819,652,patience,False,"{""cluster_id"": [], ""dow"": []}",21.88125429
+NYSE,D2,8,lgbm,"learning_rate=0.05,min_child_samples=100,num_leaves=127",0.05,2000,100,606,506,patience,False,"{""cluster_id"": [], ""dow"": []}",15.86065346
+NYSE,D2,8,lgbm,"learning_rate=0.1,min_child_samples=100,num_leaves=127",0.1,1000,50,178,128,patience,False,"{""cluster_id"": [], ""dow"": []}",5.022299208
+NYSE,D2,8,lgbm,"learning_rate=0.03,min_child_samples=1000,num_leaves=127",0.03,3334,167,769,602,patience,False,"{""cluster_id"": [], ""dow"": []}",22.30811517
+NYSE,D2,8,lgbm,"learning_rate=0.05,min_child_samples=1000,num_leaves=127",0.05,2000,100,398,298,patience,False,"{""cluster_id"": [], ""dow"": []}",11.38281463
+NYSE,D2,8,lgbm,"learning_rate=0.1,min_child_samples=1000,num_leaves=127",0.1,1000,50,255,205,patience,False,"{""cluster_id"": [], ""dow"": []}",7.381469208
+NYSE,D2,8,xgb,"learning_rate=0.03,max_depth=6,min_child_weight=10",0.03,3334,167,1482,1315,patience,False,"{""cluster_id"": [], ""dow"": []}",10.80573379
+NYSE,D2,8,xgb,"learning_rate=0.05,max_depth=6,min_child_weight=10",0.05,2000,100,794,694,patience,False,"{""cluster_id"": [], ""dow"": []}",5.77775225
+NYSE,D2,8,xgb,"learning_rate=0.1,max_depth=6,min_child_weight=10",0.1,1000,50,392,342,patience,False,"{""cluster_id"": [], ""dow"": []}",2.883674834
+NYSE,D2,8,xgb,"learning_rate=0.03,max_depth=8,min_child_weight=100",0.03,3334,167,738,571,patience,False,"{""cluster_id"": [], ""dow"": []}",7.1625
+NYSE,D2,8,xgb,"learning_rate=0.05,max_depth=8,min_child_weight=100",0.05,2000,100,350,250,patience,False,"{""cluster_id"": [], ""dow"": []}",3.589651167
+NYSE,D2,8,xgb,"learning_rate=0.1,max_depth=8,min_child_weight=100",0.1,1000,50,254,204,patience,False,"{""cluster_id"": [], ""dow"": []}",2.4850625
+NYSE,D2,8,catboost,"depth=6,l2_leaf_reg=3,learning_rate=0.03",0.03,3334,167,3334,3264,max_rounds,True,"{""cluster_id"": [], ""dow"": []}",46.28342696
+NYSE,D2,8,catboost,"depth=6,l2_leaf_reg=3,learning_rate=0.05",0.05,2000,100,2000,1981,max_rounds,True,"{""cluster_id"": [], ""dow"": []}",28.07293992
+NYSE,D2,8,catboost,"depth=6,l2_leaf_reg=3,learning_rate=0.1",0.1,1000,50,924,874,patience,False,"{""cluster_id"": [], ""dow"": []}",13.27383862
+NYSE,D2,8,catboost,"depth=8,l2_leaf_reg=3,learning_rate=0.03",0.03,3334,167,2358,2191,patience,False,"{""cluster_id"": [], ""dow"": []}",38.91145771
+NYSE,D2,8,catboost,"depth=8,l2_leaf_reg=3,learning_rate=0.05",0.05,2000,100,1799,1699,patience,False,"{""cluster_id"": [], ""dow"": []}",29.70994567
+NYSE,D2,8,catboost,"depth=8,l2_leaf_reg=3,learning_rate=0.1",0.1,1000,50,786,736,patience,False,"{""cluster_id"": [], ""dow"": []}",13.25666008
+NYSE,D2,10,lgbm,"learning_rate=0.03,min_child_samples=100,num_leaves=31",0.03,3334,167,1942,1775,patience,False,"{""cluster_id"": [], ""dow"": []}",17.16637304
+NYSE,D2,10,lgbm,"learning_rate=0.05,min_child_samples=100,num_leaves=31",0.05,2000,100,1103,1003,patience,False,"{""cluster_id"": [], ""dow"": []}",9.87533225
+NYSE,D2,10,lgbm,"learning_rate=0.1,min_child_samples=100,num_leaves=31",0.1,1000,50,468,418,patience,False,"{""cluster_id"": [], ""dow"": []}",4.298993083
+NYSE,D2,10,lgbm,"learning_rate=0.03,min_child_samples=1000,num_leaves=31",0.03,3334,167,2130,1963,patience,False,"{""cluster_id"": [], ""dow"": []}",19.60021467
+NYSE,D2,10,lgbm,"learning_rate=0.05,min_child_samples=1000,num_leaves=31",0.05,2000,100,1058,958,patience,False,"{""cluster_id"": [], ""dow"": []}",9.836429417
+NYSE,D2,10,lgbm,"learning_rate=0.1,min_child_samples=1000,num_leaves=31",0.1,1000,50,517,467,patience,False,"{""cluster_id"": [], ""dow"": []}",4.879594792
+NYSE,D2,10,lgbm,"learning_rate=0.03,min_child_samples=100,num_leaves=127",0.03,3334,167,787,620,patience,False,"{""cluster_id"": [], ""dow"": []}",20.8256025
+NYSE,D2,10,lgbm,"learning_rate=0.05,min_child_samples=100,num_leaves=127",0.05,2000,100,528,428,patience,False,"{""cluster_id"": [], ""dow"": []}",13.96285883
+NYSE,D2,10,lgbm,"learning_rate=0.1,min_child_samples=100,num_leaves=127",0.1,1000,50,190,140,patience,False,"{""cluster_id"": [], ""dow"": []}",5.182446458
+NYSE,D2,10,lgbm,"learning_rate=0.03,min_child_samples=1000,num_leaves=127",0.03,3334,167,693,526,patience,False,"{""cluster_id"": [], ""dow"": []}",20.192713
+NYSE,D2,10,lgbm,"learning_rate=0.05,min_child_samples=1000,num_leaves=127",0.05,2000,100,368,268,patience,False,"{""cluster_id"": [], ""dow"": []}",10.75538363
+NYSE,D2,10,lgbm,"learning_rate=0.1,min_child_samples=1000,num_leaves=127",0.1,1000,50,208,158,patience,False,"{""cluster_id"": [], ""dow"": []}",5.946041875
+NYSE,D2,10,xgb,"learning_rate=0.03,max_depth=6,min_child_weight=10",0.03,3334,167,1197,1030,patience,False,"{""cluster_id"": [], ""dow"": []}",8.62200225
+NYSE,D2,10,xgb,"learning_rate=0.05,max_depth=6,min_child_weight=10",0.05,2000,100,781,681,patience,False,"{""cluster_id"": [], ""dow"": []}",5.674686958
+NYSE,D2,10,xgb,"learning_rate=0.1,max_depth=6,min_child_weight=10",0.1,1000,50,258,208,patience,False,"{""cluster_id"": [], ""dow"": []}",2.089873834
+NYSE,D2,10,xgb,"learning_rate=0.03,max_depth=8,min_child_weight=100",0.03,3334,167,913,746,patience,False,"{""cluster_id"": [], ""dow"": []}",8.605284375
+NYSE,D2,10,xgb,"learning_rate=0.05,max_depth=8,min_child_weight=100",0.05,2000,100,498,398,patience,False,"{""cluster_id"": [], ""dow"": []}",4.865278875
+NYSE,D2,10,xgb,"learning_rate=0.1,max_depth=8,min_child_weight=100",0.1,1000,50,294,244,patience,False,"{""cluster_id"": [], ""dow"": []}",2.859208666
+NYSE,D2,10,catboost,"depth=6,l2_leaf_reg=3,learning_rate=0.03",0.03,3334,167,3334,3333,max_rounds,True,"{""cluster_id"": [], ""dow"": []}",45.88347004
+NYSE,D2,10,catboost,"depth=6,l2_leaf_reg=3,learning_rate=0.05",0.05,2000,100,2000,1999,max_rounds,True,"{""cluster_id"": [], ""dow"": []}",27.83096267
+NYSE,D2,10,catboost,"depth=6,l2_leaf_reg=3,learning_rate=0.1",0.1,1000,50,1000,981,max_rounds,True,"{""cluster_id"": [], ""dow"": []}",14.34625312
+NYSE,D2,10,catboost,"depth=8,l2_leaf_reg=3,learning_rate=0.03",0.03,3334,167,1899,1732,patience,False,"{""cluster_id"": [], ""dow"": []}",30.13480113
+NYSE,D2,10,catboost,"depth=8,l2_leaf_reg=3,learning_rate=0.05",0.05,2000,100,1441,1341,patience,False,"{""cluster_id"": [], ""dow"": []}",23.43503267
+NYSE,D2,10,catboost,"depth=8,l2_leaf_reg=3,learning_rate=0.1",0.1,1000,50,881,831,patience,False,"{""cluster_id"": [], ""dow"": []}",15.018703
+NYSE,D3,,lgbm,"learning_rate=0.03,min_child_samples=100,num_leaves=31",0.03,3334,167,1976,1809,patience,False,"{""dow"": []}",17.62143487
+NYSE,D3,,lgbm,"learning_rate=0.05,min_child_samples=100,num_leaves=31",0.05,2000,100,981,881,patience,False,"{""dow"": []}",8.8932145
+NYSE,D3,,lgbm,"learning_rate=0.1,min_child_samples=100,num_leaves=31",0.1,1000,50,440,390,patience,False,"{""dow"": []}",4.050945541
+NYSE,D3,,lgbm,"learning_rate=0.03,min_child_samples=1000,num_leaves=31",0.03,3334,167,2105,1938,patience,False,"{""dow"": []}",19.72905904
+NYSE,D3,,lgbm,"learning_rate=0.05,min_child_samples=1000,num_leaves=31",0.05,2000,100,898,798,patience,False,"{""dow"": []}",8.504701125
+NYSE,D3,,lgbm,"learning_rate=0.1,min_child_samples=1000,num_leaves=31",0.1,1000,50,482,432,patience,False,"{""dow"": []}",4.573388459
+NYSE,D3,,lgbm,"learning_rate=0.03,min_child_samples=100,num_leaves=127",0.03,3334,167,604,437,patience,False,"{""dow"": []}",16.26617154
+NYSE,D3,,lgbm,"learning_rate=0.05,min_child_samples=100,num_leaves=127",0.05,2000,100,410,310,patience,False,"{""dow"": []}",11.23408779
+NYSE,D3,,lgbm,"learning_rate=0.1,min_child_samples=100,num_leaves=127",0.1,1000,50,178,128,patience,False,"{""dow"": []}",4.955140042
+NYSE,D3,,lgbm,"learning_rate=0.03,min_child_samples=1000,num_leaves=127",0.03,3334,167,588,421,patience,False,"{""dow"": []}",16.98227537
+NYSE,D3,,lgbm,"learning_rate=0.05,min_child_samples=1000,num_leaves=127",0.05,2000,100,480,380,patience,False,"{""dow"": []}",13.63648621
+NYSE,D3,,lgbm,"learning_rate=0.1,min_child_samples=1000,num_leaves=127",0.1,1000,50,186,136,patience,False,"{""dow"": []}",5.359030125
+NYSE,D3,,xgb,"learning_rate=0.03,max_depth=6,min_child_weight=10",0.03,3334,167,1180,1013,patience,False,"{""dow"": []}",10.50997117
+NYSE,D3,,xgb,"learning_rate=0.05,max_depth=6,min_child_weight=10",0.05,2000,100,579,479,patience,False,"{""dow"": []}",5.537215708
+NYSE,D3,,xgb,"learning_rate=0.1,max_depth=6,min_child_weight=10",0.1,1000,50,364,314,patience,False,"{""dow"": []}",3.479456792
+NYSE,D3,,xgb,"learning_rate=0.03,max_depth=8,min_child_weight=100",0.03,3334,167,687,520,patience,False,"{""dow"": []}",8.53686475
+NYSE,D3,,xgb,"learning_rate=0.05,max_depth=8,min_child_weight=100",0.05,2000,100,459,359,patience,False,"{""dow"": []}",5.573351542
+NYSE,D3,,xgb,"learning_rate=0.1,max_depth=8,min_child_weight=100",0.1,1000,50,169,119,patience,False,"{""dow"": []}",2.338851209
+NYSE,D3,,catboost,"depth=6,l2_leaf_reg=3,learning_rate=0.03",0.03,3334,167,3111,2944,patience,False,"{""dow"": []}",44.33150683
+NYSE,D3,,catboost,"depth=6,l2_leaf_reg=3,learning_rate=0.05",0.05,2000,100,2000,1988,max_rounds,True,"{""dow"": []}",29.30830225
+NYSE,D3,,catboost,"depth=6,l2_leaf_reg=3,learning_rate=0.1",0.1,1000,50,1000,997,max_rounds,True,"{""dow"": []}",15.62458154
+NYSE,D3,,catboost,"depth=8,l2_leaf_reg=3,learning_rate=0.03",0.03,3334,167,2268,2101,patience,False,"{""dow"": []}",38.33765304
+NYSE,D3,,catboost,"depth=8,l2_leaf_reg=3,learning_rate=0.05",0.05,2000,100,1072,972,patience,False,"{""dow"": []}",17.49335533
+NYSE,D3,,catboost,"depth=8,l2_leaf_reg=3,learning_rate=0.1",0.1,1000,50,778,728,patience,False,"{""dow"": []}",12.68210954
+NASDAQ,D1,,lgbm,"learning_rate=0.03,min_child_samples=100,num_leaves=31",0.03,3334,167,1372,1205,patience,False,"{""dow"": []}",13.013491
+NASDAQ,D1,,lgbm,"learning_rate=0.05,min_child_samples=100,num_leaves=31",0.05,2000,100,787,687,patience,False,"{""dow"": []}",7.544348583
+NASDAQ,D1,,lgbm,"learning_rate=0.1,min_child_samples=100,num_leaves=31",0.1,1000,50,414,364,patience,False,"{""dow"": []}",3.9761285
+NASDAQ,D1,,lgbm,"learning_rate=0.03,min_child_samples=1000,num_leaves=31",0.03,3334,167,1713,1546,patience,False,"{""dow"": []}",17.27798362
+NASDAQ,D1,,lgbm,"learning_rate=0.05,min_child_samples=1000,num_leaves=31",0.05,2000,100,648,548,patience,False,"{""dow"": []}",6.8131565
+NASDAQ,D1,,lgbm,"learning_rate=0.1,min_child_samples=1000,num_leaves=31",0.1,1000,50,314,264,patience,False,"{""dow"": []}",3.33457775
+NASDAQ,D1,,lgbm,"learning_rate=0.03,min_child_samples=100,num_leaves=127",0.03,3334,167,422,255,patience,False,"{""dow"": []}",11.91862029
+NASDAQ,D1,,lgbm,"learning_rate=0.05,min_child_samples=100,num_leaves=127",0.05,2000,100,269,169,patience,False,"{""dow"": []}",7.608051292
+NASDAQ,D1,,lgbm,"learning_rate=0.1,min_child_samples=100,num_leaves=127",0.1,1000,50,129,79,patience,False,"{""dow"": []}",3.714715125
+NASDAQ,D1,,lgbm,"learning_rate=0.03,min_child_samples=1000,num_leaves=127",0.03,3334,167,490,323,patience,False,"{""dow"": []}",14.80347058
+NASDAQ,D1,,lgbm,"learning_rate=0.05,min_child_samples=1000,num_leaves=127",0.05,2000,100,275,175,patience,False,"{""dow"": []}",8.362433125
+NASDAQ,D1,,lgbm,"learning_rate=0.1,min_child_samples=1000,num_leaves=127",0.1,1000,50,162,112,patience,False,"{""dow"": []}",4.92729
+NASDAQ,D1,,xgb,"learning_rate=0.03,max_depth=6,min_child_weight=10",0.03,3334,167,821,654,patience,False,"{""dow"": []}",7.385570959
+NASDAQ,D1,,xgb,"learning_rate=0.05,max_depth=6,min_child_weight=10",0.05,2000,100,585,485,patience,False,"{""dow"": []}",5.240458292
+NASDAQ,D1,,xgb,"learning_rate=0.1,max_depth=6,min_child_weight=10",0.1,1000,50,253,203,patience,False,"{""dow"": []}",2.406902625
+NASDAQ,D1,,xgb,"learning_rate=0.03,max_depth=8,min_child_weight=100",0.03,3334,167,385,218,patience,False,"{""dow"": []}",4.88107975
+NASDAQ,D1,,xgb,"learning_rate=0.05,max_depth=8,min_child_weight=100",0.05,2000,100,257,157,patience,False,"{""dow"": []}",3.244661459
+NASDAQ,D1,,xgb,"learning_rate=0.1,max_depth=8,min_child_weight=100",0.1,1000,50,118,68,patience,False,"{""dow"": []}",1.63592425
+NASDAQ,D1,,catboost,"depth=6,l2_leaf_reg=3,learning_rate=0.03",0.03,3334,167,1811,1644,patience,False,"{""dow"": []}",33.33516329
+NASDAQ,D1,,catboost,"depth=6,l2_leaf_reg=3,learning_rate=0.05",0.05,2000,100,1117,1017,patience,False,"{""dow"": []}",20.73573837
+NASDAQ,D1,,catboost,"depth=6,l2_leaf_reg=3,learning_rate=0.1",0.1,1000,50,542,492,patience,False,"{""dow"": []}",10.27771521
+NASDAQ,D1,,catboost,"depth=8,l2_leaf_reg=3,learning_rate=0.03",0.03,3334,167,1467,1300,patience,False,"{""dow"": []}",31.89353671
+NASDAQ,D1,,catboost,"depth=8,l2_leaf_reg=3,learning_rate=0.05",0.05,2000,100,954,854,patience,False,"{""dow"": []}",21.01287375
+NASDAQ,D1,,catboost,"depth=8,l2_leaf_reg=3,learning_rate=0.1",0.1,1000,50,310,260,patience,False,"{""dow"": []}",6.938076917
+NASDAQ,D2,3,lgbm,"learning_rate=0.03,min_child_samples=100,num_leaves=31",0.03,3334,167,1554,1387,patience,False,"{""cluster_id"": [], ""dow"": []}",14.74536192
+NASDAQ,D2,3,lgbm,"learning_rate=0.05,min_child_samples=100,num_leaves=31",0.05,2000,100,799,699,patience,False,"{""cluster_id"": [], ""dow"": []}",7.742080584
+NASDAQ,D2,3,lgbm,"learning_rate=0.1,min_child_samples=100,num_leaves=31",0.1,1000,50,301,251,patience,False,"{""cluster_id"": [], ""dow"": []}",3.061453583
+NASDAQ,D2,3,lgbm,"learning_rate=0.03,min_child_samples=1000,num_leaves=31",0.03,3334,167,1404,1237,patience,False,"{""cluster_id"": [], ""dow"": []}",14.45132317
+NASDAQ,D2,3,lgbm,"learning_rate=0.05,min_child_samples=1000,num_leaves=31",0.05,2000,100,858,758,patience,False,"{""cluster_id"": [], ""dow"": []}",8.75859525
+NASDAQ,D2,3,lgbm,"learning_rate=0.1,min_child_samples=1000,num_leaves=31",0.1,1000,50,349,299,patience,False,"{""cluster_id"": [], ""dow"": []}",3.689914458
+NASDAQ,D2,3,lgbm,"learning_rate=0.03,min_child_samples=100,num_leaves=127",0.03,3334,167,438,271,patience,False,"{""cluster_id"": [], ""dow"": []}",12.35301692
+NASDAQ,D2,3,lgbm,"learning_rate=0.05,min_child_samples=100,num_leaves=127",0.05,2000,100,278,178,patience,False,"{""cluster_id"": [], ""dow"": []}",7.836458542
+NASDAQ,D2,3,lgbm,"learning_rate=0.1,min_child_samples=100,num_leaves=127",0.1,1000,50,122,72,patience,False,"{""cluster_id"": [], ""dow"": []}",3.569281959
+NASDAQ,D2,3,lgbm,"learning_rate=0.03,min_child_samples=1000,num_leaves=127",0.03,3334,167,472,305,patience,False,"{""cluster_id"": [], ""dow"": []}",14.17348533
+NASDAQ,D2,3,lgbm,"learning_rate=0.05,min_child_samples=1000,num_leaves=127",0.05,2000,100,351,251,patience,False,"{""cluster_id"": [], ""dow"": []}",10.59892529
+NASDAQ,D2,3,lgbm,"learning_rate=0.1,min_child_samples=1000,num_leaves=127",0.1,1000,50,133,83,patience,False,"{""cluster_id"": [], ""dow"": []}",4.073725834
+NASDAQ,D2,3,xgb,"learning_rate=0.03,max_depth=6,min_child_weight=10",0.03,3334,167,975,808,patience,False,"{""cluster_id"": [], ""dow"": []}",8.90720575
+NASDAQ,D2,3,xgb,"learning_rate=0.05,max_depth=6,min_child_weight=10",0.05,2000,100,634,534,patience,False,"{""cluster_id"": [], ""dow"": []}",5.788556917
+NASDAQ,D2,3,xgb,"learning_rate=0.1,max_depth=6,min_child_weight=10",0.1,1000,50,216,166,patience,False,"{""cluster_id"": [], ""dow"": []}",2.203275625
+NASDAQ,D2,3,xgb,"learning_rate=0.03,max_depth=8,min_child_weight=100",0.03,3334,167,414,247,patience,False,"{""cluster_id"": [], ""dow"": []}",5.384173584
+NASDAQ,D2,3,xgb,"learning_rate=0.05,max_depth=8,min_child_weight=100",0.05,2000,100,237,137,patience,False,"{""cluster_id"": [], ""dow"": []}",3.205830417
+NASDAQ,D2,3,xgb,"learning_rate=0.1,max_depth=8,min_child_weight=100",0.1,1000,50,118,68,patience,False,"{""cluster_id"": [], ""dow"": []}",1.679673625
+NASDAQ,D2,3,catboost,"depth=6,l2_leaf_reg=3,learning_rate=0.03",0.03,3334,167,1968,1801,patience,False,"{""cluster_id"": [], ""dow"": []}",37.27226929
+NASDAQ,D2,3,catboost,"depth=6,l2_leaf_reg=3,learning_rate=0.05",0.05,2000,100,1407,1307,patience,False,"{""cluster_id"": [], ""dow"": []}",26.90294438
+NASDAQ,D2,3,catboost,"depth=6,l2_leaf_reg=3,learning_rate=0.1",0.1,1000,50,848,798,patience,False,"{""cluster_id"": [], ""dow"": []}",16.44543462
+NASDAQ,D2,3,catboost,"depth=8,l2_leaf_reg=3,learning_rate=0.03",0.03,3334,167,1792,1625,patience,False,"{""cluster_id"": [], ""dow"": []}",40.25466504
+NASDAQ,D2,3,catboost,"depth=8,l2_leaf_reg=3,learning_rate=0.05",0.05,2000,100,1118,1018,patience,False,"{""cluster_id"": [], ""dow"": []}",25.49932612
+NASDAQ,D2,3,catboost,"depth=8,l2_leaf_reg=3,learning_rate=0.1",0.1,1000,50,536,486,patience,False,"{""cluster_id"": [], ""dow"": []}",12.44058579
+NASDAQ,D2,5,lgbm,"learning_rate=0.03,min_child_samples=100,num_leaves=31",0.03,3334,167,1243,1076,patience,False,"{""cluster_id"": [], ""dow"": []}",12.00220687
+NASDAQ,D2,5,lgbm,"learning_rate=0.05,min_child_samples=100,num_leaves=31",0.05,2000,100,778,678,patience,False,"{""cluster_id"": [], ""dow"": []}",7.515123333
+NASDAQ,D2,5,lgbm,"learning_rate=0.1,min_child_samples=100,num_leaves=31",0.1,1000,50,339,289,patience,False,"{""cluster_id"": [], ""dow"": []}",3.399005791
+NASDAQ,D2,5,lgbm,"learning_rate=0.03,min_child_samples=1000,num_leaves=31",0.03,3334,167,1281,1114,patience,False,"{""cluster_id"": [], ""dow"": []}",13.25937104
+NASDAQ,D2,5,lgbm,"learning_rate=0.05,min_child_samples=1000,num_leaves=31",0.05,2000,100,690,590,patience,False,"{""cluster_id"": [], ""dow"": []}",7.209358
+NASDAQ,D2,5,lgbm,"learning_rate=0.1,min_child_samples=1000,num_leaves=31",0.1,1000,50,272,222,patience,False,"{""cluster_id"": [], ""dow"": []}",2.999032042
+NASDAQ,D2,5,lgbm,"learning_rate=0.03,min_child_samples=100,num_leaves=127",0.03,3334,167,479,312,patience,False,"{""cluster_id"": [], ""dow"": []}",13.40984717
+NASDAQ,D2,5,lgbm,"learning_rate=0.05,min_child_samples=100,num_leaves=127",0.05,2000,100,263,163,patience,False,"{""cluster_id"": [], ""dow"": []}",7.469176167
+NASDAQ,D2,5,lgbm,"learning_rate=0.1,min_child_samples=100,num_leaves=127",0.1,1000,50,122,72,patience,False,"{""cluster_id"": [], ""dow"": []}",3.538721417
+NASDAQ,D2,5,lgbm,"learning_rate=0.03,min_child_samples=1000,num_leaves=127",0.03,3334,167,469,302,patience,False,"{""cluster_id"": [], ""dow"": []}",14.01971458
+NASDAQ,D2,5,lgbm,"learning_rate=0.05,min_child_samples=1000,num_leaves=127",0.05,2000,100,303,203,patience,False,"{""cluster_id"": [], ""dow"": []}",9.1758395
+NASDAQ,D2,5,lgbm,"learning_rate=0.1,min_child_samples=1000,num_leaves=127",0.1,1000,50,164,114,patience,False,"{""cluster_id"": [], ""dow"": []}",4.937819583
+NASDAQ,D2,5,xgb,"learning_rate=0.03,max_depth=6,min_child_weight=10",0.03,3334,167,841,674,patience,False,"{""cluster_id"": [], ""dow"": []}",8.012216292
+NASDAQ,D2,5,xgb,"learning_rate=0.05,max_depth=6,min_child_weight=10",0.05,2000,100,495,395,patience,False,"{""cluster_id"": [], ""dow"": []}",4.691314584
+NASDAQ,D2,5,xgb,"learning_rate=0.1,max_depth=6,min_child_weight=10",0.1,1000,50,232,182,patience,False,"{""cluster_id"": [], ""dow"": []}",2.317837458
+NASDAQ,D2,5,xgb,"learning_rate=0.03,max_depth=8,min_child_weight=100",0.03,3334,167,435,268,patience,False,"{""cluster_id"": [], ""dow"": []}",5.635977958
+NASDAQ,D2,5,xgb,"learning_rate=0.05,max_depth=8,min_child_weight=100",0.05,2000,100,255,155,patience,False,"{""cluster_id"": [], ""dow"": []}",3.412127416
+NASDAQ,D2,5,xgb,"learning_rate=0.1,max_depth=8,min_child_weight=100",0.1,1000,50,115,65,patience,False,"{""cluster_id"": [], ""dow"": []}",1.666924041
+NASDAQ,D2,5,catboost,"depth=6,l2_leaf_reg=3,learning_rate=0.03",0.03,3334,167,1756,1589,patience,False,"{""cluster_id"": [], ""dow"": []}",32.98023042
+NASDAQ,D2,5,catboost,"depth=6,l2_leaf_reg=3,learning_rate=0.05",0.05,2000,100,963,863,patience,False,"{""cluster_id"": [], ""dow"": []}",18.237407
+NASDAQ,D2,5,catboost,"depth=6,l2_leaf_reg=3,learning_rate=0.1",0.1,1000,50,344,294,patience,False,"{""cluster_id"": [], ""dow"": []}",6.766190208
+NASDAQ,D2,5,catboost,"depth=8,l2_leaf_reg=3,learning_rate=0.03",0.03,3334,167,1429,1262,patience,False,"{""cluster_id"": [], ""dow"": []}",31.66449371
+NASDAQ,D2,5,catboost,"depth=8,l2_leaf_reg=3,learning_rate=0.05",0.05,2000,100,984,884,patience,False,"{""cluster_id"": [], ""dow"": []}",22.025335
+NASDAQ,D2,5,catboost,"depth=8,l2_leaf_reg=3,learning_rate=0.1",0.1,1000,50,529,479,patience,False,"{""cluster_id"": [], ""dow"": []}",12.38494267
+NASDAQ,D2,8,lgbm,"learning_rate=0.03,min_child_samples=100,num_leaves=31",0.03,3334,167,1389,1222,patience,False,"{""cluster_id"": [], ""dow"": []}",13.61859212
+NASDAQ,D2,8,lgbm,"learning_rate=0.05,min_child_samples=100,num_leaves=31",0.05,2000,100,788,688,patience,False,"{""cluster_id"": [], ""dow"": []}",7.752880167
+NASDAQ,D2,8,lgbm,"learning_rate=0.1,min_child_samples=100,num_leaves=31",0.1,1000,50,363,313,patience,False,"{""cluster_id"": [], ""dow"": []}",3.677853917
+NASDAQ,D2,8,lgbm,"learning_rate=0.03,min_child_samples=1000,num_leaves=31",0.03,3334,167,1345,1178,patience,False,"{""cluster_id"": [], ""dow"": []}",14.04859467
+NASDAQ,D2,8,lgbm,"learning_rate=0.05,min_child_samples=1000,num_leaves=31",0.05,2000,100,1000,900,patience,False,"{""cluster_id"": [], ""dow"": []}",10.38511538
+NASDAQ,D2,8,lgbm,"learning_rate=0.1,min_child_samples=1000,num_leaves=31",0.1,1000,50,310,260,patience,False,"{""cluster_id"": [], ""dow"": []}",3.360578958
+NASDAQ,D2,8,lgbm,"learning_rate=0.03,min_child_samples=100,num_leaves=127",0.03,3334,167,382,215,patience,False,"{""cluster_id"": [], ""dow"": []}",11.11133271
+NASDAQ,D2,8,lgbm,"learning_rate=0.05,min_child_samples=100,num_leaves=127",0.05,2000,100,235,135,patience,False,"{""cluster_id"": [], ""dow"": []}",6.862429125
+NASDAQ,D2,8,lgbm,"learning_rate=0.1,min_child_samples=100,num_leaves=127",0.1,1000,50,116,66,patience,False,"{""cluster_id"": [], ""dow"": []}",3.428337375
+NASDAQ,D2,8,lgbm,"learning_rate=0.03,min_child_samples=1000,num_leaves=127",0.03,3334,167,433,266,patience,False,"{""cluster_id"": [], ""dow"": []}",13.11268125
+NASDAQ,D2,8,lgbm,"learning_rate=0.05,min_child_samples=1000,num_leaves=127",0.05,2000,100,293,193,patience,False,"{""cluster_id"": [], ""dow"": []}",8.870298125
+NASDAQ,D2,8,lgbm,"learning_rate=0.1,min_child_samples=1000,num_leaves=127",0.1,1000,50,149,99,patience,False,"{""cluster_id"": [], ""dow"": []}",4.549801333
+NASDAQ,D2,8,xgb,"learning_rate=0.03,max_depth=6,min_child_weight=10",0.03,3334,167,539,372,patience,False,"{""cluster_id"": [], ""dow"": []}",5.624032958
+NASDAQ,D2,8,xgb,"learning_rate=0.05,max_depth=6,min_child_weight=10",0.05,2000,100,399,299,patience,False,"{""cluster_id"": [], ""dow"": []}",4.106877541
+NASDAQ,D2,8,xgb,"learning_rate=0.1,max_depth=6,min_child_weight=10",0.1,1000,50,167,117,patience,False,"{""cluster_id"": [], ""dow"": []}",1.883365084
+NASDAQ,D2,8,xgb,"learning_rate=0.03,max_depth=8,min_child_weight=100",0.03,3334,167,383,216,patience,False,"{""cluster_id"": [], ""dow"": []}",5.319999917
+NASDAQ,D2,8,xgb,"learning_rate=0.05,max_depth=8,min_child_weight=100",0.05,2000,100,233,133,patience,False,"{""cluster_id"": [], ""dow"": []}",3.294284125
+NASDAQ,D2,8,xgb,"learning_rate=0.1,max_depth=8,min_child_weight=100",0.1,1000,50,118,68,patience,False,"{""cluster_id"": [], ""dow"": []}",1.776126
+NASDAQ,D2,8,catboost,"depth=6,l2_leaf_reg=3,learning_rate=0.03",0.03,3334,167,1638,1471,patience,False,"{""cluster_id"": [], ""dow"": []}",31.23793363
+NASDAQ,D2,8,catboost,"depth=6,l2_leaf_reg=3,learning_rate=0.05",0.05,2000,100,1296,1196,patience,False,"{""cluster_id"": [], ""dow"": []}",24.83955133
+NASDAQ,D2,8,catboost,"depth=6,l2_leaf_reg=3,learning_rate=0.1",0.1,1000,50,747,697,patience,False,"{""cluster_id"": [], ""dow"": []}",14.61227467
+NASDAQ,D2,8,catboost,"depth=8,l2_leaf_reg=3,learning_rate=0.03",0.03,3334,167,1411,1244,patience,False,"{""cluster_id"": [], ""dow"": []}",31.71696579
+NASDAQ,D2,8,catboost,"depth=8,l2_leaf_reg=3,learning_rate=0.05",0.05,2000,100,851,751,patience,False,"{""cluster_id"": [], ""dow"": []}",19.34264008
+NASDAQ,D2,8,catboost,"depth=8,l2_leaf_reg=3,learning_rate=0.1",0.1,1000,50,509,459,patience,False,"{""cluster_id"": [], ""dow"": []}",11.81904625
+NASDAQ,D2,10,lgbm,"learning_rate=0.03,min_child_samples=100,num_leaves=31",0.03,3334,167,1219,1052,patience,False,"{""cluster_id"": [], ""dow"": []}",12.09154821
+NASDAQ,D2,10,lgbm,"learning_rate=0.05,min_child_samples=100,num_leaves=31",0.05,2000,100,843,743,patience,False,"{""cluster_id"": [], ""dow"": []}",8.229916375
+NASDAQ,D2,10,lgbm,"learning_rate=0.1,min_child_samples=100,num_leaves=31",0.1,1000,50,272,222,patience,False,"{""cluster_id"": [], ""dow"": []}",2.859203542
+NASDAQ,D2,10,lgbm,"learning_rate=0.03,min_child_samples=1000,num_leaves=31",0.03,3334,167,1266,1099,patience,False,"{""cluster_id"": [], ""dow"": []}",13.40502771
+NASDAQ,D2,10,lgbm,"learning_rate=0.05,min_child_samples=1000,num_leaves=31",0.05,2000,100,815,715,patience,False,"{""cluster_id"": [], ""dow"": []}",8.560471583
+NASDAQ,D2,10,lgbm,"learning_rate=0.1,min_child_samples=1000,num_leaves=31",0.1,1000,50,314,264,patience,False,"{""cluster_id"": [], ""dow"": []}",3.430948
+NASDAQ,D2,10,lgbm,"learning_rate=0.03,min_child_samples=100,num_leaves=127",0.03,3334,167,407,240,patience,False,"{""cluster_id"": [], ""dow"": []}",11.66933625
+NASDAQ,D2,10,lgbm,"learning_rate=0.05,min_child_samples=100,num_leaves=127",0.05,2000,100,273,173,patience,False,"{""cluster_id"": [], ""dow"": []}",7.780920208
+NASDAQ,D2,10,lgbm,"learning_rate=0.1,min_child_samples=100,num_leaves=127",0.1,1000,50,116,66,patience,False,"{""cluster_id"": [], ""dow"": []}",3.416356209
+NASDAQ,D2,10,lgbm,"learning_rate=0.03,min_child_samples=1000,num_leaves=127",0.03,3334,167,503,336,patience,False,"{""cluster_id"": [], ""dow"": []}",15.09111167
+NASDAQ,D2,10,lgbm,"learning_rate=0.05,min_child_samples=1000,num_leaves=127",0.05,2000,100,241,141,patience,False,"{""cluster_id"": [], ""dow"": []}",7.340276167
+NASDAQ,D2,10,lgbm,"learning_rate=0.1,min_child_samples=1000,num_leaves=127",0.1,1000,50,120,70,patience,False,"{""cluster_id"": [], ""dow"": []}",3.705065208
+NASDAQ,D2,10,xgb,"learning_rate=0.03,max_depth=6,min_child_weight=10",0.03,3334,167,628,461,patience,False,"{""cluster_id"": [], ""dow"": []}",6.423798
+NASDAQ,D2,10,xgb,"learning_rate=0.05,max_depth=6,min_child_weight=10",0.05,2000,100,406,306,patience,False,"{""cluster_id"": [], ""dow"": []}",4.175715166
+NASDAQ,D2,10,xgb,"learning_rate=0.1,max_depth=6,min_child_weight=10",0.1,1000,50,176,126,patience,False,"{""cluster_id"": [], ""dow"": []}",1.9648155
+NASDAQ,D2,10,xgb,"learning_rate=0.03,max_depth=8,min_child_weight=100",0.03,3334,167,390,223,patience,False,"{""cluster_id"": [], ""dow"": []}",5.397655208
+NASDAQ,D2,10,xgb,"learning_rate=0.05,max_depth=8,min_child_weight=100",0.05,2000,100,247,147,patience,False,"{""cluster_id"": [], ""dow"": []}",3.464125333
+NASDAQ,D2,10,xgb,"learning_rate=0.1,max_depth=8,min_child_weight=100",0.1,1000,50,131,81,patience,False,"{""cluster_id"": [], ""dow"": []}",1.911235167
+NASDAQ,D2,10,catboost,"depth=6,l2_leaf_reg=3,learning_rate=0.03",0.03,3334,167,2422,2255,patience,False,"{""cluster_id"": [], ""dow"": []}",45.84794996
+NASDAQ,D2,10,catboost,"depth=6,l2_leaf_reg=3,learning_rate=0.05",0.05,2000,100,1733,1633,patience,False,"{""cluster_id"": [], ""dow"": []}",33.14364062
+NASDAQ,D2,10,catboost,"depth=6,l2_leaf_reg=3,learning_rate=0.1",0.1,1000,50,712,662,patience,False,"{""cluster_id"": [], ""dow"": []}",13.86829562
+NASDAQ,D2,10,catboost,"depth=8,l2_leaf_reg=3,learning_rate=0.03",0.03,3334,167,1412,1245,patience,False,"{""cluster_id"": [], ""dow"": []}",31.67446779
+NASDAQ,D2,10,catboost,"depth=8,l2_leaf_reg=3,learning_rate=0.05",0.05,2000,100,752,652,patience,False,"{""cluster_id"": [], ""dow"": []}",16.99399733
+NASDAQ,D2,10,catboost,"depth=8,l2_leaf_reg=3,learning_rate=0.1",0.1,1000,50,562,512,patience,False,"{""cluster_id"": [], ""dow"": []}",12.96347525
+NASDAQ,D3,,lgbm,"learning_rate=0.03,min_child_samples=100,num_leaves=31",0.03,3334,167,1356,1189,patience,False,"{""dow"": []}",13.49547413
+NASDAQ,D3,,lgbm,"learning_rate=0.05,min_child_samples=100,num_leaves=31",0.05,2000,100,885,785,patience,False,"{""dow"": []}",8.777153917
+NASDAQ,D3,,lgbm,"learning_rate=0.1,min_child_samples=100,num_leaves=31",0.1,1000,50,388,338,patience,False,"{""dow"": []}",4.001376042
+NASDAQ,D3,,lgbm,"learning_rate=0.03,min_child_samples=1000,num_leaves=31",0.03,3334,167,1245,1078,patience,False,"{""dow"": []}",13.26551387
+NASDAQ,D3,,lgbm,"learning_rate=0.05,min_child_samples=1000,num_leaves=31",0.05,2000,100,891,791,patience,False,"{""dow"": []}",9.442595083
+NASDAQ,D3,,lgbm,"learning_rate=0.1,min_child_samples=1000,num_leaves=31",0.1,1000,50,252,202,patience,False,"{""dow"": []}",2.872565209
+NASDAQ,D3,,lgbm,"learning_rate=0.03,min_child_samples=100,num_leaves=127",0.03,3334,167,412,245,patience,False,"{""dow"": []}",11.95022367
+NASDAQ,D3,,lgbm,"learning_rate=0.05,min_child_samples=100,num_leaves=127",0.05,2000,100,242,142,patience,False,"{""dow"": []}",7.067436375
+NASDAQ,D3,,lgbm,"learning_rate=0.1,min_child_samples=100,num_leaves=127",0.1,1000,50,114,64,patience,False,"{""dow"": []}",3.406168833
+NASDAQ,D3,,lgbm,"learning_rate=0.03,min_child_samples=1000,num_leaves=127",0.03,3334,167,415,248,patience,False,"{""dow"": []}",12.62060367
+NASDAQ,D3,,lgbm,"learning_rate=0.05,min_child_samples=1000,num_leaves=127",0.05,2000,100,339,239,patience,False,"{""dow"": []}",10.16941729
+NASDAQ,D3,,lgbm,"learning_rate=0.1,min_child_samples=1000,num_leaves=127",0.1,1000,50,128,78,patience,False,"{""dow"": []}",3.9768255
+NASDAQ,D3,,xgb,"learning_rate=0.03,max_depth=6,min_child_weight=10",0.03,3334,167,645,478,patience,False,"{""dow"": []}",8.412752792
+NASDAQ,D3,,xgb,"learning_rate=0.05,max_depth=6,min_child_weight=10",0.05,2000,100,378,278,patience,False,"{""dow"": []}",5.076452167
+NASDAQ,D3,,xgb,"learning_rate=0.1,max_depth=6,min_child_weight=10",0.1,1000,50,185,135,patience,False,"{""dow"": []}",2.626536958
+NASDAQ,D3,,xgb,"learning_rate=0.03,max_depth=8,min_child_weight=100",0.03,3334,167,372,205,patience,False,"{""dow"": []}",6.938474667
+NASDAQ,D3,,xgb,"learning_rate=0.05,max_depth=8,min_child_weight=100",0.05,2000,100,241,141,patience,False,"{""dow"": []}",4.458714
+NASDAQ,D3,,xgb,"learning_rate=0.1,max_depth=8,min_child_weight=100",0.1,1000,50,122,72,patience,False,"{""dow"": []}",2.44288875
+NASDAQ,D3,,catboost,"depth=6,l2_leaf_reg=3,learning_rate=0.03",0.03,3334,167,2010,1843,patience,False,"{""dow"": []}",39.80787458
+NASDAQ,D3,,catboost,"depth=6,l2_leaf_reg=3,learning_rate=0.05",0.05,2000,100,1425,1325,patience,False,"{""dow"": []}",28.34465229
+NASDAQ,D3,,catboost,"depth=6,l2_leaf_reg=3,learning_rate=0.1",0.1,1000,50,525,475,patience,False,"{""dow"": []}",10.65939933
+NASDAQ,D3,,catboost,"depth=8,l2_leaf_reg=3,learning_rate=0.03",0.03,3334,167,1636,1469,patience,False,"{""dow"": []}",38.39964821
+NASDAQ,D3,,catboost,"depth=8,l2_leaf_reg=3,learning_rate=0.05",0.05,2000,100,696,596,patience,False,"{""dow"": []}",16.54369404
+NASDAQ,D3,,catboost,"depth=8,l2_leaf_reg=3,learning_rate=0.1",0.1,1000,50,407,357,patience,False,"{""dow"": []}",9.893182042

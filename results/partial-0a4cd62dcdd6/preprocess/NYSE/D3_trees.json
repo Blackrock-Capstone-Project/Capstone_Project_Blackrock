@@ -1,0 +1,75 @@
+{
+  "experiment": "D3",
+  "K": null,
+  "fit_window": [
+    "2022-04-01",
+    "2025-01-01"
+  ],
+  "columns": [
+    "a_last",
+    "a_last_age",
+    "a_ma5",
+    "a_ma22",
+    "d_last",
+    "d_last_age",
+    "d_ma22",
+    "logmcap_lag1",
+    "dow",
+    "month_end",
+    "quarter_end",
+    "opex",
+    "pf_lshare",
+    "pf_dev_std"
+  ],
+  "column_hash": "9c159cdee1aff7fa45671edd7a8ff25e8d105c728f0123b2590e24c952bee6f6",
+  "design": {
+    "columns": [
+      "a_last",
+      "a_last_age",
+      "a_ma5",
+      "a_ma22",
+      "d_last",
+      "d_last_age",
+      "d_ma22",
+      "logmcap_lag1",
+      "dow",
+      "month_end",
+      "quarter_end",
+      "opex",
+      "pf_lshare",
+      "pf_dev_std"
+    ],
+    "numeric": [
+      "a_last",
+      "a_last_age",
+      "a_ma5",
+      "a_ma22",
+      "d_last",
+      "d_last_age",
+      "d_ma22",
+      "logmcap_lag1",
+      "pf_lshare",
+      "pf_dev_std"
+    ],
+    "boolean": [
+      "month_end",
+      "quarter_end",
+      "opex"
+    ],
+    "categorical": {
+      "dow": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4"
+      ]
+    },
+    "nan_passed": [
+      "pf_lshare",
+      "pf_dev_std"
+    ],
+    "scaling": "none",
+    "imputation": "none (NaN passed to the tree)"
+  }
+}
