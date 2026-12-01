@@ -12,6 +12,7 @@ from .data import evaluation_sample
 from .experiment import column_hash, expand
 from .models import TREES, coefficients, fit_linear, fit_tree
 from .preprocess import design_for, tree_design_for
+from .seasonal import add_annual
 
 
 class MarketContext:
@@ -24,7 +25,7 @@ class MarketContext:
         if self.cols[0] != ccfg['label_order']:
             raise ValueError('the first clustering profile must be the label_order column')
         self.provenance = provenance
-        self.rows = evaluation_sample(daily[daily.market == market], cfg)
+        self.rows = add_annual(evaluation_sample(daily[daily.market == market], cfg))   # yr_sin/yr_cos from date only
         self.fit_rows = (self.rows.date >= fit_start).to_numpy() & (self.rows.date < fit_end).to_numpy()
         self.profiles = profiles
         self.fit_sample = clu.fit_sample(profiles, daily, market, fit_start, fit_end, self.cols)

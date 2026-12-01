@@ -22,7 +22,10 @@ def _securities(n):
     return out
 
 
-def build(root, n=25, seed=0, perturb_from=None):
+CHECKPOINTS = ['10:00', '12:00', '14:00', '15:00', '15:30', '15:50']
+
+
+def build(root, n=25, seed=0, perturb_from=None, intraday=False, perturb_after_checkpoint=None):
     """Write a synthetic feature version under root/features/current; returns that path.
 
     perturb_from: ISO date; all daily rows and profiles from that date/month on get different random values,
@@ -90,6 +93,8 @@ def build(root, n=25, seed=0, perturb_from=None):
         for c in ['pf_lshare', 'pf_dev_std', 'pf_dev_ac1']:
             profiles.loc[late, c] = np.abs(prng.normal(1, 2, late.sum()))
     vdir = Path(root) / 'features' / '.versions' / 'synthetic'
+    if intraday:
+        _write_intraday(vdir, daily, seed, perturb_from, perturb_after_checkpoint)
     for (m, yr), g in daily.groupby([daily.market, daily.date.str[:4]]):
         p = vdir / 'daily' / m / f'{yr}.parquet'
         p.parent.mkdir(parents=True, exist_ok=True)
@@ -103,3 +108,34 @@ def build(root, n=25, seed=0, perturb_from=None):
     cur = Path(root) / 'features' / 'current'
     cur.symlink_to(Path('.versions') / 'synthetic', target_is_directory=True)
     return cur
+
+
+def _write_intraday(vdir, daily, seed, perturb_from=None, perturb_after_checkpoint=None):
+    """One row per (security, date, checkpoint): q_b carries part of the day's surprise y - a_ma22, more at later
+    checkpoints. perturb_after_checkpoint: rows of later checkpoints get unrelated values (availability tests)."""
+    rng = np.random.default_rng(seed + 7)
+    prng = np.random.default_rng(seed + 77)
+    parts = []
+    surprise = (daily.y - daily.a_ma22 - 0.5).to_numpy()
+    for i, b in enumerate(CHECKPOINTS):
+        w = (i + 1) / len(CHECKPOINTS)
+        q = w * surprise + rng.normal(0, 0.3 * (1 - w) + 0.05, len(daily))
+        mu = daily.a_ma22.to_numpy() + np.log(w)
+        f = pd.DataFrame(dict(security_id=daily.security_id, date=daily.date, checkpoint=b, market=daily.market,
+                              mu_b=mu, q_b=q))
+        f['C_b'] = np.expm1(f.mu_b + f.q_b)
+        miss = rng.random(len(f)) < 0.01
+        f.loc[miss, ['q_b', 'C_b']] = np.nan
+        if perturb_from:
+            late = (f.date >= perturb_from).to_numpy()
+            f.loc[late, 'q_b'] = prng.normal(3, 2, late.sum())
+        if perturb_after_checkpoint and b > perturb_after_checkpoint:
+            f['q_b'] = prng.normal(-2, 4, len(f))
+            f['C_b'] = np.expm1(f.mu_b + f.q_b.clip(-5, 5))
+        parts.append(f)
+    intr = pd.concat(parts, ignore_index=True)
+    for (m, yr), g in intr.groupby([intr.market, intr.date.str[:4]]):
+        p = vdir / 'intraday' / m / f'{yr}.parquet'
+        p.parent.mkdir(parents=True, exist_ok=True)
+        g.sort_values(['security_id', 'date', 'checkpoint'])[['security_id', 'date', 'checkpoint', 'market', 'C_b',
+                                                              'mu_b', 'q_b']].to_parquet(p, index=False)

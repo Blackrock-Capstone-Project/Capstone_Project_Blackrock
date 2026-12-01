@@ -1,4 +1,4 @@
-"""python -m auction_models {estimate,run-partial,repeat-check,view,revise,publish,seasonality}"""
+"""python -m auction_models {estimate,run-partial,repeat-check,view,revise,publish,seasonality,run-full,view-full,evaluate-test,publish-full}"""
 import argparse
 
 from .partial import publish, revise, run_partial, view
@@ -31,6 +31,17 @@ def main(argv=None):
     s.add_argument('config')
     s.add_argument('--data-dir', default=None)
     s.add_argument('--publish', action='store_true', help='copy the summary tables to results/seasonality-train-<fp>/')
+    f = sub.add_parser('run-full', help='anchors, walk-forward yD_hat, final refit and g_b (date < test_start only)')
+    f.add_argument('--daily', default='experiments/daily_v2.toml')
+    f.add_argument('--intraday', default='experiments/intraday_v2.toml')
+    f.add_argument('--data-dir', default=None)
+    vf = sub.add_parser('view-full', help='record the first viewing of a full run and print its validation report')
+    vf.add_argument('run_dir')
+    et = sub.add_parser('evaluate-test', help='score the frozen models on the test period (once per run)')
+    et.add_argument('run_dir')
+    et.add_argument('--data-dir', default=None)
+    pf = sub.add_parser('publish-full', help='copy summary files of a full run to results/full-<run_id>/')
+    pf.add_argument('run_dir')
     a = ap.parse_args(argv)
     if a.cmd == 'estimate':
         from .calibrate import estimate
@@ -41,6 +52,18 @@ def main(argv=None):
     elif a.cmd == 'repeat-check':
         from .calibrate import repeat_check
         repeat_check(a.config, a.data_dir)
+    elif a.cmd == 'run-full':
+        from .full import run_full
+        run_full(a.daily, a.intraday, a.data_dir)
+    elif a.cmd == 'view-full':
+        from .full import view_full
+        view_full(a.run_dir)
+    elif a.cmd == 'evaluate-test':
+        from .full import evaluate_test
+        evaluate_test(a.run_dir, a.data_dir)
+    elif a.cmd == 'publish-full':
+        from .full import publish_full
+        publish_full(a.run_dir)
     elif a.cmd == 'seasonality':
         from .seasonal import diagnose, publish_diagnostics
         out = diagnose(a.config, a.data_dir)

@@ -89,3 +89,32 @@ def sample_hash(df):
     keys = df[KEYS].sort_values(KEYS, kind='mergesort')
     text = '\n'.join((keys.security_id + '|' + keys.date).tolist())
     return hashlib.sha256(text.encode()).hexdigest()
+
+
+INTRADAY_COLS = ['security_id', 'date', 'checkpoint', 'market', 'C_b', 'mu_b', 'q_b']
+
+
+def load_intraday(fdir, market, checkpoint, start, end):
+    """Intraday rows of one market and one checkpoint with start <= date < end (same read rule as `load_daily`:
+    partitions starting on/after `end` are not opened, the others are row-filtered by pyarrow before pandas).
+
+    Only the row's own checkpoint is read, so a g_b input never sees volume after its checkpoint (C_b, q_b of later
+    checkpoints are other rows of the table)."""
+    frames, log = [], []
+    for path in sorted((Path(fdir) / 'intraday' / market).glob('*.parquet')):
+        rel = str(path.relative_to(fdir))
+        if f'{path.stem}-01-01' >= end or f'{path.stem}-12-31' < start:
+            log.append(dict(file=rel, opened=False, rows_kept=0, method='not opened (outside [start, end))'))
+            continue
+        table = pq.read_table(path, columns=INTRADAY_COLS, filters=[('date', '>=', start), ('date', '<', end),
+                                                                    ('checkpoint', '==', checkpoint)])
+        frames.append(table.to_pandas())
+        log.append(dict(file=rel, opened=True, rows_kept=table.num_rows,
+                        method=f'pyarrow filter {start} <= date < {end}, checkpoint == {checkpoint}'))
+    df = pd.concat(frames, ignore_index=True) if frames else pd.DataFrame(columns=INTRADAY_COLS)
+    df = df.sort_values(KEYS, kind='mergesort').reset_index(drop=True)
+    if len(df) and (df.date.max() >= end or df.date.min() < start or (df.checkpoint != checkpoint).any()):
+        raise AssertionError('intraday rows outside the requested window or checkpoint were loaded')
+    if df.duplicated(KEYS).any():
+        raise AssertionError('duplicate (security_id, date) intraday rows for one checkpoint')
+    return df, log
