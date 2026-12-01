@@ -851,10 +851,15 @@ def latest_revision(run_dir):
     return revs[-1] if revs else None
 
 
-def publish(run_dir, results_root=None, log=print):
+NO_VIEWING = '未记录（研究者决定不运行 `view`；首次查看时间不作为发布条件）'
+
+
+def publish(run_dir, results_root=None, log=print, require_viewing=True):
     run_dir = Path(run_dir)
-    if not (run_dir / 'viewing.json').exists():
-        raise ValueError('run `view` first so the first viewing time is recorded before publishing')
+    viewed = (run_dir / 'viewing.json').exists()
+    if require_viewing and not viewed:
+        raise ValueError('run `view` first so the first viewing time is recorded before publishing '
+                         '(or pass --no-viewing-record to publish without it, disclosed in README)')
     run = read_json(run_dir / 'run.json')
     if run.get('run_kind') != 'partial':
         raise ValueError('not a partial run')
@@ -869,7 +874,7 @@ def publish(run_dir, results_root=None, log=print):
         if name == 'README.md':
             continue
         src = top / name if (top / name).exists() else run_dir / name
-        if name in OPTIONAL and not src.exists():
+        if (name in OPTIONAL or name == 'viewing.json') and not src.exists():
             continue
         shutil.copy2(src, dest / name)
         files.append(name)
@@ -882,8 +887,16 @@ def publish(run_dir, results_root=None, log=print):
                 files.append(str(rel))
     if any(f.endswith(('.parquet', '.feather')) for f in files):
         raise AssertionError('row-level products must not be published')
+    if not viewed:                                  # published copies only; run outputs stay unchanged
+        for name in ('report.md', 'LIMITATIONS.md'):
+            if (dest / name).exists():
+                t = (dest / name).read_text()
+                t = t.replace('首次查看本次验证指标的时间见 `viewing.json`。', f'首次查看本次验证指标的时间：{NO_VIEWING}。')
+                t = t.replace('首次查看验证指标的实际时间记录在 viewing.json。', f'首次查看验证指标的实际时间：{NO_VIEWING}。')
+                (dest / name).write_text(t)
     rinfo = read_json(rev / 'revision.json') if rev else None
-    (dest / 'README.md').write_text(readme_md(run, read_json(run_dir / 'viewing.json'), files, rinfo))
+    viewing = read_json(run_dir / 'viewing.json') if viewed else dict(first_viewed_at=NO_VIEWING)
+    (dest / 'README.md').write_text(readme_md(run, viewing, files, rinfo))
     log(f'published {len(files) + 1} files to {dest}')
     return dest
 

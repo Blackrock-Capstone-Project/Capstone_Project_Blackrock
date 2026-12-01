@@ -194,6 +194,10 @@ class Synthetic(unittest.TestCase):
             run_partial(EXP / 'daily_v1_prelim.toml', self.base, out_a, allow_dirty=True, git=GIT, log=quiet)
         with self.assertRaises(ValueError):
             publish(ra, Path(self.tmp) / 'results', log=quiet)          # view first
+        nv = publish(ra, Path(self.tmp) / 'results_nv', log=quiet, require_viewing=False)
+        self.assertFalse((nv / 'viewing.json').exists() or (ra / 'viewing.json').exists())
+        self.assertIn('未记录', (nv / 'README.md').read_text())
+        self.assertNotIn('viewing.json', (nv / 'LIMITATIONS.md').read_text())
         v1 = view(ra, log=quiet)
         v2 = view(ra, log=quiet)
         self.assertEqual(v1['first_viewed_at'], v2['first_viewed_at'])

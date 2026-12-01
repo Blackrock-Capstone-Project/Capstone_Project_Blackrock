@@ -25,6 +25,8 @@ def main(argv=None):
     rv.add_argument('--name', default='rev1')
     p = sub.add_parser('publish', help='copy summary files (no row-level products) to results/partial-<run_id>/')
     p.add_argument('run_dir')
+    p.add_argument('--no-viewing-record', action='store_true',
+                   help='publish without viewing.json; README states that the first viewing time was not recorded')
     a = ap.parse_args(argv)
     if a.cmd == 'estimate':
         from .calibrate import estimate
@@ -40,7 +42,7 @@ def main(argv=None):
     elif a.cmd == 'revise':
         revise(a.run_dir, a.name)
     else:
-        publish(a.run_dir)
+        publish(a.run_dir, require_viewing=not a.no_viewing_record)
 
 
 if __name__ == '__main__':
