@@ -107,6 +107,21 @@ class ScheduleRules(unittest.TestCase):
         annual = ['2023-07-01', '2024-07-01']
         self.assertEqual(anchor_for('2024-04-01', annual), '2023-07-01')
 
+    def test_d1y_selected_only_when_alone_within_tolerance(self):
+        from auction_models.selection import select
+        cfg = load_config(EXP / 'daily_v2.toml')
+        def scores(r):
+            rows = [dict(experiment=e, model='xgb', K=np.nan, hp_id='a', grid_index=0, rmse=v)
+                    for e, v in r.items() if e != 'D2']
+            rows += [dict(experiment='D2', model='xgb', K=float(k), hp_id='a', grid_index=0, rmse=r['D2'])
+                     for k in [3, 5, 8, 10]]
+            return pd.DataFrame(rows)
+        s = select(scores(dict(D1=0.500, D3=0.4990, D2=0.4995, D1Y=0.490)), cfg)
+        self.assertEqual(s['experiment']['E_star'], 'D1Y')
+        self.assertIn('年度', s['experiment']['retention'])
+        s = select(scores(dict(D1=0.4920, D3=0.4990, D2=0.4995, D1Y=0.490)), cfg)   # D1 within 0.5% of D1Y
+        self.assertEqual(s['experiment']['E_star'], 'D1')
+
     def test_in_sample_yd_hat_rejected(self):
         f = pd.DataFrame(dict(date=['2024-03-29', '2024-04-01'], train_cutoff=['2024-04-01', '2024-04-01']))
         with self.assertRaises(ValueError):

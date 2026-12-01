@@ -42,7 +42,10 @@ DISCLOSURE = (
     'results; it is NOT the output of the pre-registered "lowest validation RMSE per market" rule (which picked '
     'CatBoost for NYSE in 0a4cd62dcdd6, with all three libraries within tolerance). CatBoost and LightGBM daily '
     'candidates were not trained in this run. D1Y (annual cycle) is a new experiment proposed after viewing partial '
-    'results, not a pre-registered hypothesis; it is last in the experiment order.')
+    'results, not a pre-registered hypothesis; it is last in the experiment order. Run history: a first attempt '
+    '(commit e1d1308) stopped at anchor 2024-01-01 because the selection code had no retention label for D1Y; the '
+    'error message revealed that E* = D1Y for NYSE at that anchor before the run finished. The label was added '
+    '(no rule changed) and the run restarted from scratch.')
 EXCLUDED = ('Verified index-rebalance closes (S&P quarterly, Nasdaq-100 annual, Russell reconstitution, MSCI review) and '
             'XNYS half days are masked upstream and absent from every sample; no statement here, seasonal or '
             'otherwise, extends to those sessions.')

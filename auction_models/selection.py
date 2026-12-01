@@ -27,7 +27,8 @@ def first_in_order(r_by_e, order, tau):
     return cand[0], cand, lim
 
 
-RETENTION = {'D1': '不采用画像与聚类', 'D3': '保留连续画像、不采用聚类', 'D2': '采用聚类'}
+RETENTION = {'D1': '不采用画像与聚类', 'D3': '保留连续画像、不采用聚类', 'D2': '采用聚类',
+             'D1Y': '采用年度周期特征、不采用画像与聚类'}   # D1Y: design M11.2
 
 
 def select(scores, cfg):
