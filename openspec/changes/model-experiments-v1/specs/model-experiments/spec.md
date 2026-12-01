@@ -165,3 +165,40 @@ g_b SHALL 在 2023Q3–2024Q4 的 walk-forward 残差上拟合，在 2025Q1–Q2
 #### Scenario: Repeat on real data
 - **WHEN** 在真实数据 T→V 上对每个树模型库各取一个配置重复拟合两次
 - **THEN** 两次的预测哈希相同，导出的树结构（JSON）哈希相同
+
+### Requirement: Unified XGBoost daily family (2026-12-01, design M11)
+完整运行的日频阶段 SHALL 只训练并选择 XGBoost；NYSE 与 Nasdaq SHALL 分别拟合与选择，参数不共享。每个锚点（含官方选择）SHALL 在 XGBoost 内执行与 M7 相同的超参数、K、实验规则。CatBoost 与 LightGBM 日频候选本轮 MUST NOT 训练，其代码接口 SHALL 保留。基准（naive_last、MA22、HAR）与线性对照（D1 × OLS/Ridge/Lasso）SHALL 被报告且 MUST NOT 参与选择。报告 SHALL 披露该方向是在查看部分验证结果后由研究者确定的，MUST NOT 将其表述为“各市场取最低 RMSE”规则的结果；此前部分实验的结果与发布 SHALL 保持不变。
+
+#### Scenario: No CatBoost training
+- **WHEN** 执行完整运行
+- **THEN** `timing.json` 中 CatBoost 与 LightGBM 日频拟合次数为 0，所有 `selection/<anchor>.json` 的模型族只有 xgb
+
+#### Scenario: Linear controls are not selectable
+- **WHEN** 线性对照的验证 RMSE 低于全部 XGBoost 候选
+- **THEN** C_final 仍为 XGBoost 配置，线性结果只出现在对照表中
+
+### Requirement: Annual-cycle extension D1Y
+实验 D1Y SHALL 为 core 加 `yr_sin = sin(2π·frac)`、`yr_cos = cos(2π·frac)`，`frac = (day_of_year − 1)/days_in_year`（闰年 366），只由日期计算。D1 SHALL 保留为对照；D1 与 D1Y SHALL 在相同窗口与相同样本（样本哈希相同）上比较。实验顺序 SHALL 为 D1 → D3 → D2 → D1Y。报告 SHALL 注明 D1Y 是查看部分验证结果后提出的新实验，并注明评估样本不含已屏蔽的指数再平衡日与半日市，季节性结论不得推广到这些日期。测试集结果 MUST NOT 用于选择或修改年度特征。
+
+#### Scenario: Year boundary
+- **WHEN** 计算 2024-12-31 与 2025-01-02 的年度位置
+- **THEN** 2024-12-31 的 frac = 365/366，2025-01-02 的 frac = 1/365，两者在单位圆上的距离与相邻日相当
+
+#### Scenario: Same sample
+- **WHEN** 比较 D1 与 D1Y
+- **THEN** 两者样本哈希相同
+
+### Requirement: Frozen models and single test evaluation
+完整运行 SHALL 在不读取任何 `date ≥ test_start` 行的前提下完成锚点选择、walk-forward、日频最终重拟合与 g_b 选择和重拟合，保存全部模型与 artifact 并在 `freeze.json` 记录哈希。测试评估 SHALL 由单独命令执行一次：校验冻结哈希，读取测试期，用保存的模型预测；再次执行 MUST 被拒绝。测试报告 SHALL 按市场 × 检查点给出 B0、B1、I0-线性、I0-LGBM 与所选 g_b 的表现及相对 B0、B1 的增益，并按市场、月份、季度、市值、活跃度与极端成交量分组给出样本数、误差与高估/低估方向；分组结果 MUST NOT 用于调参。
+
+#### Scenario: Run never reads the test period
+- **WHEN** 扰动 `date ≥ test_start` 的全部日频、画像与盘中数据
+- **THEN** `run-full` 的全部选择、`yD_hat`、保存模型与 `freeze.json` 不变
+
+#### Scenario: Second test evaluation
+- **WHEN** 对同一运行目录第二次执行 `evaluate-test`
+- **THEN** 命令拒绝执行
+
+#### Scenario: Intraday information cut at the checkpoint
+- **WHEN** 扰动某日晚于检查点 b 的盘中数据（其他检查点的 `C_b`、`q_b`）
+- **THEN** 该日检查点 b 的 g_b 预测不变

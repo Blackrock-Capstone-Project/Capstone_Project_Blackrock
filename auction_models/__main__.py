@@ -1,4 +1,4 @@
-"""python -m auction_models {estimate,run-partial,repeat-check,view,revise,publish}"""
+"""python -m auction_models {estimate,run-partial,repeat-check,view,revise,publish,seasonality}"""
 import argparse
 
 from .partial import publish, revise, run_partial, view
@@ -27,6 +27,10 @@ def main(argv=None):
     p.add_argument('run_dir')
     p.add_argument('--no-viewing-record', action='store_true',
                    help='publish without viewing.json; README states that the first viewing time was not recorded')
+    s = sub.add_parser('seasonality', help='training-period seasonality diagnostics (date < valid_start only)')
+    s.add_argument('config')
+    s.add_argument('--data-dir', default=None)
+    s.add_argument('--publish', action='store_true', help='copy the summary tables to results/seasonality-train-<fp>/')
     a = ap.parse_args(argv)
     if a.cmd == 'estimate':
         from .calibrate import estimate
@@ -37,6 +41,11 @@ def main(argv=None):
     elif a.cmd == 'repeat-check':
         from .calibrate import repeat_check
         repeat_check(a.config, a.data_dir)
+    elif a.cmd == 'seasonality':
+        from .seasonal import diagnose, publish_diagnostics
+        out = diagnose(a.config, a.data_dir)
+        if a.publish:
+            publish_diagnostics(out)
     elif a.cmd == 'view':
         view(a.run_dir)
     elif a.cmd == 'revise':

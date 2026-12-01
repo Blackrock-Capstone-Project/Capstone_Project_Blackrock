@@ -1,0 +1,101 @@
+# Daily model f, version 2 (design M11). Registered 2026-12-01, AFTER the partial validation results of
+# ce8a17618d07 (linear) and 0a4cd62dcdd6 (trees) had been viewed. Two researcher decisions, disclosed in every report:
+#   1. the daily family is XGBoost in both markets (fitted and selected separately per market); CatBoost and LightGBM
+#      daily candidates are not trained in this round (code support is kept). This is NOT the output of the
+#      pre-registered "lowest validation RMSE per market" rule, which picked CatBoost for NYSE in 0a4cd62dcdd6.
+#   2. a new annual-cycle experiment D1Y = core + yr_sin, yr_cos, appended LAST to the experiment order.
+# Everything else is copied unchanged from daily_v1.toml (which stays as is). Do not change after any result of the
+# full run without a new OpenSpec change.
+stage = "daily"
+markets = ["NYSE", "NASDAQ"]          # fitted and selected separately; no shared parameters
+target = "y"                          # log1p(listing-venue closing-cross shares)
+seed = 20261122
+feature_version = "features-v2"
+
+[sample]
+inclusion = "research_included_pit"
+core_required = ["a_last", "a_ma5", "a_ma22", "d_last", "d_ma22", "logmcap_lag1"]
+
+[split]
+train_start = "2022-04-01"
+valid_start = "2025-01-01"
+test_start  = "2025-07-01"            # test = test_start .. data end; read only by evaluate-test, once
+
+[feature_sets]
+core = ["a_last", "a_last_age", "a_ma5", "a_ma22", "d_last", "d_last_age", "d_ma22", "logmcap_lag1",
+        "dow", "month_end", "quarter_end", "opex"]
+cluster = ["cluster_id"]
+profiles = ["pf_lshare", "pf_dev_std"]
+annual = ["yr_sin", "yr_cos"]         # derived from date: frac = (day_of_year - 1) / days_in_year (365|366)
+
+[baselines]
+naive_last = "a_last"
+ma22 = "a_ma22"
+har = ["a_last", "a_ma5", "a_ma22", "dow", "month_end", "quarter_end", "opex"]
+
+[[experiment]]
+id = "D1"
+sets = ["core"]
+[[experiment]]
+id = "D2"
+sets = ["core", "cluster"]
+[[experiment]]
+id = "D3"
+sets = ["core", "profiles"]
+[[experiment]]
+id = "D1Y"                            # new after viewing partial results (design M11.2); not a pre-registered hypothesis
+sets = ["core", "annual"]
+
+[clustering]
+profiles = ["pf_lshare", "pf_dev_std"]
+diagnostic_profiles = ["pf_dev_ac1", "pf_dollar_auc"]
+profile_available = "profile_status == 'ok'"
+k_candidates = [3, 5, 8, 10]
+winsor = [0.01, 0.99]
+n_init = 20
+label_order = "pf_lshare"
+
+[selection]
+metric = "rmse"
+tolerance = 0.005
+experiment_order = ["D1", "D3", "D2", "D1Y"]   # D1Y last: chosen only if no pre-registered experiment is within tolerance
+k_rule = "smallest_within_tolerance"
+use_p_values = false
+
+[family]                              # design M11.1
+selection = ["xgb"]                   # the only family fitted at anchors and folds and entering any selection
+linear_controls = ["ols", "ridge", "lasso"]   # D1 only; official window and final refit; reported, never selected
+not_trained = ["lgbm", "catboost"]    # daily candidates not trained in this round; code interface kept
+
+[rolling_origin]
+anchors = ["2023-07-01", "2024-01-01", "2024-07-01", "2025-01-01", "2025-07-01"]
+inner_valid_months = 6
+official_anchor = "2025-07-01"
+fold_frequency = "quarter"
+first_fold = "2023-07-01"
+last_fold_end = "2025-07-01"
+budget_hours = 12.0
+projection = "first_anchor_seconds * sum(train_rows_k) / train_rows_first"
+fallback_anchors = ["2023-07-01", "2024-07-01", "2025-07-01"]
+
+[models.ols]
+[models.ridge]
+alpha = [0.1, 1.0, 10.0, 100.0, 1000.0]
+[models.lasso]
+alpha = [0.0001, 0.001, 0.01, 0.1]
+
+[trees]                               # design M7b, unchanged
+learning_rate = [0.03, 0.05, 0.10]
+rounds_per_lr = 100
+patience_per_lr = 5
+max_rounds = [3334, 2000, 1000]
+patience = [167, 100, 50]
+metric = "rmse"
+threads = 10
+categorical = ["cluster_id", "dow"]
+dow_levels = [0, 1, 2, 3, 4]
+estimate_median_fraction = 0.5
+
+[models.xgb]
+grid = [{max_depth = 6, min_child_weight = 10}, {max_depth = 8, min_child_weight = 100}]
+params = {tree_method = "hist"}

@@ -18,7 +18,7 @@ PACKAGE = Path(__file__).resolve().parent
 ROOT = PACKAGE.parent
 
 # Columns produced by the experiment layer rather than read from the feature table.
-DERIVED = {'daily': {'cluster_id'}, 'intraday': {'yD_hat'}}
+DERIVED = {'daily': {'cluster_id', 'yr_sin', 'yr_cos'}, 'intraday': {'yD_hat'}}   # yr_*: design M11.2 (from date)
 # Dictionary stages a model stage may consume.
 STAGES = {'daily': {'daily', 'profile'}, 'intraday': {'intraday'}}
 PARTIAL_KEYS = {'extends', 'run_kind', 'title', 'scope'}
@@ -104,9 +104,27 @@ def validate_structure(cfg):
         raise ConfigError('clustering.profiles must equal feature_sets.profiles')
     if cfg.get('stage') == 'daily' and any(m in cfg.get('models', {}) for m in TREE_FAMILIES):
         validate_trees(cfg)
+    if 'annual' in sets and list(sets['annual']) != ['yr_sin', 'yr_cos']:
+        raise ConfigError('feature_sets.annual must be ["yr_sin", "yr_cos"] (design M11.2)')
+    sel = cfg.get('selection', {})
+    if cfg.get('stage') == 'daily' and 'experiment_order' in sel:
+        ids = [e['id'] for e in cfg.get('experiment', [])]
+        if sorted(sel['experiment_order']) != sorted(ids):
+            raise ConfigError(f'selection.experiment_order {sel["experiment_order"]} must list every experiment {ids}')
+    fam = cfg.get('family')
+    if fam is not None:
+        models = set(cfg.get('models', {}))
+        for key in ('selection', 'linear_controls'):
+            if not set(fam.get(key, [])) <= models:
+                raise ConfigError(f'family.{key} must be configured models')
+        if set(fam['selection']) & set(LINEAR_FAMILIES) or not fam['selection']:
+            raise ConfigError('family.selection must be a non-empty set of tree families')
+        if set(fam.get('not_trained', [])) & models:
+            raise ConfigError('family.not_trained models must not have a [models] table in this config')
 
 
 TREE_FAMILIES = ('lgbm', 'xgb', 'catboost')
+LINEAR_FAMILIES = ('ols', 'ridge', 'lasso')
 TREE_KEYS = {'learning_rate', 'rounds_per_lr', 'patience_per_lr', 'max_rounds', 'patience', 'metric', 'threads',
              'categorical', 'dow_levels', 'estimate_median_fraction'}
 TREE_PARAMS = {'lgbm': {'deterministic', 'force_row_wise', 'force_col_wise'}, 'xgb': {'tree_method'},

@@ -1,0 +1,42 @@
+# Intraday residual model g_b, version 2 (design M11.3). Same design as intraday_v1.toml; the upstream daily
+# procedure is daily_v2.toml (XGBoost). LightGBM here is the intraday residual model, not a daily candidate.
+# Learns y - yD_hat from {q_b, yD_hat}; prediction = yD_hat + g_b; each market x checkpoint separately.
+stage = "intraday"
+markets = ["NYSE", "NASDAQ"]
+checkpoints = ["10:00", "12:00", "14:00", "15:00", "15:30", "15:50"]
+upstream = "daily_v2.toml"
+seed = 20261122
+
+[sample]
+extra_required = ["q_b"]              # on top of the daily evaluation sample with a yD_hat; C_b and mu_b present
+
+[schedule]
+train = ["2023-07-01", "2025-01-01"]  # walk-forward residuals 2023Q3-2024Q4
+valid = ["2025-01-01", "2025-07-01"]  # g_b model selection (and LightGBM early stopping)
+final_fit = ["2023-07-01", "2025-07-01"]
+
+[feature_sets]
+intraday_core = ["q_b", "yD_hat"]
+
+[baselines]
+B0 = "zero"                           # yD_hat unchanged
+B1 = "q_b"                            # yD_hat + q_b
+
+[[experiment]]
+id = "I0"
+sets = ["intraday_core"]
+
+[selection]
+metric = "rmse"
+tolerance = 0.005
+model_order = ["linear", "lgbm"]      # linear first when within tolerance
+use_p_values = false
+
+[models.linear]                       # OLS of y - yD_hat on q_b and yD_hat
+[models.lgbm]
+grid = [{num_leaves = 15, min_child_samples = 1000}, {num_leaves = 63, min_child_samples = 1000}]
+learning_rate = 0.05
+max_rounds = 1000
+early_stopping = 50
+threads = 10
+params = {deterministic = true, force_row_wise = true}
