@@ -1,0 +1,25 @@
+{
+  "stages": {
+    "anchors_s": 1089.7849700420047,
+    "folds_s": 111.07995695799764,
+    "final_s": 91.27484629100218,
+    "gb_s": 53.142896750003274
+  },
+  "fits": {
+    "xgb_anchor": 420,
+    "xgb_fold": 32,
+    "xgb_final": 14,
+    "linear": 30,
+    "gb_linear": 24,
+    "gb_lgbm": 36,
+    "catboost": 0,
+    "lgbm_daily": 0
+  },
+  "total_s": 1349.2078094169992,
+  "models_trained": {
+    "daily_xgboost": 466,
+    "daily_catboost": 0,
+    "daily_lightgbm": 0,
+    "note": "CatBoost and LightGBM daily candidates were not trained (design M11.1)"
+  }
+}

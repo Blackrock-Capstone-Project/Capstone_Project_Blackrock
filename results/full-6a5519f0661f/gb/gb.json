@@ -1,0 +1,1118 @@
+{
+  "NYSE/10:00": {
+    "market": "NYSE",
+    "checkpoint": "10:00",
+    "n_train": 579631,
+    "n_valid": 186288,
+    "n_final": 765919,
+    "sample_hash_train": "d8db137a952d6de59c49b224f4b63e51eeadc407a70ef1e17f0cf11bee8a6394",
+    "sample_hash_valid": "4bc160a41f6d82401a8b7b85cfa94ee187efb2a136756847c60479f9efa9648d",
+    "valid_rmse": {
+      "B0": 0.4006169164735071,
+      "B1": 0.7304367080877024,
+      "linear": 0.392728155326053,
+      "lgbm": 0.39246458309875737
+    },
+    "selected": "linear",
+    "candidates": [
+      "linear",
+      "lgbm"
+    ],
+    "limit": 0.3944269060142511,
+    "lgbm_grid": [
+      {
+        "grid_index": 0,
+        "hp": {
+          "num_leaves": 15,
+          "min_child_samples": 1000
+        },
+        "rmse": 0.39246458309875737,
+        "n_rounds_run": 150,
+        "best_n_trees": 100,
+        "stop_reason": "patience",
+        "hit_cap": false
+      },
+      {
+        "grid_index": 1,
+        "hp": {
+          "num_leaves": 63,
+          "min_child_samples": 1000
+        },
+        "rmse": 0.39257286467792274,
+        "n_rounds_run": 127,
+        "best_n_trees": 77,
+        "stop_reason": "patience",
+        "hit_cap": false
+      }
+    ],
+    "lgbm_hp": {
+      "num_leaves": 15,
+      "min_child_samples": 1000
+    },
+    "lgbm_best_n_trees": 100,
+    "linear_train_coef": {
+      "intercept": -0.009853268044510937,
+      "coef": {
+        "q_b": 0.1014339325574075,
+        "yD_hat": 0.001864107311128127
+      }
+    },
+    "linear_final": {
+      "intercept": -0.020132239044996683,
+      "coef": {
+        "q_b": 0.10358491069256887,
+        "yD_hat": 0.0029170413384315454
+      }
+    },
+    "dm_valid": {
+      "linear_vs_B0": {
+        "stat": -9.195980565426396,
+        "p": 3.715898123031068e-20,
+        "T": 117
+      },
+      "linear_vs_B1": {
+        "stat": -33.321328698356574,
+        "p": 1.8961334946195564e-243,
+        "T": 117
+      },
+      "lgbm_vs_B0": {
+        "stat": -9.523242168410126,
+        "p": 1.6785861032399358e-21,
+        "T": 117
+      },
+      "lgbm_vs_B1": {
+        "stat": -33.39933697960498,
+        "p": 1.4016996055418881e-244,
+        "T": 117
+      }
+    },
+    "files": {
+      "lgbm": "lgbm.txt",
+      "linear": "linear.json"
+    },
+    "sample_hash_final": "27553ce4e787daf042b69dc3d6801f6cf30deeb19a5ca0619844b245b1c29e06"
+  },
+  "NYSE/12:00": {
+    "market": "NYSE",
+    "checkpoint": "12:00",
+    "n_train": 579631,
+    "n_valid": 186288,
+    "n_final": 765919,
+    "sample_hash_train": "d8db137a952d6de59c49b224f4b63e51eeadc407a70ef1e17f0cf11bee8a6394",
+    "sample_hash_valid": "4bc160a41f6d82401a8b7b85cfa94ee187efb2a136756847c60479f9efa9648d",
+    "valid_rmse": {
+      "B0": 0.4006169164735071,
+      "B1": 0.6161890458016157,
+      "linear": 0.38940273880877246,
+      "lgbm": 0.3894633448354688
+    },
+    "selected": "linear",
+    "candidates": [
+      "linear",
+      "lgbm"
+    ],
+    "limit": 0.3913497525028163,
+    "lgbm_grid": [
+      {
+        "grid_index": 0,
+        "hp": {
+          "num_leaves": 15,
+          "min_child_samples": 1000
+        },
+        "rmse": 0.3894633448354688,
+        "n_rounds_run": 140,
+        "best_n_trees": 90,
+        "stop_reason": "patience",
+        "hit_cap": false
+      },
+      {
+        "grid_index": 1,
+        "hp": {
+          "num_leaves": 63,
+          "min_child_samples": 1000
+        },
+        "rmse": 0.3895573440868384,
+        "n_rounds_run": 127,
+        "best_n_trees": 77,
+        "stop_reason": "patience",
+        "hit_cap": false
+      }
+    ],
+    "lgbm_hp": {
+      "num_leaves": 15,
+      "min_child_samples": 1000
+    },
+    "lgbm_best_n_trees": 90,
+    "linear_train_coef": {
+      "intercept": -0.007860124646287102,
+      "coef": {
+        "q_b": 0.15730973177976054,
+        "yD_hat": 0.0016973199302444896
+      }
+    },
+    "linear_final": {
+      "intercept": -0.01775144939616157,
+      "coef": {
+        "q_b": 0.15827001578008615,
+        "yD_hat": 0.0026778350380529457
+      }
+    },
+    "dm_valid": {
+      "linear_vs_B0": {
+        "stat": -10.334926800697213,
+        "p": 4.897858921868771e-25,
+        "T": 117
+      },
+      "linear_vs_B1": {
+        "stat": -23.676615596966457,
+        "p": 6.280397434958312e-124,
+        "T": 117
+      },
+      "lgbm_vs_B0": {
+        "stat": -10.11653857972136,
+        "p": 4.666269222798265e-24,
+        "T": 117
+      },
+      "lgbm_vs_B1": {
+        "stat": -23.690581479175677,
+        "p": 4.5090356917834044e-124,
+        "T": 117
+      }
+    },
+    "files": {
+      "lgbm": "lgbm.txt",
+      "linear": "linear.json"
+    },
+    "sample_hash_final": "27553ce4e787daf042b69dc3d6801f6cf30deeb19a5ca0619844b245b1c29e06"
+  },
+  "NYSE/14:00": {
+    "market": "NYSE",
+    "checkpoint": "14:00",
+    "n_train": 579631,
+    "n_valid": 186288,
+    "n_final": 765919,
+    "sample_hash_train": "d8db137a952d6de59c49b224f4b63e51eeadc407a70ef1e17f0cf11bee8a6394",
+    "sample_hash_valid": "4bc160a41f6d82401a8b7b85cfa94ee187efb2a136756847c60479f9efa9648d",
+    "valid_rmse": {
+      "B0": 0.4006169164735071,
+      "B1": 0.57586977218325,
+      "linear": 0.38742461537168743,
+      "lgbm": 0.3875879124504013
+    },
+    "selected": "linear",
+    "candidates": [
+      "linear",
+      "lgbm"
+    ],
+    "limit": 0.3893617384485458,
+    "lgbm_grid": [
+      {
+        "grid_index": 0,
+        "hp": {
+          "num_leaves": 15,
+          "min_child_samples": 1000
+        },
+        "rmse": 0.3875879124504013,
+        "n_rounds_run": 144,
+        "best_n_trees": 94,
+        "stop_reason": "patience",
+        "hit_cap": false
+      },
+      {
+        "grid_index": 1,
+        "hp": {
+          "num_leaves": 63,
+          "min_child_samples": 1000
+        },
+        "rmse": 0.3876579034799303,
+        "n_rounds_run": 122,
+        "best_n_trees": 72,
+        "stop_reason": "patience",
+        "hit_cap": false
+      }
+    ],
+    "lgbm_hp": {
+      "num_leaves": 15,
+      "min_child_samples": 1000
+    },
+    "lgbm_best_n_trees": 94,
+    "linear_train_coef": {
+      "intercept": -0.007766463605730372,
+      "coef": {
+        "q_b": 0.18731350241399428,
+        "yD_hat": 0.001683276589243448
+      }
+    },
+    "linear_final": {
+      "intercept": -0.01721540213569936,
+      "coef": {
+        "q_b": 0.18791588332703663,
+        "yD_hat": 0.002606849169205336
+      }
+    },
+    "dm_valid": {
+      "linear_vs_B0": {
+        "stat": -11.213149294384515,
+        "p": 3.5146138751678236e-29,
+        "T": 117
+      },
+      "linear_vs_B1": {
+        "stat": -19.867157680322162,
+        "p": 7.831342792332402e-88,
+        "T": 117
+      },
+      "lgbm_vs_B0": {
+        "stat": -10.876360583821421,
+        "p": 1.4940983214015444e-27,
+        "T": 117
+      },
+      "lgbm_vs_B1": {
+        "stat": -19.883801836367027,
+        "p": 5.620890860337933e-88,
+        "T": 117
+      }
+    },
+    "files": {
+      "lgbm": "lgbm.txt",
+      "linear": "linear.json"
+    },
+    "sample_hash_final": "27553ce4e787daf042b69dc3d6801f6cf30deeb19a5ca0619844b245b1c29e06"
+  },
+  "NYSE/15:00": {
+    "market": "NYSE",
+    "checkpoint": "15:00",
+    "n_train": 579631,
+    "n_valid": 186288,
+    "n_final": 765919,
+    "sample_hash_train": "d8db137a952d6de59c49b224f4b63e51eeadc407a70ef1e17f0cf11bee8a6394",
+    "sample_hash_valid": "4bc160a41f6d82401a8b7b85cfa94ee187efb2a136756847c60479f9efa9648d",
+    "valid_rmse": {
+      "B0": 0.4006169164735071,
+      "B1": 0.5589006457784081,
+      "linear": 0.3863715495928477,
+      "lgbm": 0.38657251352341293
+    },
+    "selected": "linear",
+    "candidates": [
+      "linear",
+      "lgbm"
+    ],
+    "limit": 0.38830340734081187,
+    "lgbm_grid": [
+      {
+        "grid_index": 0,
+        "hp": {
+          "num_leaves": 15,
+          "min_child_samples": 1000
+        },
+        "rmse": 0.38657251352341293,
+        "n_rounds_run": 123,
+        "best_n_trees": 73,
+        "stop_reason": "patience",
+        "hit_cap": false
+      },
+      {
+        "grid_index": 1,
+        "hp": {
+          "num_leaves": 63,
+          "min_child_samples": 1000
+        },
+        "rmse": 0.3866508395233254,
+        "n_rounds_run": 118,
+        "best_n_trees": 68,
+        "stop_reason": "patience",
+        "hit_cap": false
+      }
+    ],
+    "lgbm_hp": {
+      "num_leaves": 15,
+      "min_child_samples": 1000
+    },
+    "lgbm_best_n_trees": 73,
+    "linear_train_coef": {
+      "intercept": -0.0073792987377674455,
+      "coef": {
+        "q_b": 0.20588669247099753,
+        "yD_hat": 0.0016450617406477614
+      }
+    },
+    "linear_final": {
+      "intercept": -0.016738376884663404,
+      "coef": {
+        "q_b": 0.20553396689031397,
+        "yD_hat": 0.002550937600824194
+      }
+    },
+    "dm_valid": {
+      "linear_vs_B0": {
+        "stat": -11.868422279191762,
+        "p": 1.7269367305383423e-32,
+        "T": 117
+      },
+      "linear_vs_B1": {
+        "stat": -18.68134330688552,
+        "p": 7.022937204565349e-78,
+        "T": 117
+      },
+      "lgbm_vs_B0": {
+        "stat": -11.665517904303666,
+        "p": 1.9123583107298556e-31,
+        "T": 117
+      },
+      "lgbm_vs_B1": {
+        "stat": -18.665508921980045,
+        "p": 9.447091540425831e-78,
+        "T": 117
+      }
+    },
+    "files": {
+      "lgbm": "lgbm.txt",
+      "linear": "linear.json"
+    },
+    "sample_hash_final": "27553ce4e787daf042b69dc3d6801f6cf30deeb19a5ca0619844b245b1c29e06"
+  },
+  "NYSE/15:30": {
+    "market": "NYSE",
+    "checkpoint": "15:30",
+    "n_train": 579631,
+    "n_valid": 186288,
+    "n_final": 765919,
+    "sample_hash_train": "d8db137a952d6de59c49b224f4b63e51eeadc407a70ef1e17f0cf11bee8a6394",
+    "sample_hash_valid": "4bc160a41f6d82401a8b7b85cfa94ee187efb2a136756847c60479f9efa9648d",
+    "valid_rmse": {
+      "B0": 0.4006169164735071,
+      "B1": 0.5491201188395798,
+      "linear": 0.38546648641986364,
+      "lgbm": 0.38569972685313303
+    },
+    "selected": "linear",
+    "candidates": [
+      "linear",
+      "lgbm"
+    ],
+    "limit": 0.38739381885196295,
+    "lgbm_grid": [
+      {
+        "grid_index": 0,
+        "hp": {
+          "num_leaves": 15,
+          "min_child_samples": 1000
+        },
+        "rmse": 0.38569972685313303,
+        "n_rounds_run": 120,
+        "best_n_trees": 70,
+        "stop_reason": "patience",
+        "hit_cap": false
+      },
+      {
+        "grid_index": 1,
+        "hp": {
+          "num_leaves": 63,
+          "min_child_samples": 1000
+        },
+        "rmse": 0.38578171627713675,
+        "n_rounds_run": 119,
+        "best_n_trees": 69,
+        "stop_reason": "patience",
+        "hit_cap": false
+      }
+    ],
+    "lgbm_hp": {
+      "num_leaves": 15,
+      "min_child_samples": 1000
+    },
+    "lgbm_best_n_trees": 70,
+    "linear_train_coef": {
+      "intercept": -0.0072730620460639776,
+      "coef": {
+        "q_b": 0.21723418796827776,
+        "yD_hat": 0.0016299257181251249
+      }
+    },
+    "linear_final": {
+      "intercept": -0.016522545560601343,
+      "coef": {
+        "q_b": 0.21667815778579436,
+        "yD_hat": 0.0025209942964746503
+      }
+    },
+    "dm_valid": {
+      "linear_vs_B0": {
+        "stat": -12.457045118807127,
+        "p": 1.2802693296517686e-35,
+        "T": 117
+      },
+      "linear_vs_B1": {
+        "stat": -18.109110933943747,
+        "p": 2.7007497333930116e-73,
+        "T": 117
+      },
+      "lgbm_vs_B0": {
+        "stat": -12.26495846381956,
+        "p": 1.396839005267824e-34,
+        "T": 117
+      },
+      "lgbm_vs_B1": {
+        "stat": -18.081263452933836,
+        "p": 4.4770505937637844e-73,
+        "T": 117
+      }
+    },
+    "files": {
+      "lgbm": "lgbm.txt",
+      "linear": "linear.json"
+    },
+    "sample_hash_final": "27553ce4e787daf042b69dc3d6801f6cf30deeb19a5ca0619844b245b1c29e06"
+  },
+  "NYSE/15:50": {
+    "market": "NYSE",
+    "checkpoint": "15:50",
+    "n_train": 579631,
+    "n_valid": 186288,
+    "n_final": 765919,
+    "sample_hash_train": "d8db137a952d6de59c49b224f4b63e51eeadc407a70ef1e17f0cf11bee8a6394",
+    "sample_hash_valid": "4bc160a41f6d82401a8b7b85cfa94ee187efb2a136756847c60479f9efa9648d",
+    "valid_rmse": {
+      "B0": 0.4006169164735071,
+      "B1": 0.5370909992075248,
+      "linear": 0.3841980423378107,
+      "lgbm": 0.38440144879256155
+    },
+    "selected": "linear",
+    "candidates": [
+      "linear",
+      "lgbm"
+    ],
+    "limit": 0.3861190325494997,
+    "lgbm_grid": [
+      {
+        "grid_index": 0,
+        "hp": {
+          "num_leaves": 15,
+          "min_child_samples": 1000
+        },
+        "rmse": 0.38440144879256155,
+        "n_rounds_run": 128,
+        "best_n_trees": 78,
+        "stop_reason": "patience",
+        "hit_cap": false
+      },
+      {
+        "grid_index": 1,
+        "hp": {
+          "num_leaves": 63,
+          "min_child_samples": 1000
+        },
+        "rmse": 0.3844953674066006,
+        "n_rounds_run": 121,
+        "best_n_trees": 71,
+        "stop_reason": "patience",
+        "hit_cap": false
+      }
+    ],
+    "lgbm_hp": {
+      "num_leaves": 15,
+      "min_child_samples": 1000
+    },
+    "lgbm_best_n_trees": 78,
+    "linear_train_coef": {
+      "intercept": -0.007081822906486826,
+      "coef": {
+        "q_b": 0.23228310463979746,
+        "yD_hat": 0.0016090914702761557
+      }
+    },
+    "linear_final": {
+      "intercept": -0.016138735431962294,
+      "coef": {
+        "q_b": 0.23150874171159952,
+        "yD_hat": 0.00247720575524487
+      }
+    },
+    "dm_valid": {
+      "linear_vs_B0": {
+        "stat": -13.348934564284946,
+        "p": 1.2015514166729323e-40,
+        "T": 117
+      },
+      "linear_vs_B1": {
+        "stat": -17.614214282808394,
+        "p": 1.9163147248322436e-69,
+        "T": 117
+      },
+      "lgbm_vs_B0": {
+        "stat": -13.122829758382428,
+        "p": 2.4366361698375542e-39,
+        "T": 117
+      },
+      "lgbm_vs_B1": {
+        "stat": -17.594951911585166,
+        "p": 2.692842051832361e-69,
+        "T": 117
+      }
+    },
+    "files": {
+      "lgbm": "lgbm.txt",
+      "linear": "linear.json"
+    },
+    "sample_hash_final": "27553ce4e787daf042b69dc3d6801f6cf30deeb19a5ca0619844b245b1c29e06"
+  },
+  "NASDAQ/10:00": {
+    "market": "NASDAQ",
+    "checkpoint": "10:00",
+    "n_train": 800308,
+    "n_valid": 249186,
+    "n_final": 1049494,
+    "sample_hash_train": "ae02fbf346d3ee7695a99811fc9258384628623b547bdbd503b701eb2750701c",
+    "sample_hash_valid": "2cf6f160eb3c0e1ad8ddaac9d67bcc103f1674dd458168f97f2d8f2bd8dcd157",
+    "valid_rmse": {
+      "B0": 0.6647907679059323,
+      "B1": 1.0868302686804718,
+      "linear": 0.6556451440573873,
+      "lgbm": 0.6537523499517147
+    },
+    "selected": "linear",
+    "candidates": [
+      "linear",
+      "lgbm"
+    ],
+    "limit": 0.6570211117014733,
+    "lgbm_grid": [
+      {
+        "grid_index": 0,
+        "hp": {
+          "num_leaves": 15,
+          "min_child_samples": 1000
+        },
+        "rmse": 0.6537523499517147,
+        "n_rounds_run": 186,
+        "best_n_trees": 136,
+        "stop_reason": "patience",
+        "hit_cap": false
+      },
+      {
+        "grid_index": 1,
+        "hp": {
+          "num_leaves": 63,
+          "min_child_samples": 1000
+        },
+        "rmse": 0.6539841304950156,
+        "n_rounds_run": 129,
+        "best_n_trees": 79,
+        "stop_reason": "patience",
+        "hit_cap": false
+      }
+    ],
+    "lgbm_hp": {
+      "num_leaves": 15,
+      "min_child_samples": 1000
+    },
+    "lgbm_best_n_trees": 136,
+    "linear_train_coef": {
+      "intercept": 0.04611110103701793,
+      "coef": {
+        "q_b": 0.09190747861009965,
+        "yD_hat": -0.0026871780176433
+      }
+    },
+    "linear_final": {
+      "intercept": 0.03965271520077466,
+      "coef": {
+        "q_b": 0.09592574634648944,
+        "yD_hat": -0.0017991123988552419
+      }
+    },
+    "dm_valid": {
+      "linear_vs_B0": {
+        "stat": -9.205112668232717,
+        "p": 3.413129734511898e-20,
+        "T": 117
+      },
+      "linear_vs_B1": {
+        "stat": -40.32595545605705,
+        "p": 0.0,
+        "T": 117
+      },
+      "lgbm_vs_B0": {
+        "stat": -10.195914335571555,
+        "p": 2.067894379350778e-24,
+        "T": 117
+      },
+      "lgbm_vs_B1": {
+        "stat": -40.40678813356441,
+        "p": 0.0,
+        "T": 117
+      }
+    },
+    "files": {
+      "lgbm": "lgbm.txt",
+      "linear": "linear.json"
+    },
+    "sample_hash_final": "3c67f207df05e609b6a7851edf3f4b16ccefa6cd07cb05ea9ffadad23dcb4a35"
+  },
+  "NASDAQ/12:00": {
+    "market": "NASDAQ",
+    "checkpoint": "12:00",
+    "n_train": 800308,
+    "n_valid": 249186,
+    "n_final": 1049494,
+    "sample_hash_train": "ae02fbf346d3ee7695a99811fc9258384628623b547bdbd503b701eb2750701c",
+    "sample_hash_valid": "2cf6f160eb3c0e1ad8ddaac9d67bcc103f1674dd458168f97f2d8f2bd8dcd157",
+    "valid_rmse": {
+      "B0": 0.6647907679059323,
+      "B1": 0.9294675177950937,
+      "linear": 0.6525605365697869,
+      "lgbm": 0.6511124011216087
+    },
+    "selected": "linear",
+    "candidates": [
+      "linear",
+      "lgbm"
+    ],
+    "limit": 0.6543679631272167,
+    "lgbm_grid": [
+      {
+        "grid_index": 0,
+        "hp": {
+          "num_leaves": 15,
+          "min_child_samples": 1000
+        },
+        "rmse": 0.6511124011216087,
+        "n_rounds_run": 172,
+        "best_n_trees": 122,
+        "stop_reason": "patience",
+        "hit_cap": false
+      },
+      {
+        "grid_index": 1,
+        "hp": {
+          "num_leaves": 63,
+          "min_child_samples": 1000
+        },
+        "rmse": 0.6513236075159783,
+        "n_rounds_run": 130,
+        "best_n_trees": 80,
+        "stop_reason": "patience",
+        "hit_cap": false
+      }
+    ],
+    "lgbm_hp": {
+      "num_leaves": 15,
+      "min_child_samples": 1000
+    },
+    "lgbm_best_n_trees": 122,
+    "linear_train_coef": {
+      "intercept": 0.043666330713625176,
+      "coef": {
+        "q_b": 0.14255361293172614,
+        "yD_hat": -0.002479261106709168
+      }
+    },
+    "linear_final": {
+      "intercept": 0.03777625615880646,
+      "coef": {
+        "q_b": 0.14606234735278922,
+        "yD_hat": -0.001672418905905097
+      }
+    },
+    "dm_valid": {
+      "linear_vs_B0": {
+        "stat": -11.159850146447319,
+        "p": 6.409952763350992e-29,
+        "T": 117
+      },
+      "linear_vs_B1": {
+        "stat": -42.07060287569505,
+        "p": 0.0,
+        "T": 117
+      },
+      "lgbm_vs_B0": {
+        "stat": -12.138590128783745,
+        "p": 6.595263257994928e-34,
+        "T": 117
+      },
+      "lgbm_vs_B1": {
+        "stat": -41.91755950601894,
+        "p": 0.0,
+        "T": 117
+      }
+    },
+    "files": {
+      "lgbm": "lgbm.txt",
+      "linear": "linear.json"
+    },
+    "sample_hash_final": "3c67f207df05e609b6a7851edf3f4b16ccefa6cd07cb05ea9ffadad23dcb4a35"
+  },
+  "NASDAQ/14:00": {
+    "market": "NASDAQ",
+    "checkpoint": "14:00",
+    "n_train": 800308,
+    "n_valid": 249186,
+    "n_final": 1049494,
+    "sample_hash_train": "ae02fbf346d3ee7695a99811fc9258384628623b547bdbd503b701eb2750701c",
+    "sample_hash_valid": "2cf6f160eb3c0e1ad8ddaac9d67bcc103f1674dd458168f97f2d8f2bd8dcd157",
+    "valid_rmse": {
+      "B0": 0.6647907679059323,
+      "B1": 0.8742001712942941,
+      "linear": 0.6505403847502952,
+      "lgbm": 0.6493794753515814
+    },
+    "selected": "linear",
+    "candidates": [
+      "linear",
+      "lgbm"
+    ],
+    "limit": 0.6526263727283392,
+    "lgbm_grid": [
+      {
+        "grid_index": 0,
+        "hp": {
+          "num_leaves": 15,
+          "min_child_samples": 1000
+        },
+        "rmse": 0.6493794753515814,
+        "n_rounds_run": 146,
+        "best_n_trees": 96,
+        "stop_reason": "patience",
+        "hit_cap": false
+      },
+      {
+        "grid_index": 1,
+        "hp": {
+          "num_leaves": 63,
+          "min_child_samples": 1000
+        },
+        "rmse": 0.6495225309305066,
+        "n_rounds_run": 134,
+        "best_n_trees": 84,
+        "stop_reason": "patience",
+        "hit_cap": false
+      }
+    ],
+    "lgbm_hp": {
+      "num_leaves": 15,
+      "min_child_samples": 1000
+    },
+    "lgbm_best_n_trees": 96,
+    "linear_train_coef": {
+      "intercept": 0.042017864466841096,
+      "coef": {
+        "q_b": 0.1721203151645061,
+        "yD_hat": -0.002343584883366096
+      }
+    },
+    "linear_final": {
+      "intercept": 0.03652679550827937,
+      "coef": {
+        "q_b": 0.17554058048766868,
+        "yD_hat": -0.0015929261240711606
+      }
+    },
+    "dm_valid": {
+      "linear_vs_B0": {
+        "stat": -13.07046616597482,
+        "p": 4.8566987453304704e-39,
+        "T": 117
+      },
+      "linear_vs_B1": {
+        "stat": -42.45237274636509,
+        "p": 0.0,
+        "T": 117
+      },
+      "lgbm_vs_B0": {
+        "stat": -14.165693824597431,
+        "p": 1.493841783570798e-45,
+        "T": 117
+      },
+      "lgbm_vs_B1": {
+        "stat": -42.39940477523363,
+        "p": 0.0,
+        "T": 117
+      }
+    },
+    "files": {
+      "lgbm": "lgbm.txt",
+      "linear": "linear.json"
+    },
+    "sample_hash_final": "3c67f207df05e609b6a7851edf3f4b16ccefa6cd07cb05ea9ffadad23dcb4a35"
+  },
+  "NASDAQ/15:00": {
+    "market": "NASDAQ",
+    "checkpoint": "15:00",
+    "n_train": 800308,
+    "n_valid": 249186,
+    "n_final": 1049494,
+    "sample_hash_train": "ae02fbf346d3ee7695a99811fc9258384628623b547bdbd503b701eb2750701c",
+    "sample_hash_valid": "2cf6f160eb3c0e1ad8ddaac9d67bcc103f1674dd458168f97f2d8f2bd8dcd157",
+    "valid_rmse": {
+      "B0": 0.6647907679059323,
+      "B1": 0.8543513714718651,
+      "linear": 0.6495352411596724,
+      "lgbm": 0.6486160077998572
+    },
+    "selected": "linear",
+    "candidates": [
+      "linear",
+      "lgbm"
+    ],
+    "limit": 0.6518590878388564,
+    "lgbm_grid": [
+      {
+        "grid_index": 0,
+        "hp": {
+          "num_leaves": 15,
+          "min_child_samples": 1000
+        },
+        "rmse": 0.6486160077998572,
+        "n_rounds_run": 153,
+        "best_n_trees": 103,
+        "stop_reason": "patience",
+        "hit_cap": false
+      },
+      {
+        "grid_index": 1,
+        "hp": {
+          "num_leaves": 63,
+          "min_child_samples": 1000
+        },
+        "rmse": 0.6487554090828881,
+        "n_rounds_run": 130,
+        "best_n_trees": 80,
+        "stop_reason": "patience",
+        "hit_cap": false
+      }
+    ],
+    "lgbm_hp": {
+      "num_leaves": 15,
+      "min_child_samples": 1000
+    },
+    "lgbm_best_n_trees": 103,
+    "linear_train_coef": {
+      "intercept": 0.04136545456942661,
+      "coef": {
+        "q_b": 0.18807579023107218,
+        "yD_hat": -0.002296454651706443
+      }
+    },
+    "linear_final": {
+      "intercept": 0.03604186027262962,
+      "coef": {
+        "q_b": 0.19090524721058133,
+        "yD_hat": -0.0015695865883814998
+      }
+    },
+    "dm_valid": {
+      "linear_vs_B0": {
+        "stat": -13.694578134467397,
+        "p": 1.0939385567920349e-42,
+        "T": 117
+      },
+      "linear_vs_B1": {
+        "stat": -42.19878905567326,
+        "p": 0.0,
+        "T": 117
+      },
+      "lgbm_vs_B0": {
+        "stat": -14.951074985759714,
+        "p": 1.5325512985392457e-50,
+        "T": 117
+      },
+      "lgbm_vs_B1": {
+        "stat": -42.135580458600444,
+        "p": 0.0,
+        "T": 117
+      }
+    },
+    "files": {
+      "lgbm": "lgbm.txt",
+      "linear": "linear.json"
+    },
+    "sample_hash_final": "3c67f207df05e609b6a7851edf3f4b16ccefa6cd07cb05ea9ffadad23dcb4a35"
+  },
+  "NASDAQ/15:30": {
+    "market": "NASDAQ",
+    "checkpoint": "15:30",
+    "n_train": 800308,
+    "n_valid": 249186,
+    "n_final": 1049494,
+    "sample_hash_train": "ae02fbf346d3ee7695a99811fc9258384628623b547bdbd503b701eb2750701c",
+    "sample_hash_valid": "2cf6f160eb3c0e1ad8ddaac9d67bcc103f1674dd458168f97f2d8f2bd8dcd157",
+    "valid_rmse": {
+      "B0": 0.6647907679059323,
+      "B1": 0.8432372565992102,
+      "linear": 0.6487726687956124,
+      "lgbm": 0.6479916535454076
+    },
+    "selected": "linear",
+    "candidates": [
+      "linear",
+      "lgbm"
+    ],
+    "limit": 0.6512316118131345,
+    "lgbm_grid": [
+      {
+        "grid_index": 0,
+        "hp": {
+          "num_leaves": 15,
+          "min_child_samples": 1000
+        },
+        "rmse": 0.6479916535454076,
+        "n_rounds_run": 179,
+        "best_n_trees": 129,
+        "stop_reason": "patience",
+        "hit_cap": false
+      },
+      {
+        "grid_index": 1,
+        "hp": {
+          "num_leaves": 63,
+          "min_child_samples": 1000
+        },
+        "rmse": 0.648137263795271,
+        "n_rounds_run": 128,
+        "best_n_trees": 78,
+        "stop_reason": "patience",
+        "hit_cap": false
+      }
+    ],
+    "lgbm_hp": {
+      "num_leaves": 15,
+      "min_child_samples": 1000
+    },
+    "lgbm_best_n_trees": 129,
+    "linear_train_coef": {
+      "intercept": 0.04081300980104941,
+      "coef": {
+        "q_b": 0.1980724855858836,
+        "yD_hat": -0.0022558221327062646
+      }
+    },
+    "linear_final": {
+      "intercept": 0.03562805880633359,
+      "coef": {
+        "q_b": 0.20065662886291638,
+        "yD_hat": -0.0015458080052559828
+      }
+    },
+    "dm_valid": {
+      "linear_vs_B0": {
+        "stat": -14.089741374394121,
+        "p": 4.39166980552011e-45,
+        "T": 117
+      },
+      "linear_vs_B1": {
+        "stat": -41.64901741802219,
+        "p": 0.0,
+        "T": 117
+      },
+      "lgbm_vs_B0": {
+        "stat": -15.372772914068735,
+        "p": 2.492682488443443e-53,
+        "T": 117
+      },
+      "lgbm_vs_B1": {
+        "stat": -41.435264680498946,
+        "p": 0.0,
+        "T": 117
+      }
+    },
+    "files": {
+      "lgbm": "lgbm.txt",
+      "linear": "linear.json"
+    },
+    "sample_hash_final": "3c67f207df05e609b6a7851edf3f4b16ccefa6cd07cb05ea9ffadad23dcb4a35"
+  },
+  "NASDAQ/15:50": {
+    "market": "NASDAQ",
+    "checkpoint": "15:50",
+    "n_train": 800308,
+    "n_valid": 249186,
+    "n_final": 1049494,
+    "sample_hash_train": "ae02fbf346d3ee7695a99811fc9258384628623b547bdbd503b701eb2750701c",
+    "sample_hash_valid": "2cf6f160eb3c0e1ad8ddaac9d67bcc103f1674dd458168f97f2d8f2bd8dcd157",
+    "valid_rmse": {
+      "B0": 0.6647907679059323,
+      "B1": 0.8329633554396261,
+      "linear": 0.647999940432144,
+      "lgbm": 0.647321941892233
+    },
+    "selected": "linear",
+    "candidates": [
+      "linear",
+      "lgbm"
+    ],
+    "limit": 0.6505585516016941,
+    "lgbm_grid": [
+      {
+        "grid_index": 0,
+        "hp": {
+          "num_leaves": 15,
+          "min_child_samples": 1000
+        },
+        "rmse": 0.647321941892233,
+        "n_rounds_run": 151,
+        "best_n_trees": 101,
+        "stop_reason": "patience",
+        "hit_cap": false
+      },
+      {
+        "grid_index": 1,
+        "hp": {
+          "num_leaves": 63,
+          "min_child_samples": 1000
+        },
+        "rmse": 0.6474378055236674,
+        "n_rounds_run": 127,
+        "best_n_trees": 77,
+        "stop_reason": "patience",
+        "hit_cap": false
+      }
+    ],
+    "lgbm_hp": {
+      "num_leaves": 15,
+      "min_child_samples": 1000
+    },
+    "lgbm_best_n_trees": 101,
+    "linear_train_coef": {
+      "intercept": 0.04036341436134404,
+      "coef": {
+        "q_b": 0.20853995895050068,
+        "yD_hat": -0.0022239897621074817
+      }
+    },
+    "linear_final": {
+      "intercept": 0.0353605131471036,
+      "coef": {
+        "q_b": 0.21076016901276567,
+        "yD_hat": -0.0015334683675049272
+      }
+    },
+    "dm_valid": {
+      "linear_vs_B0": {
+        "stat": -14.295372870602048,
+        "p": 2.3384991768900905e-46,
+        "T": 117
+      },
+      "linear_vs_B1": {
+        "stat": -40.711439987211456,
+        "p": 0.0,
+        "T": 117
+      },
+      "lgbm_vs_B0": {
+        "stat": -15.321562476559127,
+        "p": 5.4882182623713165e-53,
+        "T": 117
+      },
+      "lgbm_vs_B1": {
+        "stat": -40.36718103279148,
+        "p": 0.0,
+        "T": 117
+      }
+    },
+    "files": {
+      "lgbm": "lgbm.txt",
+      "linear": "linear.json"
+    },
+    "sample_hash_final": "3c67f207df05e609b6a7851edf3f4b16ccefa6cd07cb05ea9ffadad23dcb4a35"
+  }
+}

@@ -1,0 +1,367 @@
+{
+  "daily": {
+    "stage": "daily",
+    "markets": [
+      "NYSE",
+      "NASDAQ"
+    ],
+    "target": "y",
+    "seed": 20261122,
+    "feature_version": "features-v2",
+    "sample": {
+      "inclusion": "research_included_pit",
+      "core_required": [
+        "a_last",
+        "a_ma5",
+        "a_ma22",
+        "d_last",
+        "d_ma22",
+        "logmcap_lag1"
+      ]
+    },
+    "split": {
+      "train_start": "2022-04-01",
+      "valid_start": "2025-01-01",
+      "test_start": "2025-07-01"
+    },
+    "feature_sets": {
+      "core": [
+        "a_last",
+        "a_last_age",
+        "a_ma5",
+        "a_ma22",
+        "d_last",
+        "d_last_age",
+        "d_ma22",
+        "logmcap_lag1",
+        "dow",
+        "month_end",
+        "quarter_end",
+        "opex"
+      ],
+      "cluster": [
+        "cluster_id"
+      ],
+      "profiles": [
+        "pf_lshare",
+        "pf_dev_std"
+      ],
+      "annual": [
+        "yr_sin",
+        "yr_cos"
+      ]
+    },
+    "baselines": {
+      "naive_last": "a_last",
+      "ma22": "a_ma22",
+      "har": [
+        "a_last",
+        "a_ma5",
+        "a_ma22",
+        "dow",
+        "month_end",
+        "quarter_end",
+        "opex"
+      ]
+    },
+    "experiment": [
+      {
+        "id": "D1",
+        "sets": [
+          "core"
+        ]
+      },
+      {
+        "id": "D2",
+        "sets": [
+          "core",
+          "cluster"
+        ]
+      },
+      {
+        "id": "D3",
+        "sets": [
+          "core",
+          "profiles"
+        ]
+      },
+      {
+        "id": "D1Y",
+        "sets": [
+          "core",
+          "annual"
+        ]
+      }
+    ],
+    "clustering": {
+      "profiles": [
+        "pf_lshare",
+        "pf_dev_std"
+      ],
+      "diagnostic_profiles": [
+        "pf_dev_ac1",
+        "pf_dollar_auc"
+      ],
+      "profile_available": "profile_status == 'ok'",
+      "k_candidates": [
+        3,
+        5,
+        8,
+        10
+      ],
+      "winsor": [
+        0.01,
+        0.99
+      ],
+      "n_init": 20,
+      "label_order": "pf_lshare"
+    },
+    "selection": {
+      "metric": "rmse",
+      "tolerance": 0.005,
+      "experiment_order": [
+        "D1",
+        "D3",
+        "D2",
+        "D1Y"
+      ],
+      "k_rule": "smallest_within_tolerance",
+      "use_p_values": false
+    },
+    "family": {
+      "selection": [
+        "xgb"
+      ],
+      "linear_controls": [
+        "ols",
+        "ridge",
+        "lasso"
+      ],
+      "not_trained": [
+        "lgbm",
+        "catboost"
+      ]
+    },
+    "rolling_origin": {
+      "anchors": [
+        "2023-07-01",
+        "2024-01-01",
+        "2024-07-01",
+        "2025-01-01",
+        "2025-07-01"
+      ],
+      "inner_valid_months": 6,
+      "official_anchor": "2025-07-01",
+      "fold_frequency": "quarter",
+      "first_fold": "2023-07-01",
+      "last_fold_end": "2025-07-01",
+      "budget_hours": 12.0,
+      "projection": "first_anchor_seconds * sum(train_rows_k) / train_rows_first",
+      "fallback_anchors": [
+        "2023-07-01",
+        "2024-07-01",
+        "2025-07-01"
+      ]
+    },
+    "models": {
+      "ols": {},
+      "ridge": {
+        "alpha": [
+          0.1,
+          1.0,
+          10.0,
+          100.0,
+          1000.0
+        ]
+      },
+      "lasso": {
+        "alpha": [
+          0.0001,
+          0.001,
+          0.01,
+          0.1
+        ]
+      },
+      "xgb": {
+        "grid": [
+          {
+            "max_depth": 6,
+            "min_child_weight": 10
+          },
+          {
+            "max_depth": 8,
+            "min_child_weight": 100
+          }
+        ],
+        "params": {
+          "tree_method": "hist"
+        }
+      }
+    },
+    "trees": {
+      "learning_rate": [
+        0.03,
+        0.05,
+        0.1
+      ],
+      "rounds_per_lr": 100,
+      "patience_per_lr": 5,
+      "max_rounds": [
+        3334,
+        2000,
+        1000
+      ],
+      "patience": [
+        167,
+        100,
+        50
+      ],
+      "metric": "rmse",
+      "threads": 10,
+      "categorical": [
+        "cluster_id",
+        "dow"
+      ],
+      "dow_levels": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "estimate_median_fraction": 0.5
+    },
+    "run_kind": "full",
+    "title": "",
+    "scope": {
+      "models": [
+        "ols",
+        "ridge",
+        "lasso",
+        "xgb"
+      ],
+      "phase": "full",
+      "periods": [
+        "train",
+        "valid",
+        "test"
+      ]
+    }
+  },
+  "intraday": {
+    "stage": "intraday",
+    "markets": [
+      "NYSE",
+      "NASDAQ"
+    ],
+    "checkpoints": [
+      "10:00",
+      "12:00",
+      "14:00",
+      "15:00",
+      "15:30",
+      "15:50"
+    ],
+    "upstream": "daily_v2.toml",
+    "seed": 20261122,
+    "sample": {
+      "extra_required": [
+        "q_b"
+      ]
+    },
+    "schedule": {
+      "train": [
+        "2023-07-01",
+        "2025-01-01"
+      ],
+      "valid": [
+        "2025-01-01",
+        "2025-07-01"
+      ],
+      "final_fit": [
+        "2023-07-01",
+        "2025-07-01"
+      ]
+    },
+    "feature_sets": {
+      "intraday_core": [
+        "q_b",
+        "yD_hat"
+      ]
+    },
+    "baselines": {
+      "B0": "zero",
+      "B1": "q_b"
+    },
+    "experiment": [
+      {
+        "id": "I0",
+        "sets": [
+          "intraday_core"
+        ]
+      }
+    ],
+    "selection": {
+      "metric": "rmse",
+      "tolerance": 0.005,
+      "model_order": [
+        "linear",
+        "lgbm"
+      ],
+      "use_p_values": false
+    },
+    "models": {
+      "linear": {},
+      "lgbm": {
+        "grid": [
+          {
+            "num_leaves": 15,
+            "min_child_samples": 1000
+          },
+          {
+            "num_leaves": 63,
+            "min_child_samples": 1000
+          }
+        ],
+        "learning_rate": 0.05,
+        "max_rounds": 1000,
+        "early_stopping": 50,
+        "threads": 10,
+        "params": {
+          "deterministic": true,
+          "force_row_wise": true
+        }
+      }
+    },
+    "run_kind": "full",
+    "title": "",
+    "scope": {
+      "models": [
+        "linear",
+        "lgbm"
+      ],
+      "phase": "full",
+      "periods": [
+        "train",
+        "valid",
+        "test"
+      ]
+    }
+  },
+  "daily_hash": "959ea5f02d781f3fb2b53b81192bad87c794f6f75a8306b860a67940e65ff6ae",
+  "intraday_hash": "2b11ddc044619bd968c3a310d4fafdb6d43ddc9190d2b62a0661bbe2041ebb08",
+  "sources": {
+    "daily": {
+      "config": {
+        "path": "daily_v2.toml",
+        "sha256": "01feca21a52f6e69d8dc96cf665ebaf9c6ad436bdee471ae152cc46e4e12f5c0"
+      }
+    },
+    "intraday": {
+      "config": {
+        "path": "intraday_v2.toml",
+        "sha256": "47ba6dc81fe9177dd921108d1362eee6da6ce2be5627cec7c40e970e0a31fbff"
+      }
+    }
+  }
+}
