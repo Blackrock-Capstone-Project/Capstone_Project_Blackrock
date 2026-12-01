@@ -1,0 +1,75 @@
+{
+  "scope": "training period only: evaluation-sample rows with train_start <= date < valid_start; V and S not read",
+  "window": [
+    "2022-04-01",
+    "2025-01-01"
+  ],
+  "feature_fingerprint": "40fefddda0b3933c3f722b62061b126368b2453be6bbff632f44bb091927e1b4",
+  "git": {
+    "commit": "419495d9b0ebe5e613829c322869803c8357d121",
+    "dirty": false
+  },
+  "definitions": {
+    "dev_ma22": "y - a_ma22 (log closing-cross volume relative to its own 22-session mean)",
+    "err_har": "in-sample residual of the HAR baseline fitted on the same training rows (descriptive; HAR has dow and month_end/quarter_end/opex but no annual term)",
+    "se": "standard deviation of per-session cross-sectional means / sqrt(sessions)"
+  },
+  "excluded": "verified index-rebalance closes (S&P quarterly, Nasdaq-100 annual, Russell reconstitution, MSCI review) and XNYS half days are masked upstream and absent from the sample; statements cover ordinary sessions only",
+  "markets": {
+    "NYSE": {
+      "train_rows": 1071438,
+      "sessions": 660,
+      "months_with_3_years": 9,
+      "r2_session_err_har_by_calendar_month": 0.11144915743843631,
+      "r2_session_err_har_by_year_month": 0.12791039269580928,
+      "leave_one_year_out": [
+        {
+          "held_out_year": "2022",
+          "sessions": 181,
+          "sse_month_means": 3.641129273286462,
+          "sse_zero": 4.072588600277017
+        },
+        {
+          "held_out_year": "2023",
+          "sessions": 239,
+          "sse_month_means": 4.271333965654753,
+          "sse_zero": 4.760526705256544
+        },
+        {
+          "held_out_year": "2024",
+          "sessions": 240,
+          "sse_month_means": 3.1315336704158945,
+          "sse_zero": 3.2992407498923852
+        }
+      ]
+    },
+    "NASDAQ": {
+      "train_rows": 1533833,
+      "sessions": 660,
+      "months_with_3_years": 9,
+      "r2_session_err_har_by_calendar_month": 0.09492881821626209,
+      "r2_session_err_har_by_year_month": 0.11203377358688793,
+      "leave_one_year_out": [
+        {
+          "held_out_year": "2022",
+          "sessions": 181,
+          "sse_month_means": 10.573569059172769,
+          "sse_zero": 11.368771950856482
+        },
+        {
+          "held_out_year": "2023",
+          "sessions": 239,
+          "sse_month_means": 13.61291651918383,
+          "sse_zero": 14.82136721608968
+        },
+        {
+          "held_out_year": "2024",
+          "sessions": 240,
+          "sse_month_means": 8.086825664491972,
+          "sse_zero": 8.61772258482067
+        }
+      ]
+    }
+  },
+  "seconds": 3.063812541004154
+}
