@@ -44,6 +44,14 @@
 - **年度周期。** D1Y 在锚点、walk-forward 与测试期都没有可靠增益（测试 −0.48%，p 0.26；−0.12%，p 0.63）。训练期存在可重复的季度节律，但单个年频 sin/cos 对没有稳定利用它。
 - **盘中修正。** 所选 g_b 均为线性，相对 B0 的 RMSE 降幅随检查点增大：NYSE 1.5% → 3.6%，Nasdaq 1.6% → 3.1%（10:00 → 15:50），p < 0.001。B1 远差于 B0，因为 `q_b` 的弹性只有约 0.1–0.23。
 
+## 4a. CatBoost 对照（`results/full-6a10738df5d2/`，design M12）
+
+在 XGBoost 测试结果查看之后，按同一流程以 CatBoost 为日频模型族运行一次，只作描述性对照，不替换 XGBoost C_final；测试期为第二次读取。
+- 各锚点的 E* 与 XGBoost 相同，C_final 同样是 D1。
+- 测试期 RMSE：NYSE 0.4012（XGBoost 0.4016），Nasdaq 0.6350（0.6350）；两库 walk-forward `yD_hat` 相关系数约 0.999。
+- D1Y 同样没有可靠增益；盘中修正增益相同。
+- 耗时 1h46m，约为 XGBoost 的 4.7 倍。
+
 ## 5. 命令
 
 ```bash
@@ -52,4 +60,6 @@ python -m auction_models run-full
 python -m auction_models view-full Data/experiments/<run_id>
 python -m auction_models evaluate-test Data/experiments/<run_id>
 python -m auction_models publish-full Data/experiments/<run_id>
+# CatBoost 对照（design M12）
+python -m auction_models run-full --daily experiments/daily_v2_catboost.toml --intraday experiments/intraday_v2_catboost.toml
 ```

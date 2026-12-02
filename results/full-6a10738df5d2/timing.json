@@ -1,0 +1,26 @@
+{
+  "stages": {
+    "anchors_s": 5262.050986624992,
+    "folds_s": 460.0768668749952,
+    "final_s": 554.6722296250082,
+    "gb_s": 64.32506629099953
+  },
+  "family": [
+    "catboost"
+  ],
+  "fits": {
+    "tree_anchor": 420,
+    "tree_fold": 32,
+    "tree_final": 14,
+    "linear": 30,
+    "gb_linear": 24,
+    "gb_lgbm": 36
+  },
+  "total_s": 6345.332421250001,
+  "models_trained": {
+    "daily_xgboost": 0,
+    "daily_catboost": 466,
+    "daily_lightgbm": 0,
+    "note": "daily family CatBoost; not trained: lgbm, xgb"
+  }
+}

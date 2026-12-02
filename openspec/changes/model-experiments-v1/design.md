@@ -239,6 +239,12 @@ D2 与 D3 统一使用 `pf_lshare`、`pf_dev_std`（features-v2，`e_s` 为 ln �
 - 锚点内部验证与 walk-forward 样本外误差也并列报告；这两部分未受测试期影响。
 - 运行耗时与拟合次数单独记录。
 
+**M12 执行记录。**
+- 登记提交 `3f74e8d`。完整运行 `6a10738df5d2`：首锚点 6m48s，预计 1h16m20s，半年度日程；实际 1h45m45s。
+- 训练次数：CatBoost 466（锚点 420、折 32、最终 14），线性/HAR 30，g_b 线性 24、LightGBM 36；XGBoost 与日频 LightGBM 0。
+- 验证结果首次查看 2026-12-01 21:15:43 −05:00；测试评估执行一次，83 个冻结文件核对通过。
+- 各锚点 E* 与 XGBoost 运行相同；C_final = CatBoost D1（两市场）。测试期 RMSE 差距 −0.09%（NYSE）、+0.00%（Nasdaq），只作描述。结果见 `results/full-6a10738df5d2/README.md`。
+
 ## Risks / Trade-offs
 
 - [验证期短，DM 功效低] → 报告置信区间；不以不显著作为"无效"的证明。

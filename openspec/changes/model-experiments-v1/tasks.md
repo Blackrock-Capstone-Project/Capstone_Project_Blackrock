@@ -76,6 +76,6 @@
 
 - [x] 8.1 登记（运行前提交）：design M12、spec 新增要求、`experiments/daily_v2_catboost.toml`、`intraday_v2_catboost.toml`；`full.py` 按 `[family].selection` 运行单一树模型库，披露文本来自配置
 - [x] 8.2 测试：CatBoost 配置与 XGBoost 配置只差模型族；合成数据上 CatBoost-only 完整运行（不训练 XGBoost、日频 LightGBM）与测试评估、披露写入报告（`tests/test_models_full.py`，合成数据）
-- [ ] 8.3 真实数据运行 `run-full --daily experiments/daily_v2_catboost.toml --intraday experiments/intraday_v2_catboost.toml`；`view-full`；`evaluate-test`；发布 `results/full-<run_id>/`
-- [ ] 8.4 与 XGBoost 运行 `6a5519f0661f` 的并列对照（验证、walk-forward、测试期同样本）写入报告，测试期差异只作描述
+- [x] 8.3 真实数据运行 `run-full --daily experiments/daily_v2_catboost.toml --intraday experiments/intraday_v2_catboost.toml`；`view-full`；`evaluate-test`；发布 `results/full-<run_id>/` （run `6a10738df5d2`，提交 `3f74e8d`；半年度日程，1h45m45s；CatBoost 466 次，XGBoost 与日频 LightGBM 0 次；首次查看 2026-12-01 21:15:43 −05:00；测试评估一次）
+- [x] 8.4 与 XGBoost 运行 `6a5519f0661f` 的并列对照（验证、walk-forward、测试期同样本）写入报告，测试期差异只作描述 （`results/full-6a10738df5d2/README.md`；各锚点 E* 相同，测试期 C_final RMSE 差 −0.09%（NYSE）、+0.00%（Nasdaq））
 

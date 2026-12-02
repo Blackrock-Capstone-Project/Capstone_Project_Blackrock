@@ -1,0 +1,866 @@
+{
+  "NYSE": {
+    "anchor": "2025-07-01",
+    "market": "NYSE",
+    "official": true,
+    "family": [
+      "catboost"
+    ],
+    "not_trained": [
+      "lgbm",
+      "xgb"
+    ],
+    "fit_window": [
+      "2022-04-01",
+      "2025-01-01"
+    ],
+    "inner_valid": [
+      "2025-01-01",
+      "2025-07-01"
+    ],
+    "n_fit_rows": 1071438,
+    "n_valid_rows": 186288,
+    "sample_hash_valid": "4bc160a41f6d82401a8b7b85cfa94ee187efb2a136756847c60479f9efa9648d",
+    "selection": {
+      "model_families": [
+        "catboost"
+      ],
+      "tolerance": 0.005,
+      "metric": "rmse",
+      "best_hyperparameters": [
+        {
+          "experiment": "D1",
+          "model": "catboost",
+          "K": null,
+          "hp_id": "depth=8,l2_leaf_reg=3,learning_rate=0.03",
+          "grid_index": 3,
+          "rmse": 0.39960567493282073
+        },
+        {
+          "experiment": "D1Y",
+          "model": "catboost",
+          "K": null,
+          "hp_id": "depth=8,l2_leaf_reg=3,learning_rate=0.03",
+          "grid_index": 3,
+          "rmse": 0.4034416121336206
+        },
+        {
+          "experiment": "D2",
+          "model": "catboost",
+          "K": 3.0,
+          "hp_id": "depth=8,l2_leaf_reg=3,learning_rate=0.03",
+          "grid_index": 3,
+          "rmse": 0.3993206813460213
+        },
+        {
+          "experiment": "D2",
+          "model": "catboost",
+          "K": 5.0,
+          "hp_id": "depth=8,l2_leaf_reg=3,learning_rate=0.03",
+          "grid_index": 3,
+          "rmse": 0.39940354884992
+        },
+        {
+          "experiment": "D2",
+          "model": "catboost",
+          "K": 8.0,
+          "hp_id": "depth=8,l2_leaf_reg=3,learning_rate=0.05",
+          "grid_index": 4,
+          "rmse": 0.39944136091475735
+        },
+        {
+          "experiment": "D2",
+          "model": "catboost",
+          "K": 10.0,
+          "hp_id": "depth=6,l2_leaf_reg=3,learning_rate=0.03",
+          "grid_index": 0,
+          "rmse": 0.399378199276389
+        },
+        {
+          "experiment": "D3",
+          "model": "catboost",
+          "K": null,
+          "hp_id": "depth=8,l2_leaf_reg=3,learning_rate=0.03",
+          "grid_index": 3,
+          "rmse": 0.39854246300468726
+        }
+      ],
+      "K": {
+        "R": {
+          "3": 0.3993206813460213,
+          "5": 0.39940354884992,
+          "8": 0.39944136091475735,
+          "10": 0.399378199276389
+        },
+        "limit": 0.40131728475275136,
+        "K_star": 3
+      },
+      "experiment": {
+        "R": {
+          "D1": 0.39960567493282073,
+          "D1Y": 0.4034416121336206,
+          "D2": 0.3993206813460213,
+          "D3": 0.39854246300468726
+        },
+        "limit": 0.40053517531971067,
+        "candidates": [
+          "D1",
+          "D3",
+          "D2"
+        ],
+        "order": [
+          "D1",
+          "D3",
+          "D2",
+          "D1Y"
+        ],
+        "E_star": "D1",
+        "retention": "不采用画像与聚类"
+      },
+      "model": {
+        "model": "catboost",
+        "hp_id": "depth=8,l2_leaf_reg=3,learning_rate=0.03",
+        "rmse": 0.39960567493282073,
+        "K": null
+      }
+    },
+    "config": {
+      "experiment": "D1",
+      "K": null,
+      "model": "catboost",
+      "hp": {
+        "depth": 8,
+        "l2_leaf_reg": 3,
+        "learning_rate": 0.03
+      },
+      "hp_id": "depth=8,l2_leaf_reg=3,learning_rate=0.03",
+      "best_n_trees": 2628,
+      "learning_rate": 0.03,
+      "valid_rmse": 0.39960567493282073,
+      "anchor": "2025-07-01",
+      "market": "NYSE",
+      "config_hash": "aee2efccaff3766773f554e9ddf583c534890bb6220fec3df766fc82a7864166",
+      "config_id": "b41133df014a80cb"
+    },
+    "specs": {
+      "D1_catboost": {
+        "experiment": "D1",
+        "K": null,
+        "model": "catboost",
+        "hp": {
+          "depth": 8,
+          "l2_leaf_reg": 3,
+          "learning_rate": 0.03
+        },
+        "hp_id": "depth=8,l2_leaf_reg=3,learning_rate=0.03",
+        "best_n_trees": 2628,
+        "learning_rate": 0.03,
+        "valid_rmse": 0.39960567493282073
+      },
+      "D1Y_catboost": {
+        "experiment": "D1Y",
+        "K": null,
+        "model": "catboost",
+        "hp": {
+          "depth": 8,
+          "l2_leaf_reg": 3,
+          "learning_rate": 0.03
+        },
+        "hp_id": "depth=8,l2_leaf_reg=3,learning_rate=0.03",
+        "best_n_trees": 801,
+        "learning_rate": 0.03,
+        "valid_rmse": 0.4034416121336206
+      },
+      "D2_K3_catboost": {
+        "experiment": "D2",
+        "K": 3,
+        "model": "catboost",
+        "hp": {
+          "depth": 8,
+          "l2_leaf_reg": 3,
+          "learning_rate": 0.03
+        },
+        "hp_id": "depth=8,l2_leaf_reg=3,learning_rate=0.03",
+        "best_n_trees": 1977,
+        "learning_rate": 0.03,
+        "valid_rmse": 0.3993206813460213
+      },
+      "D2_K5_catboost": {
+        "experiment": "D2",
+        "K": 5,
+        "model": "catboost",
+        "hp": {
+          "depth": 8,
+          "l2_leaf_reg": 3,
+          "learning_rate": 0.03
+        },
+        "hp_id": "depth=8,l2_leaf_reg=3,learning_rate=0.03",
+        "best_n_trees": 2578,
+        "learning_rate": 0.03,
+        "valid_rmse": 0.39940354884992
+      },
+      "D2_K8_catboost": {
+        "experiment": "D2",
+        "K": 8,
+        "model": "catboost",
+        "hp": {
+          "depth": 8,
+          "l2_leaf_reg": 3,
+          "learning_rate": 0.05
+        },
+        "hp_id": "depth=8,l2_leaf_reg=3,learning_rate=0.05",
+        "best_n_trees": 1699,
+        "learning_rate": 0.05,
+        "valid_rmse": 0.39944136091475735
+      },
+      "D2_K10_catboost": {
+        "experiment": "D2",
+        "K": 10,
+        "model": "catboost",
+        "hp": {
+          "depth": 6,
+          "l2_leaf_reg": 3,
+          "learning_rate": 0.03
+        },
+        "hp_id": "depth=6,l2_leaf_reg=3,learning_rate=0.03",
+        "best_n_trees": 3333,
+        "learning_rate": 0.03,
+        "valid_rmse": 0.399378199276389
+      },
+      "D3_catboost": {
+        "experiment": "D3",
+        "K": null,
+        "model": "catboost",
+        "hp": {
+          "depth": 8,
+          "l2_leaf_reg": 3,
+          "learning_rate": 0.03
+        },
+        "hp_id": "depth=8,l2_leaf_reg=3,learning_rate=0.03",
+        "best_n_trees": 2101,
+        "learning_rate": 0.03,
+        "valid_rmse": 0.39854246300468726
+      }
+    },
+    "baselines_rmse": {
+      "naive_last": 0.5098393433656436,
+      "ma22": 0.438925636875262
+    },
+    "d1_vs_d1y": {
+      "catboost": {
+        "rmse_D1": 0.39960567493282073,
+        "rmse_D1Y": 0.4034416121336206,
+        "pct_change": 0.9599306119575823,
+        "dm_stat": 2.374184760192763,
+        "dm_p": 0.017587747334169332,
+        "dm_ci95": [
+          0.0005364890953238883,
+          0.0056140232196863656
+        ],
+        "sessions": 117
+      }
+    },
+    "controls": [
+      {
+        "model": "har",
+        "experiment": "baseline",
+        "hp_id": "default",
+        "rmse": 0.4079010815637385,
+        "anchor": "2025-07-01",
+        "market": "NYSE",
+        "n": 186288,
+        "sample_hash": "4bc160a41f6d82401a8b7b85cfa94ee187efb2a136756847c60479f9efa9648d",
+        "role": "control (reported only)"
+      },
+      {
+        "model": "ols",
+        "experiment": "D1",
+        "hp_id": "default",
+        "grid_index": 0,
+        "rmse": 0.40160157819620235,
+        "converged": true,
+        "anchor": "2025-07-01",
+        "market": "NYSE",
+        "n": 186288,
+        "sample_hash": "4bc160a41f6d82401a8b7b85cfa94ee187efb2a136756847c60479f9efa9648d",
+        "role": "control (reported only)"
+      },
+      {
+        "model": "ridge",
+        "experiment": "D1",
+        "hp_id": "alpha=0.1",
+        "grid_index": 0,
+        "rmse": 0.4016015867696934,
+        "converged": true,
+        "anchor": "2025-07-01",
+        "market": "NYSE",
+        "n": 186288,
+        "sample_hash": "4bc160a41f6d82401a8b7b85cfa94ee187efb2a136756847c60479f9efa9648d",
+        "role": "control (reported only)"
+      },
+      {
+        "model": "ridge",
+        "experiment": "D1",
+        "hp_id": "alpha=1",
+        "grid_index": 1,
+        "rmse": 0.40160166394584007,
+        "converged": true,
+        "anchor": "2025-07-01",
+        "market": "NYSE",
+        "n": 186288,
+        "sample_hash": "4bc160a41f6d82401a8b7b85cfa94ee187efb2a136756847c60479f9efa9648d",
+        "role": "control (reported only)"
+      },
+      {
+        "model": "ridge",
+        "experiment": "D1",
+        "hp_id": "alpha=10",
+        "grid_index": 2,
+        "rmse": 0.401602437228293,
+        "converged": true,
+        "anchor": "2025-07-01",
+        "market": "NYSE",
+        "n": 186288,
+        "sample_hash": "4bc160a41f6d82401a8b7b85cfa94ee187efb2a136756847c60479f9efa9648d",
+        "role": "control (reported only)"
+      },
+      {
+        "model": "ridge",
+        "experiment": "D1",
+        "hp_id": "alpha=100",
+        "grid_index": 3,
+        "rmse": 0.40161031999390895,
+        "converged": true,
+        "anchor": "2025-07-01",
+        "market": "NYSE",
+        "n": 186288,
+        "sample_hash": "4bc160a41f6d82401a8b7b85cfa94ee187efb2a136756847c60479f9efa9648d",
+        "role": "control (reported only)"
+      },
+      {
+        "model": "ridge",
+        "experiment": "D1",
+        "hp_id": "alpha=1000",
+        "grid_index": 4,
+        "rmse": 0.40170220855111183,
+        "converged": true,
+        "anchor": "2025-07-01",
+        "market": "NYSE",
+        "n": 186288,
+        "sample_hash": "4bc160a41f6d82401a8b7b85cfa94ee187efb2a136756847c60479f9efa9648d",
+        "role": "control (reported only)"
+      },
+      {
+        "model": "lasso",
+        "experiment": "D1",
+        "hp_id": "alpha=0.0001",
+        "grid_index": 0,
+        "rmse": 0.40159855749689305,
+        "converged": true,
+        "anchor": "2025-07-01",
+        "market": "NYSE",
+        "n": 186288,
+        "sample_hash": "4bc160a41f6d82401a8b7b85cfa94ee187efb2a136756847c60479f9efa9648d",
+        "role": "control (reported only)"
+      },
+      {
+        "model": "lasso",
+        "experiment": "D1",
+        "hp_id": "alpha=0.001",
+        "grid_index": 1,
+        "rmse": 0.4016649090175225,
+        "converged": true,
+        "anchor": "2025-07-01",
+        "market": "NYSE",
+        "n": 186288,
+        "sample_hash": "4bc160a41f6d82401a8b7b85cfa94ee187efb2a136756847c60479f9efa9648d",
+        "role": "control (reported only)"
+      },
+      {
+        "model": "lasso",
+        "experiment": "D1",
+        "hp_id": "alpha=0.01",
+        "grid_index": 2,
+        "rmse": 0.40543739574940374,
+        "converged": true,
+        "anchor": "2025-07-01",
+        "market": "NYSE",
+        "n": 186288,
+        "sample_hash": "4bc160a41f6d82401a8b7b85cfa94ee187efb2a136756847c60479f9efa9648d",
+        "role": "control (reported only)"
+      },
+      {
+        "model": "lasso",
+        "experiment": "D1",
+        "hp_id": "alpha=0.1",
+        "grid_index": 3,
+        "rmse": 0.4290495825446738,
+        "converged": true,
+        "anchor": "2025-07-01",
+        "market": "NYSE",
+        "n": 186288,
+        "sample_hash": "4bc160a41f6d82401a8b7b85cfa94ee187efb2a136756847c60479f9efa9648d",
+        "role": "control (reported only)"
+      }
+    ],
+    "linear_control_choice": {
+      "ols": {
+        "hp": {},
+        "hp_id": "default",
+        "valid_rmse": 0.40160157819620235
+      },
+      "ridge": {
+        "hp": {
+          "alpha": 0.1
+        },
+        "hp_id": "alpha=0.1",
+        "valid_rmse": 0.4016015867696934
+      },
+      "lasso": {
+        "hp": {
+          "alpha": 0.0001
+        },
+        "hp_id": "alpha=0.0001",
+        "valid_rmse": 0.40159855749689305
+      }
+    },
+    "fits": {
+      "tree": 42,
+      "linear": 11
+    },
+    "seconds": 1078.1243502080033,
+    "disclosure": "CatBoost comparison run (design M12), registered 2026-12-01 AFTER the test evaluation of the XGBoost full run 6a5519f0661f had been viewed, at the researcher's request. It repeats the M11 procedure (anchors, walk-forward, final refit, g_b, one test evaluation) with CatBoost as the only daily tree family; grid and params are copied unchanged from daily_v1.toml (registered 2026-11-28). The direction change M11 (XGBoost as the daily family) was decided after viewing partial validation results and is NOT the output of the pre-registered per-market rule, which picked CatBoost for NYSE in 0a4cd62dcdd6. This run cannot replace the frozen XGBoost C_final; its test numbers are a descriptive comparison and a second read of the same test period. XGBoost and LightGBM daily candidates were not trained in this run. D1Y (annual cycle) is a post-hoc experiment, last in the experiment order."
+  },
+  "NASDAQ": {
+    "anchor": "2025-07-01",
+    "market": "NASDAQ",
+    "official": true,
+    "family": [
+      "catboost"
+    ],
+    "not_trained": [
+      "lgbm",
+      "xgb"
+    ],
+    "fit_window": [
+      "2022-04-01",
+      "2025-01-01"
+    ],
+    "inner_valid": [
+      "2025-01-01",
+      "2025-07-01"
+    ],
+    "n_fit_rows": 1533833,
+    "n_valid_rows": 249186,
+    "sample_hash_valid": "2cf6f160eb3c0e1ad8ddaac9d67bcc103f1674dd458168f97f2d8f2bd8dcd157",
+    "selection": {
+      "model_families": [
+        "catboost"
+      ],
+      "tolerance": 0.005,
+      "metric": "rmse",
+      "best_hyperparameters": [
+        {
+          "experiment": "D1",
+          "model": "catboost",
+          "K": null,
+          "hp_id": "depth=8,l2_leaf_reg=3,learning_rate=0.03",
+          "grid_index": 3,
+          "rmse": 0.6644629187372023
+        },
+        {
+          "experiment": "D1Y",
+          "model": "catboost",
+          "K": null,
+          "hp_id": "depth=6,l2_leaf_reg=3,learning_rate=0.03",
+          "grid_index": 0,
+          "rmse": 0.6677754449899698
+        },
+        {
+          "experiment": "D2",
+          "model": "catboost",
+          "K": 3.0,
+          "hp_id": "depth=8,l2_leaf_reg=3,learning_rate=0.03",
+          "grid_index": 3,
+          "rmse": 0.6631796177448818
+        },
+        {
+          "experiment": "D2",
+          "model": "catboost",
+          "K": 5.0,
+          "hp_id": "depth=6,l2_leaf_reg=3,learning_rate=0.05",
+          "grid_index": 1,
+          "rmse": 0.6633501134624769
+        },
+        {
+          "experiment": "D2",
+          "model": "catboost",
+          "K": 8.0,
+          "hp_id": "depth=8,l2_leaf_reg=3,learning_rate=0.03",
+          "grid_index": 3,
+          "rmse": 0.6628652752506755
+        },
+        {
+          "experiment": "D2",
+          "model": "catboost",
+          "K": 10.0,
+          "hp_id": "depth=8,l2_leaf_reg=3,learning_rate=0.03",
+          "grid_index": 3,
+          "rmse": 0.6627365645976531
+        },
+        {
+          "experiment": "D3",
+          "model": "catboost",
+          "K": null,
+          "hp_id": "depth=8,l2_leaf_reg=3,learning_rate=0.03",
+          "grid_index": 3,
+          "rmse": 0.6621901814310848
+        }
+      ],
+      "K": {
+        "R": {
+          "3": 0.6631796177448818,
+          "5": 0.6633501134624769,
+          "8": 0.6628652752506755,
+          "10": 0.6627365645976531
+        },
+        "limit": 0.6660502474206412,
+        "K_star": 3
+      },
+      "experiment": {
+        "R": {
+          "D1": 0.6644629187372023,
+          "D1Y": 0.6677754449899698,
+          "D2": 0.6631796177448818,
+          "D3": 0.6621901814310848
+        },
+        "limit": 0.6655011323382402,
+        "candidates": [
+          "D1",
+          "D3",
+          "D2"
+        ],
+        "order": [
+          "D1",
+          "D3",
+          "D2",
+          "D1Y"
+        ],
+        "E_star": "D1",
+        "retention": "不采用画像与聚类"
+      },
+      "model": {
+        "model": "catboost",
+        "hp_id": "depth=8,l2_leaf_reg=3,learning_rate=0.03",
+        "rmse": 0.6644629187372023,
+        "K": null
+      }
+    },
+    "config": {
+      "experiment": "D1",
+      "K": null,
+      "model": "catboost",
+      "hp": {
+        "depth": 8,
+        "l2_leaf_reg": 3,
+        "learning_rate": 0.03
+      },
+      "hp_id": "depth=8,l2_leaf_reg=3,learning_rate=0.03",
+      "best_n_trees": 1300,
+      "learning_rate": 0.03,
+      "valid_rmse": 0.6644629187372023,
+      "anchor": "2025-07-01",
+      "market": "NASDAQ",
+      "config_hash": "aee2efccaff3766773f554e9ddf583c534890bb6220fec3df766fc82a7864166",
+      "config_id": "2c7b8f8f0a0ca53b"
+    },
+    "specs": {
+      "D1_catboost": {
+        "experiment": "D1",
+        "K": null,
+        "model": "catboost",
+        "hp": {
+          "depth": 8,
+          "l2_leaf_reg": 3,
+          "learning_rate": 0.03
+        },
+        "hp_id": "depth=8,l2_leaf_reg=3,learning_rate=0.03",
+        "best_n_trees": 1300,
+        "learning_rate": 0.03,
+        "valid_rmse": 0.6644629187372023
+      },
+      "D1Y_catboost": {
+        "experiment": "D1Y",
+        "K": null,
+        "model": "catboost",
+        "hp": {
+          "depth": 6,
+          "l2_leaf_reg": 3,
+          "learning_rate": 0.03
+        },
+        "hp_id": "depth=6,l2_leaf_reg=3,learning_rate=0.03",
+        "best_n_trees": 370,
+        "learning_rate": 0.03,
+        "valid_rmse": 0.6677754449899698
+      },
+      "D2_K3_catboost": {
+        "experiment": "D2",
+        "K": 3,
+        "model": "catboost",
+        "hp": {
+          "depth": 8,
+          "l2_leaf_reg": 3,
+          "learning_rate": 0.03
+        },
+        "hp_id": "depth=8,l2_leaf_reg=3,learning_rate=0.03",
+        "best_n_trees": 1625,
+        "learning_rate": 0.03,
+        "valid_rmse": 0.6631796177448818
+      },
+      "D2_K5_catboost": {
+        "experiment": "D2",
+        "K": 5,
+        "model": "catboost",
+        "hp": {
+          "depth": 6,
+          "l2_leaf_reg": 3,
+          "learning_rate": 0.05
+        },
+        "hp_id": "depth=6,l2_leaf_reg=3,learning_rate=0.05",
+        "best_n_trees": 863,
+        "learning_rate": 0.05,
+        "valid_rmse": 0.6633501134624769
+      },
+      "D2_K8_catboost": {
+        "experiment": "D2",
+        "K": 8,
+        "model": "catboost",
+        "hp": {
+          "depth": 8,
+          "l2_leaf_reg": 3,
+          "learning_rate": 0.03
+        },
+        "hp_id": "depth=8,l2_leaf_reg=3,learning_rate=0.03",
+        "best_n_trees": 1244,
+        "learning_rate": 0.03,
+        "valid_rmse": 0.6628652752506755
+      },
+      "D2_K10_catboost": {
+        "experiment": "D2",
+        "K": 10,
+        "model": "catboost",
+        "hp": {
+          "depth": 8,
+          "l2_leaf_reg": 3,
+          "learning_rate": 0.03
+        },
+        "hp_id": "depth=8,l2_leaf_reg=3,learning_rate=0.03",
+        "best_n_trees": 1245,
+        "learning_rate": 0.03,
+        "valid_rmse": 0.6627365645976531
+      },
+      "D3_catboost": {
+        "experiment": "D3",
+        "K": null,
+        "model": "catboost",
+        "hp": {
+          "depth": 8,
+          "l2_leaf_reg": 3,
+          "learning_rate": 0.03
+        },
+        "hp_id": "depth=8,l2_leaf_reg=3,learning_rate=0.03",
+        "best_n_trees": 1469,
+        "learning_rate": 0.03,
+        "valid_rmse": 0.6621901814310848
+      }
+    },
+    "baselines_rmse": {
+      "naive_last": 0.8437216639266084,
+      "ma22": 0.7364041774154875
+    },
+    "d1_vs_d1y": {
+      "catboost": {
+        "rmse_D1": 0.6644629187372023,
+        "rmse_D1Y": 0.6677754449899698,
+        "pct_change": 0.4985268792821129,
+        "dm_stat": 1.634069503439726,
+        "dm_p": 0.10224425747755866,
+        "dm_ci95": [
+          -0.0008783818901202615,
+          0.009686008510931595
+        ],
+        "sessions": 117
+      }
+    },
+    "controls": [
+      {
+        "model": "har",
+        "experiment": "baseline",
+        "hp_id": "default",
+        "rmse": 0.6800926477987773,
+        "anchor": "2025-07-01",
+        "market": "NASDAQ",
+        "n": 249186,
+        "sample_hash": "2cf6f160eb3c0e1ad8ddaac9d67bcc103f1674dd458168f97f2d8f2bd8dcd157",
+        "role": "control (reported only)"
+      },
+      {
+        "model": "ols",
+        "experiment": "D1",
+        "hp_id": "default",
+        "grid_index": 0,
+        "rmse": 0.66947470899522,
+        "converged": true,
+        "anchor": "2025-07-01",
+        "market": "NASDAQ",
+        "n": 249186,
+        "sample_hash": "2cf6f160eb3c0e1ad8ddaac9d67bcc103f1674dd458168f97f2d8f2bd8dcd157",
+        "role": "control (reported only)"
+      },
+      {
+        "model": "ridge",
+        "experiment": "D1",
+        "hp_id": "alpha=0.1",
+        "grid_index": 0,
+        "rmse": 0.6694747124340864,
+        "converged": true,
+        "anchor": "2025-07-01",
+        "market": "NASDAQ",
+        "n": 249186,
+        "sample_hash": "2cf6f160eb3c0e1ad8ddaac9d67bcc103f1674dd458168f97f2d8f2bd8dcd157",
+        "role": "control (reported only)"
+      },
+      {
+        "model": "ridge",
+        "experiment": "D1",
+        "hp_id": "alpha=1",
+        "grid_index": 1,
+        "rmse": 0.669474743389954,
+        "converged": true,
+        "anchor": "2025-07-01",
+        "market": "NASDAQ",
+        "n": 249186,
+        "sample_hash": "2cf6f160eb3c0e1ad8ddaac9d67bcc103f1674dd458168f97f2d8f2bd8dcd157",
+        "role": "control (reported only)"
+      },
+      {
+        "model": "ridge",
+        "experiment": "D1",
+        "hp_id": "alpha=10",
+        "grid_index": 2,
+        "rmse": 0.6694750535957316,
+        "converged": true,
+        "anchor": "2025-07-01",
+        "market": "NASDAQ",
+        "n": 249186,
+        "sample_hash": "2cf6f160eb3c0e1ad8ddaac9d67bcc103f1674dd458168f97f2d8f2bd8dcd157",
+        "role": "control (reported only)"
+      },
+      {
+        "model": "ridge",
+        "experiment": "D1",
+        "hp_id": "alpha=100",
+        "grid_index": 3,
+        "rmse": 0.6694782200462919,
+        "converged": true,
+        "anchor": "2025-07-01",
+        "market": "NASDAQ",
+        "n": 249186,
+        "sample_hash": "2cf6f160eb3c0e1ad8ddaac9d67bcc103f1674dd458168f97f2d8f2bd8dcd157",
+        "role": "control (reported only)"
+      },
+      {
+        "model": "ridge",
+        "experiment": "D1",
+        "hp_id": "alpha=1000",
+        "grid_index": 4,
+        "rmse": 0.6695160210833427,
+        "converged": true,
+        "anchor": "2025-07-01",
+        "market": "NASDAQ",
+        "n": 249186,
+        "sample_hash": "2cf6f160eb3c0e1ad8ddaac9d67bcc103f1674dd458168f97f2d8f2bd8dcd157",
+        "role": "control (reported only)"
+      },
+      {
+        "model": "lasso",
+        "experiment": "D1",
+        "hp_id": "alpha=0.0001",
+        "grid_index": 0,
+        "rmse": 0.6694770799104688,
+        "converged": true,
+        "anchor": "2025-07-01",
+        "market": "NASDAQ",
+        "n": 249186,
+        "sample_hash": "2cf6f160eb3c0e1ad8ddaac9d67bcc103f1674dd458168f97f2d8f2bd8dcd157",
+        "role": "control (reported only)"
+      },
+      {
+        "model": "lasso",
+        "experiment": "D1",
+        "hp_id": "alpha=0.001",
+        "grid_index": 1,
+        "rmse": 0.6695539977253444,
+        "converged": true,
+        "anchor": "2025-07-01",
+        "market": "NASDAQ",
+        "n": 249186,
+        "sample_hash": "2cf6f160eb3c0e1ad8ddaac9d67bcc103f1674dd458168f97f2d8f2bd8dcd157",
+        "role": "control (reported only)"
+      },
+      {
+        "model": "lasso",
+        "experiment": "D1",
+        "hp_id": "alpha=0.01",
+        "grid_index": 2,
+        "rmse": 0.6745826425028484,
+        "converged": true,
+        "anchor": "2025-07-01",
+        "market": "NASDAQ",
+        "n": 249186,
+        "sample_hash": "2cf6f160eb3c0e1ad8ddaac9d67bcc103f1674dd458168f97f2d8f2bd8dcd157",
+        "role": "control (reported only)"
+      },
+      {
+        "model": "lasso",
+        "experiment": "D1",
+        "hp_id": "alpha=0.1",
+        "grid_index": 3,
+        "rmse": 0.6927743282773147,
+        "converged": true,
+        "anchor": "2025-07-01",
+        "market": "NASDAQ",
+        "n": 249186,
+        "sample_hash": "2cf6f160eb3c0e1ad8ddaac9d67bcc103f1674dd458168f97f2d8f2bd8dcd157",
+        "role": "control (reported only)"
+      }
+    ],
+    "linear_control_choice": {
+      "ols": {
+        "hp": {},
+        "hp_id": "default",
+        "valid_rmse": 0.66947470899522
+      },
+      "ridge": {
+        "hp": {
+          "alpha": 0.1
+        },
+        "hp_id": "alpha=0.1",
+        "valid_rmse": 0.6694747124340864
+      },
+      "lasso": {
+        "hp": {
+          "alpha": 0.0001
+        },
+        "hp_id": "alpha=0.0001",
+        "valid_rmse": 0.6694770799104688
+      }
+    },
+    "fits": {
+      "tree": 42,
+      "linear": 11
+    },
+    "seconds": 925.017682708989,
+    "disclosure": "CatBoost comparison run (design M12), registered 2026-12-01 AFTER the test evaluation of the XGBoost full run 6a5519f0661f had been viewed, at the researcher's request. It repeats the M11 procedure (anchors, walk-forward, final refit, g_b, one test evaluation) with CatBoost as the only daily tree family; grid and params are copied unchanged from daily_v1.toml (registered 2026-11-28). The direction change M11 (XGBoost as the daily family) was decided after viewing partial validation results and is NOT the output of the pre-registered per-market rule, which picked CatBoost for NYSE in 0a4cd62dcdd6. This run cannot replace the frozen XGBoost C_final; its test numbers are a descriptive comparison and a second read of the same test period. XGBoost and LightGBM daily candidates were not trained in this run. D1Y (annual cycle) is a post-hoc experiment, last in the experiment order."
+  }
+}

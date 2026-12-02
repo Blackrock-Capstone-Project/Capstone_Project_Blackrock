@@ -1,0 +1,502 @@
+{
+  "run_id": "6a10738df5d2",
+  "run_kind": "full",
+  "started": "2026-12-01T19:29:51-05:00",
+  "finished": "2026-12-01T21:15:37-05:00",
+  "git": {
+    "commit": "3f74e8d32a8f2e48cb9c21a9927d283df8adb2e7",
+    "dirty": false
+  },
+  "feature_version": "features-v2",
+  "feature_fingerprint": "40fefddda0b3933c3f722b62061b126368b2453be6bbff632f44bb091927e1b4",
+  "versions": {
+    "python": "3.13.1",
+    "platform": "macOS-15.6.1-arm64-arm-64bit-Mach-O",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.17.1",
+    "pyarrow": "26.0.1",
+    "lightgbm": "4.7.0",
+    "xgboost": "3.4.1",
+    "catboost": "1.2.10",
+    "threadpoolctl": "3.8.0"
+  },
+  "environment": {
+    "os": "macOS-15.6.1-arm64-arm-64bit-Mach-O",
+    "machine": "arm64",
+    "cpu": "Apple M4 Pro",
+    "logical_cpus": 14,
+    "tree_threads": 10,
+    "tree_params": {
+      "catboost": {
+        "one_hot_max_size": 11,
+        "boosting_type": "Plain"
+      }
+    },
+    "kmeans_threads": 1
+  },
+  "read_log": {
+    "profiles": {
+      "file": "profiles/profiles.parquet",
+      "opened": true,
+      "rows_kept": 221296,
+      "method": "pyarrow filter month < 2025-07"
+    },
+    "daily": {
+      "NYSE": [
+        {
+          "file": "daily/NYSE/2022.parquet",
+          "opened": true,
+          "rows_kept": 504421,
+          "method": "pyarrow filter date < 2025-07-01"
+        },
+        {
+          "file": "daily/NYSE/2023.parquet",
+          "opened": true,
+          "rows_kept": 466363,
+          "method": "pyarrow filter date < 2025-07-01"
+        },
+        {
+          "file": "daily/NYSE/2024.parquet",
+          "opened": true,
+          "rows_kept": 447652,
+          "method": "pyarrow filter date < 2025-07-01"
+        },
+        {
+          "file": "daily/NYSE/2025.parquet",
+          "opened": true,
+          "rows_kept": 211454,
+          "method": "pyarrow filter date < 2025-07-01"
+        },
+        {
+          "file": "daily/NYSE/2026.parquet",
+          "opened": false,
+          "rows_kept": 0,
+          "method": "not opened (starts on/after end)"
+        }
+      ],
+      "NASDAQ": [
+        {
+          "file": "daily/NASDAQ/2022.parquet",
+          "opened": true,
+          "rows_kept": 902914,
+          "method": "pyarrow filter date < 2025-07-01"
+        },
+        {
+          "file": "daily/NASDAQ/2023.parquet",
+          "opened": true,
+          "rows_kept": 850974,
+          "method": "pyarrow filter date < 2025-07-01"
+        },
+        {
+          "file": "daily/NASDAQ/2024.parquet",
+          "opened": true,
+          "rows_kept": 814338,
+          "method": "pyarrow filter date < 2025-07-01"
+        },
+        {
+          "file": "daily/NASDAQ/2025.parquet",
+          "opened": true,
+          "rows_kept": 386176,
+          "method": "pyarrow filter date < 2025-07-01"
+        },
+        {
+          "file": "daily/NASDAQ/2026.parquet",
+          "opened": false,
+          "rows_kept": 0,
+          "method": "not opened (starts on/after end)"
+        }
+      ]
+    },
+    "intraday": {
+      "NYSE/10:00": [
+        {
+          "file": "intraday/NYSE/2022.parquet",
+          "opened": false,
+          "rows_kept": 0,
+          "method": "not opened (outside [start, end))"
+        },
+        {
+          "file": "intraday/NYSE/2023.parquet",
+          "opened": true,
+          "rows_kept": 229478,
+          "method": "pyarrow filter 2023-07-01 <= date < 2025-07-01, checkpoint == 10:00"
+        },
+        {
+          "file": "intraday/NYSE/2024.parquet",
+          "opened": true,
+          "rows_kept": 445502,
+          "method": "pyarrow filter 2023-07-01 <= date < 2025-07-01, checkpoint == 10:00"
+        },
+        {
+          "file": "intraday/NYSE/2025.parquet",
+          "opened": true,
+          "rows_kept": 210742,
+          "method": "pyarrow filter 2023-07-01 <= date < 2025-07-01, checkpoint == 10:00"
+        },
+        {
+          "file": "intraday/NYSE/2026.parquet",
+          "opened": false,
+          "rows_kept": 0,
+          "method": "not opened (outside [start, end))"
+        }
+      ],
+      "NYSE/12:00": [
+        {
+          "file": "intraday/NYSE/2022.parquet",
+          "opened": false,
+          "rows_kept": 0,
+          "method": "not opened (outside [start, end))"
+        },
+        {
+          "file": "intraday/NYSE/2023.parquet",
+          "opened": true,
+          "rows_kept": 229478,
+          "method": "pyarrow filter 2023-07-01 <= date < 2025-07-01, checkpoint == 12:00"
+        },
+        {
+          "file": "intraday/NYSE/2024.parquet",
+          "opened": true,
+          "rows_kept": 445502,
+          "method": "pyarrow filter 2023-07-01 <= date < 2025-07-01, checkpoint == 12:00"
+        },
+        {
+          "file": "intraday/NYSE/2025.parquet",
+          "opened": true,
+          "rows_kept": 210742,
+          "method": "pyarrow filter 2023-07-01 <= date < 2025-07-01, checkpoint == 12:00"
+        },
+        {
+          "file": "intraday/NYSE/2026.parquet",
+          "opened": false,
+          "rows_kept": 0,
+          "method": "not opened (outside [start, end))"
+        }
+      ],
+      "NYSE/14:00": [
+        {
+          "file": "intraday/NYSE/2022.parquet",
+          "opened": false,
+          "rows_kept": 0,
+          "method": "not opened (outside [start, end))"
+        },
+        {
+          "file": "intraday/NYSE/2023.parquet",
+          "opened": true,
+          "rows_kept": 229478,
+          "method": "pyarrow filter 2023-07-01 <= date < 2025-07-01, checkpoint == 14:00"
+        },
+        {
+          "file": "intraday/NYSE/2024.parquet",
+          "opened": true,
+          "rows_kept": 445502,
+          "method": "pyarrow filter 2023-07-01 <= date < 2025-07-01, checkpoint == 14:00"
+        },
+        {
+          "file": "intraday/NYSE/2025.parquet",
+          "opened": true,
+          "rows_kept": 210742,
+          "method": "pyarrow filter 2023-07-01 <= date < 2025-07-01, checkpoint == 14:00"
+        },
+        {
+          "file": "intraday/NYSE/2026.parquet",
+          "opened": false,
+          "rows_kept": 0,
+          "method": "not opened (outside [start, end))"
+        }
+      ],
+      "NYSE/15:00": [
+        {
+          "file": "intraday/NYSE/2022.parquet",
+          "opened": false,
+          "rows_kept": 0,
+          "method": "not opened (outside [start, end))"
+        },
+        {
+          "file": "intraday/NYSE/2023.parquet",
+          "opened": true,
+          "rows_kept": 229478,
+          "method": "pyarrow filter 2023-07-01 <= date < 2025-07-01, checkpoint == 15:00"
+        },
+        {
+          "file": "intraday/NYSE/2024.parquet",
+          "opened": true,
+          "rows_kept": 445502,
+          "method": "pyarrow filter 2023-07-01 <= date < 2025-07-01, checkpoint == 15:00"
+        },
+        {
+          "file": "intraday/NYSE/2025.parquet",
+          "opened": true,
+          "rows_kept": 210742,
+          "method": "pyarrow filter 2023-07-01 <= date < 2025-07-01, checkpoint == 15:00"
+        },
+        {
+          "file": "intraday/NYSE/2026.parquet",
+          "opened": false,
+          "rows_kept": 0,
+          "method": "not opened (outside [start, end))"
+        }
+      ],
+      "NYSE/15:30": [
+        {
+          "file": "intraday/NYSE/2022.parquet",
+          "opened": false,
+          "rows_kept": 0,
+          "method": "not opened (outside [start, end))"
+        },
+        {
+          "file": "intraday/NYSE/2023.parquet",
+          "opened": true,
+          "rows_kept": 229478,
+          "method": "pyarrow filter 2023-07-01 <= date < 2025-07-01, checkpoint == 15:30"
+        },
+        {
+          "file": "intraday/NYSE/2024.parquet",
+          "opened": true,
+          "rows_kept": 445502,
+          "method": "pyarrow filter 2023-07-01 <= date < 2025-07-01, checkpoint == 15:30"
+        },
+        {
+          "file": "intraday/NYSE/2025.parquet",
+          "opened": true,
+          "rows_kept": 210742,
+          "method": "pyarrow filter 2023-07-01 <= date < 2025-07-01, checkpoint == 15:30"
+        },
+        {
+          "file": "intraday/NYSE/2026.parquet",
+          "opened": false,
+          "rows_kept": 0,
+          "method": "not opened (outside [start, end))"
+        }
+      ],
+      "NYSE/15:50": [
+        {
+          "file": "intraday/NYSE/2022.parquet",
+          "opened": false,
+          "rows_kept": 0,
+          "method": "not opened (outside [start, end))"
+        },
+        {
+          "file": "intraday/NYSE/2023.parquet",
+          "opened": true,
+          "rows_kept": 229478,
+          "method": "pyarrow filter 2023-07-01 <= date < 2025-07-01, checkpoint == 15:50"
+        },
+        {
+          "file": "intraday/NYSE/2024.parquet",
+          "opened": true,
+          "rows_kept": 445502,
+          "method": "pyarrow filter 2023-07-01 <= date < 2025-07-01, checkpoint == 15:50"
+        },
+        {
+          "file": "intraday/NYSE/2025.parquet",
+          "opened": true,
+          "rows_kept": 210742,
+          "method": "pyarrow filter 2023-07-01 <= date < 2025-07-01, checkpoint == 15:50"
+        },
+        {
+          "file": "intraday/NYSE/2026.parquet",
+          "opened": false,
+          "rows_kept": 0,
+          "method": "not opened (outside [start, end))"
+        }
+      ],
+      "NASDAQ/10:00": [
+        {
+          "file": "intraday/NASDAQ/2022.parquet",
+          "opened": false,
+          "rows_kept": 0,
+          "method": "not opened (outside [start, end))"
+        },
+        {
+          "file": "intraday/NASDAQ/2023.parquet",
+          "opened": true,
+          "rows_kept": 405064,
+          "method": "pyarrow filter 2023-07-01 <= date < 2025-07-01, checkpoint == 10:00"
+        },
+        {
+          "file": "intraday/NASDAQ/2024.parquet",
+          "opened": true,
+          "rows_kept": 781013,
+          "method": "pyarrow filter 2023-07-01 <= date < 2025-07-01, checkpoint == 10:00"
+        },
+        {
+          "file": "intraday/NASDAQ/2025.parquet",
+          "opened": true,
+          "rows_kept": 372510,
+          "method": "pyarrow filter 2023-07-01 <= date < 2025-07-01, checkpoint == 10:00"
+        },
+        {
+          "file": "intraday/NASDAQ/2026.parquet",
+          "opened": false,
+          "rows_kept": 0,
+          "method": "not opened (outside [start, end))"
+        }
+      ],
+      "NASDAQ/12:00": [
+        {
+          "file": "intraday/NASDAQ/2022.parquet",
+          "opened": false,
+          "rows_kept": 0,
+          "method": "not opened (outside [start, end))"
+        },
+        {
+          "file": "intraday/NASDAQ/2023.parquet",
+          "opened": true,
+          "rows_kept": 405064,
+          "method": "pyarrow filter 2023-07-01 <= date < 2025-07-01, checkpoint == 12:00"
+        },
+        {
+          "file": "intraday/NASDAQ/2024.parquet",
+          "opened": true,
+          "rows_kept": 781013,
+          "method": "pyarrow filter 2023-07-01 <= date < 2025-07-01, checkpoint == 12:00"
+        },
+        {
+          "file": "intraday/NASDAQ/2025.parquet",
+          "opened": true,
+          "rows_kept": 372510,
+          "method": "pyarrow filter 2023-07-01 <= date < 2025-07-01, checkpoint == 12:00"
+        },
+        {
+          "file": "intraday/NASDAQ/2026.parquet",
+          "opened": false,
+          "rows_kept": 0,
+          "method": "not opened (outside [start, end))"
+        }
+      ],
+      "NASDAQ/14:00": [
+        {
+          "file": "intraday/NASDAQ/2022.parquet",
+          "opened": false,
+          "rows_kept": 0,
+          "method": "not opened (outside [start, end))"
+        },
+        {
+          "file": "intraday/NASDAQ/2023.parquet",
+          "opened": true,
+          "rows_kept": 405064,
+          "method": "pyarrow filter 2023-07-01 <= date < 2025-07-01, checkpoint == 14:00"
+        },
+        {
+          "file": "intraday/NASDAQ/2024.parquet",
+          "opened": true,
+          "rows_kept": 781013,
+          "method": "pyarrow filter 2023-07-01 <= date < 2025-07-01, checkpoint == 14:00"
+        },
+        {
+          "file": "intraday/NASDAQ/2025.parquet",
+          "opened": true,
+          "rows_kept": 372510,
+          "method": "pyarrow filter 2023-07-01 <= date < 2025-07-01, checkpoint == 14:00"
+        },
+        {
+          "file": "intraday/NASDAQ/2026.parquet",
+          "opened": false,
+          "rows_kept": 0,
+          "method": "not opened (outside [start, end))"
+        }
+      ],
+      "NASDAQ/15:00": [
+        {
+          "file": "intraday/NASDAQ/2022.parquet",
+          "opened": false,
+          "rows_kept": 0,
+          "method": "not opened (outside [start, end))"
+        },
+        {
+          "file": "intraday/NASDAQ/2023.parquet",
+          "opened": true,
+          "rows_kept": 405064,
+          "method": "pyarrow filter 2023-07-01 <= date < 2025-07-01, checkpoint == 15:00"
+        },
+        {
+          "file": "intraday/NASDAQ/2024.parquet",
+          "opened": true,
+          "rows_kept": 781013,
+          "method": "pyarrow filter 2023-07-01 <= date < 2025-07-01, checkpoint == 15:00"
+        },
+        {
+          "file": "intraday/NASDAQ/2025.parquet",
+          "opened": true,
+          "rows_kept": 372510,
+          "method": "pyarrow filter 2023-07-01 <= date < 2025-07-01, checkpoint == 15:00"
+        },
+        {
+          "file": "intraday/NASDAQ/2026.parquet",
+          "opened": false,
+          "rows_kept": 0,
+          "method": "not opened (outside [start, end))"
+        }
+      ],
+      "NASDAQ/15:30": [
+        {
+          "file": "intraday/NASDAQ/2022.parquet",
+          "opened": false,
+          "rows_kept": 0,
+          "method": "not opened (outside [start, end))"
+        },
+        {
+          "file": "intraday/NASDAQ/2023.parquet",
+          "opened": true,
+          "rows_kept": 405064,
+          "method": "pyarrow filter 2023-07-01 <= date < 2025-07-01, checkpoint == 15:30"
+        },
+        {
+          "file": "intraday/NASDAQ/2024.parquet",
+          "opened": true,
+          "rows_kept": 781013,
+          "method": "pyarrow filter 2023-07-01 <= date < 2025-07-01, checkpoint == 15:30"
+        },
+        {
+          "file": "intraday/NASDAQ/2025.parquet",
+          "opened": true,
+          "rows_kept": 372510,
+          "method": "pyarrow filter 2023-07-01 <= date < 2025-07-01, checkpoint == 15:30"
+        },
+        {
+          "file": "intraday/NASDAQ/2026.parquet",
+          "opened": false,
+          "rows_kept": 0,
+          "method": "not opened (outside [start, end))"
+        }
+      ],
+      "NASDAQ/15:50": [
+        {
+          "file": "intraday/NASDAQ/2022.parquet",
+          "opened": false,
+          "rows_kept": 0,
+          "method": "not opened (outside [start, end))"
+        },
+        {
+          "file": "intraday/NASDAQ/2023.parquet",
+          "opened": true,
+          "rows_kept": 405064,
+          "method": "pyarrow filter 2023-07-01 <= date < 2025-07-01, checkpoint == 15:50"
+        },
+        {
+          "file": "intraday/NASDAQ/2024.parquet",
+          "opened": true,
+          "rows_kept": 781013,
+          "method": "pyarrow filter 2023-07-01 <= date < 2025-07-01, checkpoint == 15:50"
+        },
+        {
+          "file": "intraday/NASDAQ/2025.parquet",
+          "opened": true,
+          "rows_kept": 372510,
+          "method": "pyarrow filter 2023-07-01 <= date < 2025-07-01, checkpoint == 15:50"
+        },
+        {
+          "file": "intraday/NASDAQ/2026.parquet",
+          "opened": false,
+          "rows_kept": 0,
+          "method": "not opened (outside [start, end))"
+        }
+      ]
+    }
+  },
+  "test_period_read": false,
+  "disclosure": "CatBoost comparison run (design M12), registered 2026-12-01 AFTER the test evaluation of the XGBoost full run 6a5519f0661f had been viewed, at the researcher's request. It repeats the M11 procedure (anchors, walk-forward, final refit, g_b, one test evaluation) with CatBoost as the only daily tree family; grid and params are copied unchanged from daily_v1.toml (registered 2026-11-28). The direction change M11 (XGBoost as the daily family) was decided after viewing partial validation results and is NOT the output of the pre-registered per-market rule, which picked CatBoost for NYSE in 0a4cd62dcdd6. This run cannot replace the frozen XGBoost C_final; its test numbers are a descriptive comparison and a second read of the same test period. XGBoost and LightGBM daily candidates were not trained in this run. D1Y (annual cycle) is a post-hoc experiment, last in the experiment order.",
+  "excluded_sessions": "Verified index-rebalance closes (S&P quarterly, Nasdaq-100 annual, Russell reconstitution, MSCI review) and XNYS half days are masked upstream and absent from every sample; no statement here, seasonal or otherwise, extends to those sessions."
+}

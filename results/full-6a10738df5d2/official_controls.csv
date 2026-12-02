@@ -1,0 +1,23 @@
+model,experiment,hp_id,rmse,anchor,market,n,sample_hash,role,grid_index,converged
+har,baseline,default,0.4079010816,2025-07-01,NYSE,186288,4bc160a41f6d82401a8b7b85cfa94ee187efb2a136756847c60479f9efa9648d,control (reported only),,
+ols,D1,default,0.4016015782,2025-07-01,NYSE,186288,4bc160a41f6d82401a8b7b85cfa94ee187efb2a136756847c60479f9efa9648d,control (reported only),0,True
+ridge,D1,alpha=0.1,0.4016015868,2025-07-01,NYSE,186288,4bc160a41f6d82401a8b7b85cfa94ee187efb2a136756847c60479f9efa9648d,control (reported only),0,True
+ridge,D1,alpha=1,0.4016016639,2025-07-01,NYSE,186288,4bc160a41f6d82401a8b7b85cfa94ee187efb2a136756847c60479f9efa9648d,control (reported only),1,True
+ridge,D1,alpha=10,0.4016024372,2025-07-01,NYSE,186288,4bc160a41f6d82401a8b7b85cfa94ee187efb2a136756847c60479f9efa9648d,control (reported only),2,True
+ridge,D1,alpha=100,0.40161032,2025-07-01,NYSE,186288,4bc160a41f6d82401a8b7b85cfa94ee187efb2a136756847c60479f9efa9648d,control (reported only),3,True
+ridge,D1,alpha=1000,0.4017022086,2025-07-01,NYSE,186288,4bc160a41f6d82401a8b7b85cfa94ee187efb2a136756847c60479f9efa9648d,control (reported only),4,True
+lasso,D1,alpha=0.0001,0.4015985575,2025-07-01,NYSE,186288,4bc160a41f6d82401a8b7b85cfa94ee187efb2a136756847c60479f9efa9648d,control (reported only),0,True
+lasso,D1,alpha=0.001,0.401664909,2025-07-01,NYSE,186288,4bc160a41f6d82401a8b7b85cfa94ee187efb2a136756847c60479f9efa9648d,control (reported only),1,True
+lasso,D1,alpha=0.01,0.4054373957,2025-07-01,NYSE,186288,4bc160a41f6d82401a8b7b85cfa94ee187efb2a136756847c60479f9efa9648d,control (reported only),2,True
+lasso,D1,alpha=0.1,0.4290495825,2025-07-01,NYSE,186288,4bc160a41f6d82401a8b7b85cfa94ee187efb2a136756847c60479f9efa9648d,control (reported only),3,True
+har,baseline,default,0.6800926478,2025-07-01,NASDAQ,249186,2cf6f160eb3c0e1ad8ddaac9d67bcc103f1674dd458168f97f2d8f2bd8dcd157,control (reported only),,
+ols,D1,default,0.669474709,2025-07-01,NASDAQ,249186,2cf6f160eb3c0e1ad8ddaac9d67bcc103f1674dd458168f97f2d8f2bd8dcd157,control (reported only),0,True
+ridge,D1,alpha=0.1,0.6694747124,2025-07-01,NASDAQ,249186,2cf6f160eb3c0e1ad8ddaac9d67bcc103f1674dd458168f97f2d8f2bd8dcd157,control (reported only),0,True
+ridge,D1,alpha=1,0.6694747434,2025-07-01,NASDAQ,249186,2cf6f160eb3c0e1ad8ddaac9d67bcc103f1674dd458168f97f2d8f2bd8dcd157,control (reported only),1,True
+ridge,D1,alpha=10,0.6694750536,2025-07-01,NASDAQ,249186,2cf6f160eb3c0e1ad8ddaac9d67bcc103f1674dd458168f97f2d8f2bd8dcd157,control (reported only),2,True
+ridge,D1,alpha=100,0.66947822,2025-07-01,NASDAQ,249186,2cf6f160eb3c0e1ad8ddaac9d67bcc103f1674dd458168f97f2d8f2bd8dcd157,control (reported only),3,True
+ridge,D1,alpha=1000,0.6695160211,2025-07-01,NASDAQ,249186,2cf6f160eb3c0e1ad8ddaac9d67bcc103f1674dd458168f97f2d8f2bd8dcd157,control (reported only),4,True
+lasso,D1,alpha=0.0001,0.6694770799,2025-07-01,NASDAQ,249186,2cf6f160eb3c0e1ad8ddaac9d67bcc103f1674dd458168f97f2d8f2bd8dcd157,control (reported only),0,True
+lasso,D1,alpha=0.001,0.6695539977,2025-07-01,NASDAQ,249186,2cf6f160eb3c0e1ad8ddaac9d67bcc103f1674dd458168f97f2d8f2bd8dcd157,control (reported only),1,True
+lasso,D1,alpha=0.01,0.6745826425,2025-07-01,NASDAQ,249186,2cf6f160eb3c0e1ad8ddaac9d67bcc103f1674dd458168f97f2d8f2bd8dcd157,control (reported only),2,True
+lasso,D1,alpha=0.1,0.6927743283,2025-07-01,NASDAQ,249186,2cf6f160eb3c0e1ad8ddaac9d67bcc103f1674dd458168f97f2d8f2bd8dcd157,control (reported only),3,True

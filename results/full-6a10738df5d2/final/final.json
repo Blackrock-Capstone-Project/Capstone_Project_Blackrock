@@ -1,0 +1,644 @@
+{
+  "NYSE": {
+    "market": "NYSE",
+    "fit_window": [
+      "2022-04-01",
+      "2025-07-01"
+    ],
+    "n_fit_rows": 1257726,
+    "specs": {
+      "D1_catboost": {
+        "experiment": "D1",
+        "K": null,
+        "model": "catboost",
+        "hp": {
+          "depth": 8,
+          "l2_leaf_reg": 3,
+          "learning_rate": 0.03
+        },
+        "hp_id": "depth=8,l2_leaf_reg=3,learning_rate=0.03",
+        "best_n_trees": 2628,
+        "learning_rate": 0.03,
+        "valid_rmse": 0.39960567493282073,
+        "file": "D1_catboost.cbm",
+        "n_trees_model": 2628,
+        "column_hash": "3cee04ef5b3a24a0bf4b95d5ba01c43b1b0ea7bc3db9883cbeee2b1da6584356",
+        "columns": [
+          "a_last",
+          "a_last_age",
+          "a_ma5",
+          "a_ma22",
+          "d_last",
+          "d_last_age",
+          "d_ma22",
+          "logmcap_lag1",
+          "dow",
+          "month_end",
+          "quarter_end",
+          "opex"
+        ]
+      },
+      "D1Y_catboost": {
+        "experiment": "D1Y",
+        "K": null,
+        "model": "catboost",
+        "hp": {
+          "depth": 8,
+          "l2_leaf_reg": 3,
+          "learning_rate": 0.03
+        },
+        "hp_id": "depth=8,l2_leaf_reg=3,learning_rate=0.03",
+        "best_n_trees": 801,
+        "learning_rate": 0.03,
+        "valid_rmse": 0.4034416121336206,
+        "file": "D1Y_catboost.cbm",
+        "n_trees_model": 801,
+        "column_hash": "c0f86204a0ed7694742cb8df9851fa7cb5521ef9f83dd0020d8a30453f0e3bf2",
+        "columns": [
+          "a_last",
+          "a_last_age",
+          "a_ma5",
+          "a_ma22",
+          "d_last",
+          "d_last_age",
+          "d_ma22",
+          "logmcap_lag1",
+          "dow",
+          "month_end",
+          "quarter_end",
+          "opex",
+          "yr_sin",
+          "yr_cos"
+        ]
+      },
+      "D2_K3_catboost": {
+        "experiment": "D2",
+        "K": 3,
+        "model": "catboost",
+        "hp": {
+          "depth": 8,
+          "l2_leaf_reg": 3,
+          "learning_rate": 0.03
+        },
+        "hp_id": "depth=8,l2_leaf_reg=3,learning_rate=0.03",
+        "best_n_trees": 1977,
+        "learning_rate": 0.03,
+        "valid_rmse": 0.3993206813460213,
+        "file": "D2_K3_catboost.cbm",
+        "n_trees_model": 1977,
+        "column_hash": "19ccb0275a43e8a71537eed7bb97ebe74eb3c6505704cb217e3513718972a308",
+        "columns": [
+          "a_last",
+          "a_last_age",
+          "a_ma5",
+          "a_ma22",
+          "d_last",
+          "d_last_age",
+          "d_ma22",
+          "logmcap_lag1",
+          "dow",
+          "month_end",
+          "quarter_end",
+          "opex",
+          "cluster_id"
+        ]
+      },
+      "D2_K5_catboost": {
+        "experiment": "D2",
+        "K": 5,
+        "model": "catboost",
+        "hp": {
+          "depth": 8,
+          "l2_leaf_reg": 3,
+          "learning_rate": 0.03
+        },
+        "hp_id": "depth=8,l2_leaf_reg=3,learning_rate=0.03",
+        "best_n_trees": 2578,
+        "learning_rate": 0.03,
+        "valid_rmse": 0.39940354884992,
+        "file": "D2_K5_catboost.cbm",
+        "n_trees_model": 2578,
+        "column_hash": "19ccb0275a43e8a71537eed7bb97ebe74eb3c6505704cb217e3513718972a308",
+        "columns": [
+          "a_last",
+          "a_last_age",
+          "a_ma5",
+          "a_ma22",
+          "d_last",
+          "d_last_age",
+          "d_ma22",
+          "logmcap_lag1",
+          "dow",
+          "month_end",
+          "quarter_end",
+          "opex",
+          "cluster_id"
+        ]
+      },
+      "D2_K8_catboost": {
+        "experiment": "D2",
+        "K": 8,
+        "model": "catboost",
+        "hp": {
+          "depth": 8,
+          "l2_leaf_reg": 3,
+          "learning_rate": 0.05
+        },
+        "hp_id": "depth=8,l2_leaf_reg=3,learning_rate=0.05",
+        "best_n_trees": 1699,
+        "learning_rate": 0.05,
+        "valid_rmse": 0.39944136091475735,
+        "file": "D2_K8_catboost.cbm",
+        "n_trees_model": 1699,
+        "column_hash": "19ccb0275a43e8a71537eed7bb97ebe74eb3c6505704cb217e3513718972a308",
+        "columns": [
+          "a_last",
+          "a_last_age",
+          "a_ma5",
+          "a_ma22",
+          "d_last",
+          "d_last_age",
+          "d_ma22",
+          "logmcap_lag1",
+          "dow",
+          "month_end",
+          "quarter_end",
+          "opex",
+          "cluster_id"
+        ]
+      },
+      "D2_K10_catboost": {
+        "experiment": "D2",
+        "K": 10,
+        "model": "catboost",
+        "hp": {
+          "depth": 6,
+          "l2_leaf_reg": 3,
+          "learning_rate": 0.03
+        },
+        "hp_id": "depth=6,l2_leaf_reg=3,learning_rate=0.03",
+        "best_n_trees": 3333,
+        "learning_rate": 0.03,
+        "valid_rmse": 0.399378199276389,
+        "file": "D2_K10_catboost.cbm",
+        "n_trees_model": 3333,
+        "column_hash": "19ccb0275a43e8a71537eed7bb97ebe74eb3c6505704cb217e3513718972a308",
+        "columns": [
+          "a_last",
+          "a_last_age",
+          "a_ma5",
+          "a_ma22",
+          "d_last",
+          "d_last_age",
+          "d_ma22",
+          "logmcap_lag1",
+          "dow",
+          "month_end",
+          "quarter_end",
+          "opex",
+          "cluster_id"
+        ]
+      },
+      "D3_catboost": {
+        "experiment": "D3",
+        "K": null,
+        "model": "catboost",
+        "hp": {
+          "depth": 8,
+          "l2_leaf_reg": 3,
+          "learning_rate": 0.03
+        },
+        "hp_id": "depth=8,l2_leaf_reg=3,learning_rate=0.03",
+        "best_n_trees": 2101,
+        "learning_rate": 0.03,
+        "valid_rmse": 0.39854246300468726,
+        "file": "D3_catboost.cbm",
+        "n_trees_model": 2101,
+        "column_hash": "9c159cdee1aff7fa45671edd7a8ff25e8d105c728f0123b2590e24c952bee6f6",
+        "columns": [
+          "a_last",
+          "a_last_age",
+          "a_ma5",
+          "a_ma22",
+          "d_last",
+          "d_last_age",
+          "d_ma22",
+          "logmcap_lag1",
+          "dow",
+          "month_end",
+          "quarter_end",
+          "opex",
+          "pf_lshare",
+          "pf_dev_std"
+        ]
+      }
+    },
+    "clusters": {
+      "3": "cluster_K3.json",
+      "5": "cluster_K5.json",
+      "8": "cluster_K8.json",
+      "10": "cluster_K10.json"
+    },
+    "linear_controls": {
+      "ols": {
+        "hp": {},
+        "hp_id": "default",
+        "valid_rmse": 0.40160157819620235,
+        "file": "linear_D1_ols.pkl",
+        "coef": {
+          "intercept": 11.139753398586949,
+          "a_last": 0.21003185961460957,
+          "a_last_age": -0.0017364622134875768,
+          "a_ma5": 0.40441700512759876,
+          "a_ma22": 0.8850209487840239,
+          "d_last": 0.2642953195354678,
+          "d_last_age": 0.02859625933971228,
+          "d_ma22": -0.22740120398108973,
+          "logmcap_lag1": 0.013683708007853639,
+          "month_end": 0.08583331002392404,
+          "quarter_end": -0.00029868193787420237,
+          "opex": 0.030835396540649963,
+          "dow=1": 0.0166451937499681,
+          "dow=2": 0.01913708577419669,
+          "dow=3": 0.008011659612310169,
+          "dow=4": -0.005180070387412934
+        }
+      },
+      "ridge": {
+        "hp": {
+          "alpha": 0.1
+        },
+        "hp_id": "alpha=0.1",
+        "valid_rmse": 0.4016015867696934,
+        "file": "linear_D1_ridge.pkl",
+        "coef": {
+          "intercept": 11.139753398586949,
+          "a_last": 0.21003260762764492,
+          "a_last_age": -0.0017364084448756732,
+          "a_ma5": 0.40441836450266805,
+          "a_ma22": 0.8850184190799307,
+          "d_last": 0.26429420196214537,
+          "d_last_age": 0.02859618585966643,
+          "d_ma22": -0.22739974960642995,
+          "logmcap_lag1": 0.013683802681279592,
+          "month_end": 0.085833318061851,
+          "quarter_end": -0.00029868624034198497,
+          "opex": 0.030835401520791186,
+          "dow=1": 0.016645190418341883,
+          "dow=2": 0.019137083846844188,
+          "dow=3": 0.008011656983858619,
+          "dow=4": -0.005180063776013283
+        }
+      },
+      "lasso": {
+        "hp": {
+          "alpha": 0.0001
+        },
+        "hp_id": "alpha=0.0001",
+        "valid_rmse": 0.40159855749689305,
+        "file": "linear_D1_lasso.pkl",
+        "coef": {
+          "intercept": 11.139753398586938,
+          "a_last": 0.21136885551710888,
+          "a_last_age": 0.0,
+          "a_ma5": 0.4050129651140574,
+          "a_ma22": 0.8822973481203444,
+          "d_last": 0.2611564324610123,
+          "d_last_age": 0.02670072697033518,
+          "d_ma22": -0.22352768850205246,
+          "logmcap_lag1": 0.013673528689785082,
+          "month_end": 0.08551174777147846,
+          "quarter_end": -2.016538926882059e-05,
+          "opex": 0.03066604228665605,
+          "dow=1": 0.016355498595668084,
+          "dow=2": 0.018858096199488444,
+          "dow=3": 0.007729251483039527,
+          "dow=4": -0.005217982300881599
+        }
+      }
+    },
+    "har": "har.pkl",
+    "c_final": "D1_catboost"
+  },
+  "NASDAQ": {
+    "market": "NASDAQ",
+    "fit_window": [
+      "2022-04-01",
+      "2025-07-01"
+    ],
+    "n_fit_rows": 1783019,
+    "specs": {
+      "D1_catboost": {
+        "experiment": "D1",
+        "K": null,
+        "model": "catboost",
+        "hp": {
+          "depth": 8,
+          "l2_leaf_reg": 3,
+          "learning_rate": 0.03
+        },
+        "hp_id": "depth=8,l2_leaf_reg=3,learning_rate=0.03",
+        "best_n_trees": 1300,
+        "learning_rate": 0.03,
+        "valid_rmse": 0.6644629187372023,
+        "file": "D1_catboost.cbm",
+        "n_trees_model": 1300,
+        "column_hash": "3cee04ef5b3a24a0bf4b95d5ba01c43b1b0ea7bc3db9883cbeee2b1da6584356",
+        "columns": [
+          "a_last",
+          "a_last_age",
+          "a_ma5",
+          "a_ma22",
+          "d_last",
+          "d_last_age",
+          "d_ma22",
+          "logmcap_lag1",
+          "dow",
+          "month_end",
+          "quarter_end",
+          "opex"
+        ]
+      },
+      "D1Y_catboost": {
+        "experiment": "D1Y",
+        "K": null,
+        "model": "catboost",
+        "hp": {
+          "depth": 6,
+          "l2_leaf_reg": 3,
+          "learning_rate": 0.03
+        },
+        "hp_id": "depth=6,l2_leaf_reg=3,learning_rate=0.03",
+        "best_n_trees": 370,
+        "learning_rate": 0.03,
+        "valid_rmse": 0.6677754449899698,
+        "file": "D1Y_catboost.cbm",
+        "n_trees_model": 370,
+        "column_hash": "c0f86204a0ed7694742cb8df9851fa7cb5521ef9f83dd0020d8a30453f0e3bf2",
+        "columns": [
+          "a_last",
+          "a_last_age",
+          "a_ma5",
+          "a_ma22",
+          "d_last",
+          "d_last_age",
+          "d_ma22",
+          "logmcap_lag1",
+          "dow",
+          "month_end",
+          "quarter_end",
+          "opex",
+          "yr_sin",
+          "yr_cos"
+        ]
+      },
+      "D2_K3_catboost": {
+        "experiment": "D2",
+        "K": 3,
+        "model": "catboost",
+        "hp": {
+          "depth": 8,
+          "l2_leaf_reg": 3,
+          "learning_rate": 0.03
+        },
+        "hp_id": "depth=8,l2_leaf_reg=3,learning_rate=0.03",
+        "best_n_trees": 1625,
+        "learning_rate": 0.03,
+        "valid_rmse": 0.6631796177448818,
+        "file": "D2_K3_catboost.cbm",
+        "n_trees_model": 1625,
+        "column_hash": "19ccb0275a43e8a71537eed7bb97ebe74eb3c6505704cb217e3513718972a308",
+        "columns": [
+          "a_last",
+          "a_last_age",
+          "a_ma5",
+          "a_ma22",
+          "d_last",
+          "d_last_age",
+          "d_ma22",
+          "logmcap_lag1",
+          "dow",
+          "month_end",
+          "quarter_end",
+          "opex",
+          "cluster_id"
+        ]
+      },
+      "D2_K5_catboost": {
+        "experiment": "D2",
+        "K": 5,
+        "model": "catboost",
+        "hp": {
+          "depth": 6,
+          "l2_leaf_reg": 3,
+          "learning_rate": 0.05
+        },
+        "hp_id": "depth=6,l2_leaf_reg=3,learning_rate=0.05",
+        "best_n_trees": 863,
+        "learning_rate": 0.05,
+        "valid_rmse": 0.6633501134624769,
+        "file": "D2_K5_catboost.cbm",
+        "n_trees_model": 863,
+        "column_hash": "19ccb0275a43e8a71537eed7bb97ebe74eb3c6505704cb217e3513718972a308",
+        "columns": [
+          "a_last",
+          "a_last_age",
+          "a_ma5",
+          "a_ma22",
+          "d_last",
+          "d_last_age",
+          "d_ma22",
+          "logmcap_lag1",
+          "dow",
+          "month_end",
+          "quarter_end",
+          "opex",
+          "cluster_id"
+        ]
+      },
+      "D2_K8_catboost": {
+        "experiment": "D2",
+        "K": 8,
+        "model": "catboost",
+        "hp": {
+          "depth": 8,
+          "l2_leaf_reg": 3,
+          "learning_rate": 0.03
+        },
+        "hp_id": "depth=8,l2_leaf_reg=3,learning_rate=0.03",
+        "best_n_trees": 1244,
+        "learning_rate": 0.03,
+        "valid_rmse": 0.6628652752506755,
+        "file": "D2_K8_catboost.cbm",
+        "n_trees_model": 1244,
+        "column_hash": "19ccb0275a43e8a71537eed7bb97ebe74eb3c6505704cb217e3513718972a308",
+        "columns": [
+          "a_last",
+          "a_last_age",
+          "a_ma5",
+          "a_ma22",
+          "d_last",
+          "d_last_age",
+          "d_ma22",
+          "logmcap_lag1",
+          "dow",
+          "month_end",
+          "quarter_end",
+          "opex",
+          "cluster_id"
+        ]
+      },
+      "D2_K10_catboost": {
+        "experiment": "D2",
+        "K": 10,
+        "model": "catboost",
+        "hp": {
+          "depth": 8,
+          "l2_leaf_reg": 3,
+          "learning_rate": 0.03
+        },
+        "hp_id": "depth=8,l2_leaf_reg=3,learning_rate=0.03",
+        "best_n_trees": 1245,
+        "learning_rate": 0.03,
+        "valid_rmse": 0.6627365645976531,
+        "file": "D2_K10_catboost.cbm",
+        "n_trees_model": 1245,
+        "column_hash": "19ccb0275a43e8a71537eed7bb97ebe74eb3c6505704cb217e3513718972a308",
+        "columns": [
+          "a_last",
+          "a_last_age",
+          "a_ma5",
+          "a_ma22",
+          "d_last",
+          "d_last_age",
+          "d_ma22",
+          "logmcap_lag1",
+          "dow",
+          "month_end",
+          "quarter_end",
+          "opex",
+          "cluster_id"
+        ]
+      },
+      "D3_catboost": {
+        "experiment": "D3",
+        "K": null,
+        "model": "catboost",
+        "hp": {
+          "depth": 8,
+          "l2_leaf_reg": 3,
+          "learning_rate": 0.03
+        },
+        "hp_id": "depth=8,l2_leaf_reg=3,learning_rate=0.03",
+        "best_n_trees": 1469,
+        "learning_rate": 0.03,
+        "valid_rmse": 0.6621901814310848,
+        "file": "D3_catboost.cbm",
+        "n_trees_model": 1469,
+        "column_hash": "9c159cdee1aff7fa45671edd7a8ff25e8d105c728f0123b2590e24c952bee6f6",
+        "columns": [
+          "a_last",
+          "a_last_age",
+          "a_ma5",
+          "a_ma22",
+          "d_last",
+          "d_last_age",
+          "d_ma22",
+          "logmcap_lag1",
+          "dow",
+          "month_end",
+          "quarter_end",
+          "opex",
+          "pf_lshare",
+          "pf_dev_std"
+        ]
+      }
+    },
+    "clusters": {
+      "3": "cluster_K3.json",
+      "5": "cluster_K5.json",
+      "8": "cluster_K8.json",
+      "10": "cluster_K10.json"
+    },
+    "linear_controls": {
+      "ols": {
+        "hp": {},
+        "hp_id": "default",
+        "valid_rmse": 0.66947470899522,
+        "file": "linear_D1_ols.pkl",
+        "coef": {
+          "intercept": 9.346038504281687,
+          "a_last": 0.3483746125122168,
+          "a_last_age": -0.06021263160923929,
+          "a_ma5": 0.8622407785188377,
+          "a_ma22": 1.2062900230122429,
+          "d_last": 0.35104820428448313,
+          "d_last_age": 0.09981473054538802,
+          "d_ma22": -0.27537233608626877,
+          "logmcap_lag1": 0.06463484592353584,
+          "month_end": 0.08310076298128491,
+          "quarter_end": 0.011742563286060933,
+          "opex": 0.03370273761883282,
+          "dow=1": 0.016135538969414307,
+          "dow=2": 0.028971408441110517,
+          "dow=3": 0.0014210418961945654,
+          "dow=4": -0.008128698109317415
+        }
+      },
+      "ridge": {
+        "hp": {
+          "alpha": 0.1
+        },
+        "hp_id": "alpha=0.1",
+        "valid_rmse": 0.6694747124340864,
+        "file": "linear_D1_ridge.pkl",
+        "coef": {
+          "intercept": 9.346038504281687,
+          "a_last": 0.3483752076614232,
+          "a_last_age": -0.06021253610534298,
+          "a_ma5": 0.8622410378491905,
+          "a_ma22": 1.2062887521991839,
+          "d_last": 0.3510476401165528,
+          "d_last_age": 0.09981462278036399,
+          "d_ma22": -0.2753715289287729,
+          "logmcap_lag1": 0.06463504536486794,
+          "month_end": 0.08310076175723018,
+          "quarter_end": 0.01174256340606766,
+          "opex": 0.03370273706840534,
+          "dow=1": 0.0161355370411592,
+          "dow=2": 0.028971404821486163,
+          "dow=3": 0.0014210356236441968,
+          "dow=4": -0.008128695755856672
+        }
+      },
+      "lasso": {
+        "hp": {
+          "alpha": 0.0001
+        },
+        "hp_id": "alpha=0.0001",
+        "valid_rmse": 0.6694770799104688,
+        "file": "linear_D1_lasso.pkl",
+        "coef": {
+          "intercept": 9.346038504281687,
+          "a_last": 0.3489852935698633,
+          "a_last_age": -0.05736597537235129,
+          "a_ma5": 0.8627694548402538,
+          "a_ma22": 1.204640256701032,
+          "d_last": 0.3489701507788847,
+          "d_last_age": 0.09689615563561611,
+          "d_ma22": -0.27288195395341747,
+          "logmcap_lag1": 0.06473264531268177,
+          "month_end": 0.08302012894821292,
+          "quarter_end": 0.011664884076446242,
+          "opex": 0.03353024852317991,
+          "dow=1": 0.01584800746792424,
+          "dow=2": 0.02868103988222082,
+          "dow=3": 0.0011365930286102333,
+          "dow=4": -0.0081621421276391
+        }
+      }
+    },
+    "har": "har.pkl",
+    "c_final": "D1_catboost"
+  }
+}

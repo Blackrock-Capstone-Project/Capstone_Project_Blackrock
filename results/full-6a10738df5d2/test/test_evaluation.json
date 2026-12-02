@@ -1,0 +1,41 @@
+{
+  "run_id": "6a10738df5d2",
+  "started": "2026-12-01T21:15:47-05:00",
+  "finished": "2026-12-01T21:16:56-05:00",
+  "git": {
+    "commit": "3f74e8d32a8f2e48cb9c21a9927d283df8adb2e7",
+    "dirty": false
+  },
+  "frozen_at": "2026-12-01T21:15:37-05:00",
+  "frozen_files_verified": 83,
+  "rebuilt_parameter_checks": [
+    {
+      "market": "NYSE",
+      "transform_equal": true,
+      "clusters_equal": [
+        "10",
+        "3",
+        "5",
+        "8"
+      ]
+    },
+    {
+      "market": "NASDAQ",
+      "transform_equal": true,
+      "clusters_equal": [
+        "10",
+        "3",
+        "5",
+        "8"
+      ]
+    }
+  ],
+  "test_window": [
+    "2025-07-01",
+    "data end"
+  ],
+  "seconds": 68.90931941699819,
+  "disclosure": "CatBoost comparison run (design M12), registered 2026-12-01 AFTER the test evaluation of the XGBoost full run 6a5519f0661f had been viewed, at the researcher's request. It repeats the M11 procedure (anchors, walk-forward, final refit, g_b, one test evaluation) with CatBoost as the only daily tree family; grid and params are copied unchanged from daily_v1.toml (registered 2026-11-28). The direction change M11 (XGBoost as the daily family) was decided after viewing partial validation results and is NOT the output of the pre-registered per-market rule, which picked CatBoost for NYSE in 0a4cd62dcdd6. This run cannot replace the frozen XGBoost C_final; its test numbers are a descriptive comparison and a second read of the same test period. XGBoost and LightGBM daily candidates were not trained in this run. D1Y (annual cycle) is a post-hoc experiment, last in the experiment order.",
+  "note": "single evaluation of the frozen models; grouped results are descriptive and are not used to tune anything. extreme_volume_expost uses the realised outcome and is a reporting label only.",
+  "excluded_sessions": "Verified index-rebalance closes (S&P quarterly, Nasdaq-100 annual, Russell reconstitution, MSCI review) and XNYS half days are masked upstream and absent from every sample; no statement here, seasonal or otherwise, extends to those sessions."
+}

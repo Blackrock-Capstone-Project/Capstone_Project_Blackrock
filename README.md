@@ -18,6 +18,7 @@ AUCTION_FEATURES_REALDATA=1 .venv-forecast/bin/python -m unittest tests.test_fea
 # 两阶段模型（model-experiments-v1，design M11；正式运行要求工作区无未提交改动）
 .venv-forecast/bin/python -m auction_models seasonality experiments/daily_v2.toml --publish  # 训练期季节性诊断
 .venv-forecast/bin/python -m auction_models run-full              # 锚点、walk-forward、最终重拟合、g_b（不读测试期）
+.venv-forecast/bin/python -m auction_models run-full --daily experiments/daily_v2_catboost.toml --intraday experiments/intraday_v2_catboost.toml   # CatBoost 对照（design M12）
 .venv-forecast/bin/python -m auction_models view-full <run_dir>   # 记录首次查看并打印验证报告
 .venv-forecast/bin/python -m auction_models evaluate-test <run_dir>  # 冻结模型的测试集评估（每次运行只能一次）
 .venv-forecast/bin/python -m auction_models publish-full <run_dir>   # 汇总文件发布到 results/full-<run_id>/

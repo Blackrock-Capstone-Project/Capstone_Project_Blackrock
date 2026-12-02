@@ -1,0 +1,23 @@
+{
+  "first_anchor": "2023-07-01",
+  "T1_s": 408.4434872920101,
+  "n_k": {
+    "2023-07-01": 751269,
+    "2024-01-01": 1225332,
+    "2024-07-01": 1693624,
+    "2025-01-01": 2149131,
+    "2025-07-01": 2605271
+  },
+  "projected_s": 4580.228960617868,
+  "budget_s": 43200.0,
+  "schedule": "semiannual",
+  "anchors": [
+    "2023-07-01",
+    "2024-01-01",
+    "2024-07-01",
+    "2025-01-01",
+    "2025-07-01"
+  ],
+  "decided_at": "2026-12-01T19:36:43-05:00",
+  "basis": "measured first-anchor wall time and inner training row counts only; no selection result read"
+}
