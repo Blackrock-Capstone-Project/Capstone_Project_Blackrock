@@ -9,8 +9,9 @@ evaluate_test  -> test/ ; refuses to run twice; verifies the frozen hashes and t
                   then reads the test period once and scores the saved models.
 publish_full   -> results/full-<run_id>/ (summary files only; no row-level products).
 
-Daily family: XGBoost only at every anchor, fold and final refit (design M11.1); CatBoost and LightGBM daily
-candidates are not trained. Baselines and the linear D1 controls are reported, never selected.
+Daily family: one tree library per run, set by [family].selection in the daily config, at every anchor, fold and
+final refit: XGBoost in daily_v2.toml (design M11.1), CatBoost in daily_v2_catboost.toml (design M12, a comparison run
+registered after the XGBoost test evaluation). Baselines and the linear D1 controls are reported, never selected.
 """
 import hashlib
 import json
@@ -49,6 +50,18 @@ DISCLOSURE = (
 EXCLUDED = ('Verified index-rebalance closes (S&P quarterly, Nasdaq-100 annual, Russell reconstitution, MSCI review) and '
             'XNYS half days are masked upstream and absent from every sample; no statement here, seasonal or '
             'otherwise, extends to those sessions.')
+LIB_NAME = {'xgb': 'XGBoost', 'catboost': 'CatBoost', 'lgbm': 'LightGBM'}
+
+
+def disclosure(cfg):
+    """The disclosure registered with the daily config ([family].disclosure), else the M11 text."""
+    return cfg.get('family', {}).get('disclosure', DISCLOSURE)
+
+
+def family_name(cfg):
+    return ' + '.join(LIB_NAME[m] for m in cfg['family']['selection'])
+
+
 SEL_COLS = ['experiment', 'model', 'K', 'hp_id', 'grid_index', 'rmse']
 TREE_INFO = ['learning_rate', 'n_rounds_run', 'best_n_trees', 'stop_reason', 'hit_cap']
 
@@ -142,7 +155,7 @@ def context(cfg, inputs, market, fit_start, fit_end, end, provenance):
                          fit_start, fit_end, provenance)
 
 
-# ---------------------------------------------------------------- anchors (selection within XGBoost)
+# ---------------------------------------------------------------- anchors (selection within the daily family)
 
 def linear_fit(ctx, experiment_id, model, hp):
     """Linear model on the context's fit rows; returns (estimator, design)."""
@@ -180,7 +193,7 @@ def run_anchor(cfg, inputs, market, anchor, provenance, store, progress, officia
     vhash = sample_hash(valid)
     family = cfg['family']['selection']
     scores, best_pred = [], {}
-    fits = dict(xgb=0, linear=0)
+    fits = dict(tree=0, linear=0)
     for exp, k in experiment_ks(cfg):
         inp = None
         for model in family:
@@ -196,7 +209,7 @@ def run_anchor(cfg, inputs, market, anchor, provenance, store, progress, officia
                     fr.update(column_hash=inp['column_hash'], columns=inp['columns'])
                     store.put(uid, fr)
                     progress.done(uid, fr['seconds'])
-                    fits['xgb'] += 1
+                    fits['tree'] += 1
                 else:
                     progress.resumed(uid)
                 r = dict(anchor=anchor, market=market, experiment=exp, model=model, K=k, hp_id=h, grid_index=gi,
@@ -258,14 +271,14 @@ def run_anchor(cfg, inputs, market, anchor, provenance, store, progress, officia
                inner_valid=[fit_end, anchor], n_fit_rows=int(ctx.fit_rows.sum()), n_valid_rows=int(score.sum()),
                sample_hash_valid=vhash, selection=sel, config=conf, specs=specs, baselines_rmse=base,
                d1_vs_d1y=comp, controls=controls, linear_control_choice=ctrl_models, fits=fits,
-               seconds=time.perf_counter() - t0, disclosure=DISCLOSURE)
+               seconds=time.perf_counter() - t0, disclosure=disclosure(cfg))
     return rec, sc
 
 
 # ---------------------------------------------------------------- walk-forward folds
 
 def run_fold(cfg, inputs, market, q_start, q_end, spec, anchor, conf_id, provenance, role):
-    """Refit preprocessing, clustering and the anchor's XGBoost spec on [train_start, q_start) with the frozen
+    """Refit preprocessing, clustering and the anchor's tree spec on [train_start, q_start) with the frozen
     number of trees (no eval set) and predict the fold's rows."""
     t0 = time.perf_counter()
     ctx = context(cfg, inputs, market, cfg['split']['train_start'], q_start, q_end, provenance)
@@ -294,7 +307,7 @@ def run_fold(cfg, inputs, market, q_start, q_end, spec, anchor, conf_id, provena
 # ---------------------------------------------------------------- final daily refit (T∪V)
 
 def run_final(cfg, inputs, market, official, provenance, mdir):
-    """Refit every official XGBoost spec, the linear D1 controls and HAR on T∪V; save models and artifacts."""
+    """Refit every official tree spec, the linear D1 controls and HAR on T∪V; save models and artifacts."""
     split = cfg['split']
     ctx = context(cfg, inputs, market, split['train_start'], split['test_start'], split['test_start'], provenance)
     any_score = np.zeros(len(ctx.rows), bool)
@@ -525,9 +538,9 @@ def run_full(daily_path='experiments/daily_v2.toml', intraday_path='experiments/
     provenance = dict(feature_version=man['feature_version'], feature_fingerprint=man['fingerprint'],
                       profile_spec=man['config'].get('profile'), run_id=rid, run_kind='full')
     inputs = Inputs(cfg, icfg, fdir, end, icfg['schedule']['train'][0])
-    timing = dict(stages={}, fits=dict(xgb_anchor=0, xgb_fold=0, xgb_final=0, linear=0, gb_linear=0, gb_lgbm=0,
-                                       catboost=0, lgbm_daily=0))
     family = cfg['family']['selection']
+    timing = dict(stages={}, family=family, fits=dict(tree_anchor=0, tree_fold=0, tree_final=0, linear=0, gb_linear=0,
+                                                      gb_lgbm=0))
     n_hp = sum(len(grid(cfg, m)) for m in family)
     units = []
     for a in ro['anchors']:
@@ -535,7 +548,7 @@ def run_full(daily_path='experiments/daily_v2.toml', intraday_path='experiments/
             for exp, k in experiment_ks(cfg):
                 for model in family:
                     for hp in grid(cfg, model):
-                        units.append(Unit(f'anchor/{a}/{m}/{spec_id(exp, k, model, hp_id(hp))}', 'xgb', m, 0, 0))
+                        units.append(Unit(f'anchor/{a}/{m}/{spec_id(exp, k, model, hp_id(hp))}', model, m, 0, 0))
     progress = Progress(units, tmp / 'progress.jsonl', log)
     write_json(tmp / 'plan.json', dict(run_id=rid, run_kind='full', created=now(), n_anchor_units=len(units),
                                        grid_points_per_spec=n_hp, note='anchor units for the semiannual schedule; '
@@ -563,7 +576,7 @@ def run_full(daily_path='experiments/daily_v2.toml', intraday_path='experiments/
             rec, sc = run_anchor(cfg, inputs, m, a, provenance, store, progress, official=(a == ro['official_anchor']))
             anchors_done[(a, m)] = rec
             scores_all.append(sc)
-            timing['fits']['xgb_anchor'] += rec['fits']['xgb']
+            timing['fits']['tree_anchor'] += rec['fits']['tree']
             timing['fits']['linear'] += rec['fits']['linear']
         write_json(sel_dir / f'{a}.json', {m: anchors_done[(a, m)] for m in cfg['markets']})
         return time.perf_counter() - t0
@@ -599,7 +612,7 @@ def run_full(daily_path='experiments/daily_v2.toml', intraday_path='experiments/
             out, meta = run_fold(cfg, inputs, m, qs, qe, spec, a, conf['config_id'], provenance, 'selected')
             yhat[m].append(out)
             fold_meta.append(meta)
-            timing['fits']['xgb_fold'] += 1
+            timing['fits']['tree_fold'] += 1
             log(f'  fold {fold_name(qs)} {m} (anchor {a}) {meta["seconds"]:.1f}s')
             if 'D1Y' in [e['id'] for e in cfg['experiment']]:
                 for exp in ['D1', 'D1Y']:
@@ -610,7 +623,7 @@ def run_full(daily_path='experiments/daily_v2.toml', intraday_path='experiments/
                     else:
                         o, mt = run_fold(cfg, inputs, m, qs, qe, sp, a, short_hash([a, m, exp, sp['hp_id']]),
                                          provenance, f'comparison_{exp}')
-                        timing['fits']['xgb_fold'] += 1
+                        timing['fits']['tree_fold'] += 1
                     comp[m].append(o.assign(role=f'comparison_{exp}'))
                     fold_meta.append(mt)
     timing['stages']['folds_s'] = time.perf_counter() - t0
@@ -629,9 +642,9 @@ def run_full(daily_path='experiments/daily_v2.toml', intraday_path='experiments/
     finals = {}
     for m in cfg['markets']:
         finals[m] = run_final(cfg, inputs, m, anchors_done[(ro['official_anchor'], m)], provenance, mdir)
-        timing['fits']['xgb_final'] += len(finals[m]['specs'])
+        timing['fits']['tree_final'] += len(finals[m]['specs'])
         timing['fits']['linear'] += len(finals[m]['linear_controls']) + 1
-        log(f'  final refit {m} ({len(finals[m]["specs"])} XGBoost specs + linear controls + HAR)')
+        log(f'  final refit {m} ({len(finals[m]["specs"])} {family_name(cfg)} specs + linear controls + HAR)')
     write_json(mdir / 'final.json', finals)
     timing['stages']['final_s'] = time.perf_counter() - t0
 
@@ -658,9 +671,13 @@ def run_full(daily_path='experiments/daily_v2.toml', intraday_path='experiments/
     write_csv(tmp / 'anchor_scores.csv', sc)
     write_validation_summaries(tmp, cfg, anchors_done, anchors, yhat, comp, gbs)
     timing['total_s'] = time.perf_counter() - t_run
-    timing['models_trained'] = dict(daily_xgboost=timing['fits']['xgb_anchor'] + timing['fits']['xgb_fold'] +
-                                    timing['fits']['xgb_final'], daily_catboost=0, daily_lightgbm=0,
-                                    note='CatBoost and LightGBM daily candidates were not trained (design M11.1)')
+    n_tree = timing['fits']['tree_anchor'] + timing['fits']['tree_fold'] + timing['fits']['tree_final']
+    if len(family) != 1:
+        raise AssertionError('per-library fit counts assume one daily tree family per run')
+    timing['models_trained'] = {f'daily_{LIB_NAME[lib].lower()}': (n_tree if lib in family else 0)
+                                for lib in ('xgb', 'catboost', 'lgbm')}
+    timing['models_trained']['note'] = (f'daily family {family_name(cfg)}; not trained: '
+                                        f'{", ".join(cfg["family"].get("not_trained", []))}')
     write_json(tmp / 'timing.json', timing)
     write_json(tmp / 'config_resolved.json', dict(daily=public(cfg), intraday=public(icfg),
                                                   daily_hash=config_hash(cfg), intraday_hash=config_hash(icfg),
@@ -668,7 +685,7 @@ def run_full(daily_path='experiments/daily_v2.toml', intraday_path='experiments/
     write_json(tmp / 'run.json', dict(run_id=rid, run_kind='full', started=started, finished=now(), git=state,
                                       feature_version=man['feature_version'], feature_fingerprint=man['fingerprint'],
                                       versions=versions(), environment=environment(cfg), read_log=inputs.read_log,
-                                      test_period_read=False, disclosure=DISCLOSURE, excluded_sessions=EXCLUDED))
+                                      test_period_read=False, disclosure=disclosure(cfg), excluded_sessions=EXCLUDED))
     shutil.rmtree(tmp / 'units')
     freeze(tmp)
     (tmp / 'report.md').write_text(report_validation_md(tmp))
@@ -711,7 +728,8 @@ def write_validation_summaries(d, cfg, anchors_done, anchors, yhat, comp, gbs):
                          best_n_trees=rec['config']['best_n_trees'],
                          **{f'R_{e}': r for e, r in s['experiment']['R'].items()},
                          rmse_ma22=rec['baselines_rmse']['ma22'], rmse_naive_last=rec['baselines_rmse']['naive_last'],
-                         **{f'd1y_{k}': v for k, v in rec['d1_vs_d1y'].get('xgb', {}).items() if k != 'dm_ci95'}))
+                         **{f'd1y_{k}': v for k, v in rec['d1_vs_d1y'].get(rec['family'][0], {}).items()
+                            if k != 'dm_ci95'}))
     write_csv(Path(d) / 'anchors_summary.csv', pd.DataFrame(rows))
     ctrl = [c for rec in anchors_done.values() for c in rec['controls']]
     if ctrl:
@@ -753,17 +771,20 @@ def report_validation_md(d):
     an = pd.read_csv(d / 'anchors_summary.csv')
     tm = read_json(d / 'timing.json')
     gv = pd.read_csv(d / 'gb_valid.csv')
+    fam = ' + '.join(LIB_NAME[m] for m in tm['family'])
+    mt = tm['models_trained']
     L = [f'# 完整运行 {run["run_id"]}：选择、walk-forward 与 g_b（测试前）', '',
-         '> ' + DISCLOSURE, '', '> ' + EXCLUDED, '',
+         '> ' + run['disclosure'], '', '> ' + EXCLUDED, '',
          f'- git {run["git"]["commit"][:12]}，特征 {run["feature_version"]} `{run["feature_fingerprint"][:16]}`',
          f'- 日程：{sch["schedule"]}（首锚点 {hms(sch["T1_s"])}，预计 {hms(sch["projected_s"])}，预算 '
          f'{hms(sch["budget_s"])}）；锚点 {", ".join(sch["anchors"])}',
-         f'- 训练的模型：日频 XGBoost {tm["models_trained"]["daily_xgboost"]} 次（锚点 {tm["fits"]["xgb_anchor"]}、折 '
-         f'{tm["fits"]["xgb_fold"]}、最终 {tm["fits"]["xgb_final"]}），线性/HAR {tm["fits"]["linear"]} 次，g_b 线性 '
-         f'{tm["fits"]["gb_linear"]}、LightGBM {tm["fits"]["gb_lgbm"]} 次；CatBoost 0 次、日频 LightGBM 0 次',
+         f'- 训练的模型：日频 {fam}（锚点 {tm["fits"]["tree_anchor"]}、折 {tm["fits"]["tree_fold"]}、最终 '
+         f'{tm["fits"]["tree_final"]}），线性/HAR {tm["fits"]["linear"]} 次，g_b 线性 {tm["fits"]["gb_linear"]}、LightGBM '
+         f'{tm["fits"]["gb_lgbm"]} 次；日频 XGBoost {mt["daily_xgboost"]} 次、CatBoost {mt["daily_catboost"]} 次、'
+         f'LightGBM {mt["daily_lightgbm"]} 次',
          f'- 耗时：{hms(tm["total_s"])}（锚点 {hms(tm["stages"]["anchors_s"])}，折 {hms(tm["stages"]["folds_s"])}，'
          f'最终 {hms(tm["stages"]["final_s"])}，g_b {hms(tm["stages"]["gb_s"])}）', '',
-         '## 各锚点的选择（XGBoost 内，内部验证 RMSE，log 空间）', '',
+         f'## 各锚点的选择（{fam} 内，内部验证 RMSE，log 空间）', '',
          '| 锚点 | 市场 | 拟合行 | E* | K* | 候选 | R(D1) | R(D3) | R(D2,K*) | R(D1Y) | D1Y vs D1 | MA22 |',
          '|---|---|---|---|---|---|---|---|---|---|---|---|']
     for r in an.itertuples():
@@ -876,7 +897,8 @@ def evaluate_test(run_dir, data_dir=None, allow_dirty=False, git=None, log=print
                                      mean_error=float(e.mean()), r2_oos_vs_ma22=1 - float((e ** 2).sum()) / sse_ma,
                                      sample_hash=thash))
         dates = test.date.to_numpy()
-        d1, d1y = spec_id('D1', None, 'xgb', None), spec_id('D1Y', None, 'xgb', None)
+        lib = cfg['family']['selection'][0]
+        d1, d1y = spec_id('D1', None, lib, None), spec_id('D1Y', None, lib, None)
         pairs = [(c_final, 'ma22'), (c_final, 'har')] + [(c_final, f'linear_D1_{x}') for x in fin['linear_controls']]
         if d1y in preds:
             pairs.append((d1y, d1))
@@ -929,6 +951,7 @@ def evaluate_test(run_dir, data_dir=None, allow_dirty=False, git=None, log=print
         run_id=run_dir.name, started=started, finished=now(), git=state, frozen_at=fr['frozen_at'],
         frozen_files_verified=len(fr['files']), rebuilt_parameter_checks=checks,
         test_window=[ts, 'data end'], seconds=time.perf_counter() - t_run,
+        disclosure=run['disclosure'],
         note='single evaluation of the frozen models; grouped results are descriptive and are not used to tune '
              'anything. extreme_volume_expost uses the realised outcome and is a reporting label only.',
         excluded_sessions=EXCLUDED))
@@ -942,7 +965,8 @@ def report_test_md(run_dir, tdir):
     tm = pd.read_csv(Path(tdir) / 'test_metrics.csv')
     ti = pd.read_csv(Path(tdir) / 'test_increments.csv')
     gb = pd.read_csv(Path(tdir) / 'test_gb.csv')
-    L = [f'# 测试集评估（一次）：{Path(run_dir).name}', '', '> ' + DISCLOSURE, '', '> ' + EXCLUDED, '',
+    run = read_json(Path(run_dir) / 'run.json')
+    L = [f'# 测试集评估（一次）：{Path(run_dir).name}', '', '> ' + run['disclosure'], '', '> ' + EXCLUDED, '',
          '## 日频（测试期 2025-07-01 起；log 空间）', '',
          '| 市场 | 预测 | C_final | n | RMSE | MAE | 平均误差 | R²_OOS vs MA22 |', '|---|---|---|---|---|---|---|---|']
     for r in tm.itertuples():

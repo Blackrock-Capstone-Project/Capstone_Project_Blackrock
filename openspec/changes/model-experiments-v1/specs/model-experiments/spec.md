@@ -202,3 +202,15 @@ g_b SHALL 在 2023Q3–2024Q4 的 walk-forward 残差上拟合，在 2025Q1–Q2
 #### Scenario: Intraday information cut at the checkpoint
 - **WHEN** 扰动某日晚于检查点 b 的盘中数据（其他检查点的 `C_b`、`q_b`）
 - **THEN** 该日检查点 b 的 g_b 预测不变
+
+### Requirement: CatBoost comparison run after the XGBoost test evaluation (2026-12-01, design M12)
+The system SHALL support a full run whose only daily tree family is CatBoost (`experiments/daily_v2_catboost.toml`), identical to the M11 procedure in every other setting, and every report of it SHALL disclose that it was registered after the XGBoost test evaluation had been viewed, that it does not replace the frozen XGBoost C_final, and that its test evaluation is a second read of the same test period.
+
+#### Scenario: Same procedure, different family
+- **WHEN** the CatBoost comparison run executes
+- **THEN** every anchor, fold and final tree fit is CatBoost, no XGBoost or daily LightGBM model is trained, and samples, features, experiments, selection rule, schedule rule, g_b design and freeze are those of daily_v2.toml / intraday_v2.toml
+
+#### Scenario: Descriptive comparison only
+- **WHEN** CatBoost and XGBoost test results are reported side by side
+- **THEN** the report states that the CatBoost test numbers cannot select the daily family, features or rules, and the XGBoost C_final stays the frozen M11 result
+

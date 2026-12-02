@@ -221,6 +221,24 @@ D2 与 D3 统一使用 `pf_lshare`、`pf_dev_std`（features-v2，`e_s` 为 ln �
   - 验证结果首次查看：2026-12-01 17:47:23 −05:00。
   - 测试评估执行一次，83 个冻结文件核对通过。结果与披露见 `results/full-6a5519f0661f/README.md`。
 
+### M12 CatBoost 对照运行（2026-12-01；在 XGBoost 完整运行的测试评估之后登记）
+
+**来源与披露。** XGBoost 完整运行 `6a5519f0661f` 的测试结果已经查看过。之后研究者要求用 CatBoost 按同一流程再运行一次。这次运行只作描述性对照：
+- 不改变、也不替换已冻结的 XGBoost C_final 及其 g_b；
+- 它的测试评估是对同一测试期的**第二次读取**，测试结果不能用于选择模型族、特征或规则；
+- 报告中，CatBoost 与 XGBoost 的测试期差异只作描述，不能写成"选择 CatBoost 会更好"之类的结论。
+
+**定义（运行前提交）。**
+- `experiments/daily_v2_catboost.toml` 与 `daily_v2.toml` 只有一处不同：`[family].selection = ["catboost"]`，`[models.catboost]` 原样取自 `daily_v1.toml`（2026-11-28 登记，任何树模型运行前）。
+- `not_trained = ["lgbm", "xgb"]`；`[family].disclosure` 是写入运行记录与报告的披露文本。
+- 其余设置全部相同：样本、特征、实验 D1/D3/D2/D1Y 及其顺序、τ、K 规则、学习率网格与早停、锚点日程规则与 12 小时预算、walk-forward 折、g_b 设计（`intraday_v2_catboost.toml` 只改 `upstream`）、冻结与一次性测试评估。
+- 代码：`full.py` 按 `[family].selection` 运行单一树模型库（XGBoost 运行的行为不变），计数字段 `models_trained.daily_{xgboost,catboost,lightgbm}`。
+
+**比较口径。**
+- 两次运行按市场、同一测试样本（样本哈希相同）并列报告：日频 C_final、D1 与 D1Y、各检查点的 g_b 结果。
+- 锚点内部验证与 walk-forward 样本外误差也并列报告；这两部分未受测试期影响。
+- 运行耗时与拟合次数单独记录。
+
 ## Risks / Trade-offs
 
 - [验证期短，DM 功效低] → 报告置信区间；不以不显著作为"无效"的证明。
@@ -240,6 +258,6 @@ D2 与 D3 统一使用 `pf_lshare`、`pf_dev_std`（features-v2，`e_s` 为 ln �
 
 ## Open Questions
 
-M11（2026-12-01）的方向由研究者确定，见 M11 披露。
+M11（2026-12-01）的方向由研究者确定，见 M11 披露。M12 的 CatBoost 对照运行在 M11 测试评估之后由研究者要求，见 M12 披露。
 
 无。年度回退（仅按耗时、12 小时预算）、K∈{3,5,8,10}、τ=0.5% 与 D1→D3→D2 顺序已确认（2026-11-22）。树模型训练规则（学习率网格与 1/lr 缩放、早停与固定树数重训、上限记录、类别特征与超出全集报错、确定性）及运行时间预期与进度（M7b、M7c）已确认（2026-11-28）。

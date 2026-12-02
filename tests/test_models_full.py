@@ -209,6 +209,7 @@ class FullRun(unittest.TestCase):
         tm = json.loads((self.base / 'timing.json').read_text())
         self.assertEqual(tm['models_trained']['daily_catboost'], 0)
         self.assertEqual(tm['models_trained']['daily_lightgbm'], 0)
+        self.assertGreater(tm['models_trained']['daily_xgboost'], 0)
         sel = json.loads((self.base / 'selection' / '2025-07-01.json').read_text())
         for m, rec in sel.items():
             self.assertEqual(rec['config']['model'], 'xgb')
@@ -253,3 +254,53 @@ class FullRun(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class CatBoostComparisonRun(unittest.TestCase):
+    """Design M12: the same full procedure with CatBoost as the only daily family (daily_v2_catboost.toml)."""
+
+    def test_config_differs_only_in_family(self):
+        xg, cb = load_config(EXP / 'daily_v2.toml'), load_config(EXP / 'daily_v2_catboost.toml')
+        self.assertEqual(cb['family']['selection'], ['catboost'])
+        self.assertNotIn('xgb', cb['models'])
+        self.assertEqual(cb['models']['catboost'], load_config(EXP / 'daily_v1.toml')['models']['catboost'])
+        strip = lambda c: {k: v for k, v in c.items() if k not in ('family', 'models', 'scope', '_sources')}  # noqa: E731
+        self.assertEqual(strip(xg), strip(cb))
+        self.assertEqual({k: v for k, v in xg['models'].items() if k != 'xgb'},
+                         {k: v for k, v in cb['models'].items() if k != 'catboost'})
+        self.assertIn('AFTER the test evaluation', cb['family']['disclosure'])
+        ix, ic = load_config(EXP / 'intraday_v2.toml'), load_config(EXP / 'intraday_v2_catboost.toml')
+        self.assertEqual({k: v for k, v in ix.items() if k not in ('upstream', '_sources')},
+                         {k: v for k, v in ic.items() if k not in ('upstream', '_sources')})
+
+    def test_catboost_only_run_and_test_evaluation(self):
+        cfg = copy.deepcopy(load_config(EXP / 'daily_v2_catboost.toml'))
+        cfg['clustering']['k_candidates'] = [3]
+        cfg['clustering']['n_init'] = 2
+        cfg['models']['catboost']['grid'] = [{'depth': 3, 'l2_leaf_reg': 3}]
+        cfg['trees'].update(learning_rate=[0.1], max_rounds=[200], patience=[20], threads=2)
+        _, icfg = small_cfgs()
+        icfg['upstream'] = 'daily_v2_catboost.toml'
+        tmp = Path(tempfile.mkdtemp())
+        try:
+            root = build(tmp / 'cb')
+            run = run_full(cfg, icfg, data_dir=root, git=GIT, log=QUIET)
+            sc = pd.read_csv(run / 'anchor_scores.csv')
+            self.assertEqual(set(sc.model), {'catboost'})
+            tm = json.loads((run / 'timing.json').read_text())
+            self.assertEqual(tm['models_trained']['daily_xgboost'], 0)
+            self.assertEqual(tm['models_trained']['daily_lightgbm'], 0)
+            self.assertGreater(tm['models_trained']['daily_catboost'], 0)
+            models = [f for f in json.loads((run / 'freeze.json').read_text())['files'] if '/final/' in '/' + f]
+            self.assertTrue(any(f.endswith('_catboost.cbm') for f in models))
+            self.assertFalse(any(f.endswith('_xgb.json') for f in models))
+            for m in ['NYSE', 'NASDAQ']:
+                self.assertEqual(set(pd.read_parquet(run / 'folds' / f'yhat_{m}.parquet').model), {'catboost'})
+            self.assertEqual(json.loads((run / 'run.json').read_text())['disclosure'], cfg['family']['disclosure'])
+            tdir = evaluate_test(run, data_dir=root, git=GIT, log=QUIET)
+            inc = pd.read_csv(tdir / 'test_increments.csv')
+            self.assertTrue((inc.model.str.contains('catboost') | inc.model.str.startswith('D')).all())
+            self.assertIn('D1Y_catboost', set(inc.model))
+            self.assertIn('CatBoost comparison run', (tdir / 'report_test.md').read_text())
+        finally:
+            shutil.rmtree(tmp)

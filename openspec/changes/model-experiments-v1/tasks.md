@@ -71,3 +71,11 @@
 - [x] 7.4 `stage2.py`/`full.py`：锚点选择（XGBoost）与 `selection/<anchor>.json`、首锚点计时与 `schedule.json`、walk-forward `yD_hat` 与来源字段、T∪V 最终重拟合与保存、g_b 训练/选择/重拟合、`freeze.json`；`evaluate-test` 一次性测试评估与分组报告
 - [x] 7.5 测试：`run-full` 不读测试期、锚点只用锚点前数据、折隔离、配置来自不晚于折起点的锚点、拒绝样本内 `yD_hat`、盘中信息截至检查点、g_b 同样本比较、测试评估只能一次、日程投影规则
 - [x] 7.6 真实数据运行 `run-full`（提交后）；`view` 记录首次查看；`evaluate-test`；发布 `results/full-<run_id>/`；按实际运行范围更新任务与文档 （run `6a5519f0661f`，22m29s；首次查看 2026-12-01 17:47:23 −05:00；测试评估一次；D1Y 无可靠增益；g_b 相对 B0 降低 1.5–3.6%（NYSE）、1.6–3.1%（Nasdaq））
+
+## 8. CatBoost 对照运行（design M12，2026-12-01；在 XGBoost 测试评估之后登记）
+
+- [x] 8.1 登记（运行前提交）：design M12、spec 新增要求、`experiments/daily_v2_catboost.toml`、`intraday_v2_catboost.toml`；`full.py` 按 `[family].selection` 运行单一树模型库，披露文本来自配置
+- [x] 8.2 测试：CatBoost 配置与 XGBoost 配置只差模型族；合成数据上 CatBoost-only 完整运行（不训练 XGBoost、日频 LightGBM）与测试评估、披露写入报告（`tests/test_models_full.py`，合成数据）
+- [ ] 8.3 真实数据运行 `run-full --daily experiments/daily_v2_catboost.toml --intraday experiments/intraday_v2_catboost.toml`；`view-full`；`evaluate-test`；发布 `results/full-<run_id>/`
+- [ ] 8.4 与 XGBoost 运行 `6a5519f0661f` 的并列对照（验证、walk-forward、测试期同样本）写入报告，测试期差异只作描述
+

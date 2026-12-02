@@ -13,6 +13,7 @@
 - 执行优先级（2026-11-23）：先运行部分实验“基准与线性模型初步验证结果”（T 拟合、V 比较，线性模型族内暂定选择，独立 run_kind 与目录，汇总结果入 Git `results/`）；树模型、历史锚点、盘中实验与测试评估随后进行。
 - 树模型训练规则（2026-11-28，任何树模型运行前）：学习率网格 {0.03, 0.05, 0.10}，`max_rounds`、耐心按 1/lr 缩放；早停在锚点内部验证上进行，`(lr, 树数)` 随配置冻结，重训固定树数；`cluster_id`、`dow` 作为原生类别（CatBoost 内部 one-hot），超出固定类别全集报错；确定性在真实数据上实际验证。计算量增加时按原规则回退为年度锚点日程。运行前给出预计耗时，运行中输出不含指标的进度与剩余时间。执行顺序：树模型 T→V 部分实验 → 各锚点选择与 walk-forward → g_b、最终重训与一次性测试评估。
 - 方向变更（2026-12-01，design M11；在查看部分验证结果后由研究者决定，不是预登记规则的产物）：日频统一使用 XGBoost（两市场分别拟合，本轮不训练 CatBoost、LightGBM 日频候选，代码接口保留；基准与线性对照只报告）；新增年度周期扩展 D1Y（core + `yr_sin`、`yr_cos`，实验顺序 D1 → D3 → D2 → D1Y，与 D1 同样本比较）；按原时序完成锚点选择、walk-forward `yD_hat`、T∪V 最终重拟合、g_b（B0、B1、I0-线性、I0-LGBM），冻结后一次性测试评估并按市场、检查点与分组报告。配置 `experiments/daily_v2.toml`、`intraday_v2.toml`，v1 配置不改。
+- CatBoost 对照运行（2026-12-01，design M12；在 XGBoost 完整运行的测试评估之后由研究者要求）：以 CatBoost 为唯一日频树模型库，按 M11 完全相同的流程（锚点、walk-forward、最终重拟合、g_b、一次测试评估）运行一次，只作描述性对照，不替换已冻结的 XGBoost C_final；测试期为第二次读取。配置 `experiments/daily_v2_catboost.toml`、`intraday_v2_catboost.toml`。
 - 运行记录：run_id、特征指纹、git 提交、评估样本哈希、聚类与预处理 artifact、增量报告与严格性披露。
 
 ## Capabilities
