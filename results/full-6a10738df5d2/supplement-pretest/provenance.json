@@ -1,0 +1,25 @@
+{
+  "run_id": "6a10738df5d2",
+  "feature_fingerprint": "40fefddda0b3933c3f722b62061b126368b2453be6bbff632f44bb091927e1b4",
+  "profile_period": [
+    "2022-04-01",
+    "2025-01-01"
+  ],
+  "profile_read_log": {
+    "file": "profiles/profiles.parquet",
+    "opened": true,
+    "rows_kept": 191712,
+    "method": "pyarrow filter month < 2025-01"
+  },
+  "test_period_read": false,
+  "retest_method": "first subsequent month >=126 XNYS sessions later; matched security, market and interval; cross-sectional Pearson correlations; status ok at both dates",
+  "caveat": "126-session profile windows are disjoint, but derived profile inputs can use earlier rolling history; overlapping month-pairs and repeated securities are not independent.",
+  "catboost_shap": {
+    "sample": "uniform random sample of T∪V evaluation rows per market, shared across final models",
+    "seed": 20261202,
+    "n_per_market": 128,
+    "target": "log1p auction volume",
+    "summary": "mean absolute and mean signed SHAP",
+    "threads": 2
+  }
+}

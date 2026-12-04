@@ -492,6 +492,34 @@ def grouped_errors(frame, preds, keys):
     return out
 
 
+def grouped_increments(frame, preds, d1, specs, clusters, k_star, keys):
+    """Paired D2/D3 versus D1; group membership and sample are identical within each pair."""
+    y = frame.y.to_numpy(float)
+    ma = frame.a_ma22.to_numpy(float)
+    cap = group_labels(frame)['mcap_quintile'].to_numpy()
+    month_end = np.where(frame.month_end.to_numpy(bool), 'month_end', 'ordinary')
+    rows = []
+    for sid, spec in specs.items():
+        if spec['experiment'] not in ('D2', 'D3'):
+            continue
+        k = int(spec['K']) if spec['experiment'] == 'D2' else int(k_star)
+        groupings = {'mcap_quintile': cap, 'month_end': month_end, 'cluster': np.asarray(clusters[k]).astype(str)}
+        a, b = np.asarray(preds[sid], float) - y, np.asarray(preds[d1], float) - y
+        for group_type, labels in groupings.items():
+            for label in sorted(set(labels)):
+                mask = labels == label
+                ra, rb = rmse(y[mask], preds[sid][mask]), rmse(y[mask], preds[d1][mask])
+                mae_a, mae_b = np.mean(np.abs(a[mask])), np.mean(np.abs(b[mask]))
+                ma_sse = np.sum((ma[mask] - y[mask]) ** 2)
+                rows.append(dict(keys, model=sid, reference=d1, group_type=group_type, group=label,
+                                 cluster_K=k if group_type == 'cluster' else None, n=int(mask.sum()),
+                                 sample_hash=sample_hash(frame.loc[mask]), rmse=ra, rmse_reference=rb,
+                                 delta_rmse=ra-rb, mae=mae_a, mae_reference=mae_b, delta_mae=mae_a-mae_b,
+                                 delta_r2_oos=(np.sum(b[mask]**2)-np.sum(a[mask]**2))/ma_sse
+                                 if ma_sse else None))
+    return rows
+
+
 # ---------------------------------------------------------------- orchestration
 
 def load_configs(daily_path, intraday_path, fdir):
@@ -850,7 +878,7 @@ def evaluate_test(run_dir, data_dir=None, allow_dirty=False, git=None, log=print
     write_json(tdir_tmp / 'started.json', dict(started=started, git=state))
     profiles, _ = load_profiles(fdir, '9999-12-31', cfg['clustering']['profiles'])
     cols = list(dict.fromkeys(daily_columns(cfg) + ['d_ma22']))
-    metrics_rows, inc_rows, groups, gb_rows, gb_groups, checks = [], [], [], [], [], []
+    metrics_rows, inc_rows, groups, group_inc, gb_rows, gb_groups, checks = [], [], [], [], [], [], []
     for m in cfg['markets']:
         daily, _ = load_daily(fdir, m, '9999-12-31', cols)
         ctx = MarketContext(cfg, daily, profiles, m, split['train_start'], ts, provenance)
@@ -905,6 +933,11 @@ def evaluate_test(run_dir, data_dir=None, allow_dirty=False, git=None, log=print
         for sid in fin['specs']:
             if sid.startswith('D2') or sid.startswith('D3'):
                 pairs.append((sid, d1))
+        k_star = read_json(run_dir / 'selection' / f"{ts}.json")[m]['selection']['K']['K_star']
+        ks = {int(s['K']) for s in fin['specs'].values() if s['experiment'] == 'D2'} | {int(k_star)}
+        clusters = {k: np.asarray(ctx.with_clusters(k)[0])[score] for k in ks}
+        group_inc += grouped_increments(test, preds, d1, fin['specs'], clusters, k_star,
+                                        dict(market=m, stage='daily'))
         for a, b in pairs:
             dm = dm_nw(dates, preds[a] - y, preds[b] - y)
             ra, rb = math.sqrt(((preds[a] - y) ** 2).mean()), math.sqrt(((preds[b] - y) ** 2).mean())
@@ -945,6 +978,7 @@ def evaluate_test(run_dir, data_dir=None, allow_dirty=False, git=None, log=print
     write_csv(tdir_tmp / 'test_metrics.csv', pd.DataFrame(metrics_rows))
     write_csv(tdir_tmp / 'test_increments.csv', pd.DataFrame(inc_rows))
     write_csv(tdir_tmp / 'test_groups_daily.csv', pd.DataFrame(groups))
+    write_csv(tdir_tmp / 'test_group_increments.csv', pd.DataFrame(group_inc))
     write_csv(tdir_tmp / 'test_gb.csv', pd.DataFrame(gb_rows))
     write_csv(tdir_tmp / 'test_groups_gb.csv', pd.DataFrame(gb_groups))
     write_json(tdir_tmp / 'test_evaluation.json', dict(
@@ -982,7 +1016,8 @@ def report_test_md(run_dir, tdir):
     for r in gb.itertuples():
         L.append(f'| {r.market} | {r.checkpoint} | {r.n} | {_f(r.rmse_B0)} | {_f(r.rmse_B1)} | {_f(r.rmse_linear)} | '
                  f'{_f(r.rmse_lgbm)} | {r.selected} | {_f(r.pct_selected_vs_B0, 2)} | {_f(r.pct_selected_vs_B1, 2)} |')
-    L += ['', '分组结果见 `test_groups_daily.csv`、`test_groups_gb.csv`（mean_error > 0 为高估）；只作描述，不用于调参。', '']
+    L += ['', '分组结果见 `test_groups_daily.csv`、`test_groups_gb.csv`（mean_error > 0 为高估）；'
+          'D2/D3 相对 D1 的分组差见 `test_group_increments.csv`。均只作描述，不用于调参。', '']
     return '\n'.join(L)
 
 
