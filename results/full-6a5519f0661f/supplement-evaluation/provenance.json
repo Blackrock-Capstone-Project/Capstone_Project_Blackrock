@@ -1,0 +1,178 @@
+{
+  "created": "2026-12-03T19:39:11-05:00",
+  "git": {
+    "commit": "98f2629b5f7477ac5962a2aeefbb4ddea3c6cc9d",
+    "dirty": true
+  },
+  "code_sha256": {
+    "auction_models/perf_eval.py": "57b6c51fac3cc92720a6295378ac3a9813e52f9cef355ff0633f27dd0b78419a"
+  },
+  "runs": {
+    "xgb": "6a5519f0661f",
+    "cat": "6a10738df5d2"
+  },
+  "walkforward_source": {
+    "6a5519f0661f": "Data/experiments/6a5519f0661f/folds/",
+    "6a10738df5d2": "Data/experiments/6a10738df5d2/folds/"
+  },
+  "baseline_refit": {
+    "file": "Data/experiments/supplement-evaluation/fold_baselines.parquet",
+    "created": "2026-12-03T19:36:42-05:00",
+    "max_date_read": "2025-06-30",
+    "test_start": "2025-07-01",
+    "folds": [
+      {
+        "market": "NYSE",
+        "fold": "2023Q3",
+        "fit_start": "2022-04-01",
+        "train_cutoff": "2023-07-01",
+        "n_fit_rows": 491807,
+        "n_pred_rows": 96816
+      },
+      {
+        "market": "NASDAQ",
+        "fold": "2023Q3",
+        "fit_start": "2022-04-01",
+        "train_cutoff": "2023-07-01",
+        "n_fit_rows": 733525,
+        "n_pred_rows": 139054
+      },
+      {
+        "market": "NYSE",
+        "fold": "2023Q4",
+        "fit_start": "2022-04-01",
+        "train_cutoff": "2023-10-01",
+        "n_fit_rows": 588623,
+        "n_pred_rows": 96461
+      },
+      {
+        "market": "NASDAQ",
+        "fold": "2023Q4",
+        "fit_start": "2022-04-01",
+        "train_cutoff": "2023-10-01",
+        "n_fit_rows": 872579,
+        "n_pred_rows": 135961
+      },
+      {
+        "market": "NYSE",
+        "fold": "2024Q1",
+        "fit_start": "2022-04-01",
+        "train_cutoff": "2024-01-01",
+        "n_fit_rows": 685084,
+        "n_pred_rows": 94979
+      },
+      {
+        "market": "NASDAQ",
+        "fold": "2024Q1",
+        "fit_start": "2022-04-01",
+        "train_cutoff": "2024-01-01",
+        "n_fit_rows": 1008540,
+        "n_pred_rows": 131792
+      },
+      {
+        "market": "NYSE",
+        "fold": "2024Q2",
+        "fit_start": "2022-04-01",
+        "train_cutoff": "2024-04-01",
+        "n_fit_rows": 780063,
+        "n_pred_rows": 96595
+      },
+      {
+        "market": "NASDAQ",
+        "fold": "2024Q2",
+        "fit_start": "2022-04-01",
+        "train_cutoff": "2024-04-01",
+        "n_fit_rows": 1140332,
+        "n_pred_rows": 132141
+      },
+      {
+        "market": "NYSE",
+        "fold": "2024Q3",
+        "fit_start": "2022-04-01",
+        "train_cutoff": "2024-07-01",
+        "n_fit_rows": 876658,
+        "n_pred_rows": 98371
+      },
+      {
+        "market": "NASDAQ",
+        "fold": "2024Q3",
+        "fit_start": "2022-04-01",
+        "train_cutoff": "2024-07-01",
+        "n_fit_rows": 1272473,
+        "n_pred_rows": 132011
+      },
+      {
+        "market": "NYSE",
+        "fold": "2024Q4",
+        "fit_start": "2022-04-01",
+        "train_cutoff": "2024-10-01",
+        "n_fit_rows": 975029,
+        "n_pred_rows": 96409
+      },
+      {
+        "market": "NASDAQ",
+        "fold": "2024Q4",
+        "fit_start": "2022-04-01",
+        "train_cutoff": "2024-10-01",
+        "n_fit_rows": 1404484,
+        "n_pred_rows": 129349
+      },
+      {
+        "market": "NYSE",
+        "fold": "2025Q1",
+        "fit_start": "2022-04-01",
+        "train_cutoff": "2025-01-01",
+        "n_fit_rows": 1071438,
+        "n_pred_rows": 92534
+      },
+      {
+        "market": "NASDAQ",
+        "fold": "2025Q1",
+        "fit_start": "2022-04-01",
+        "train_cutoff": "2025-01-01",
+        "n_fit_rows": 1533833,
+        "n_pred_rows": 124098
+      },
+      {
+        "market": "NYSE",
+        "fold": "2025Q2",
+        "fit_start": "2022-04-01",
+        "train_cutoff": "2025-04-01",
+        "n_fit_rows": 1163972,
+        "n_pred_rows": 93754
+      },
+      {
+        "market": "NASDAQ",
+        "fold": "2025Q2",
+        "fit_start": "2022-04-01",
+        "train_cutoff": "2025-04-01",
+        "n_fit_rows": 1657931,
+        "n_pred_rows": 125088
+      }
+    ],
+    "commit": "98f2629b5f7477ac5962a2aeefbb4ddea3c6cc9d",
+    "dirty": true
+  },
+  "test_period_read": false,
+  "evaluate_test_called": false,
+  "conventions": {
+    "min_ic_n": 30,
+    "accurate": 0.2,
+    "rough": 0.5,
+    "severe_over": 0.5,
+    "order_share": 0.05,
+    "part_limit": 0.06,
+    "small_v_sensitivity": 100,
+    "block_lengths": [
+      5,
+      10,
+      20
+    ],
+    "block_main": 10,
+    "n_boot": 2000,
+    "seed": 20261203,
+    "bootstrap": "circular moving blocks of whole sessions; paired (same draws for all predictions)",
+    "weights": "each stock-day equal in pooled metrics; each valid session equal in IC means",
+    "volume_space": "V_hat = max(expm1(p), 0); V = expm1(y); ratio metrics on V > 0"
+  }
+}
